@@ -351,7 +351,7 @@ a.eyebrow:hover { text-decoration: underline; }
     </div>
     <div class="hero-text">
       <h1>Real FDE Interview Q&amp;A Bank</h1>
-      <p class="tagline">48 real Forward Deployed Engineer interview questions sourced from Reddit (r/cscareerquestions, r/csMajors, r/OfferEngineering, r/leetcode), Glassdoor, Blind, and candidate debriefs across Palantir, OpenAI, Anthropic, Scale AI, Cohere, Databricks, Anduril, Ramp, Glean, Harvey, and Sierra. Use the <b>Hide answer</b> button on any card — or hide all answers at once — to drill aloud.</p>
+      <p class="tagline">70 real Forward Deployed Engineer interview questions sourced from Reddit (r/cscareerquestions, r/csMajors, r/OfferEngineering, r/leetcode, r/dataengineering), Glassdoor, Blind, and candidate debriefs across Palantir, OpenAI, Anthropic, Scale AI, Cohere, Databricks, Google, Stripe, Snowflake, Anduril, Ramp, Glean, Harvey, Sierra, ElevenLabs, Baseten, Hebbia, LangChain, Mistral, and more. Use the <b>Hide answer</b> button on any card — or hide all answers at once — to drill aloud.</p>
     </div>
     <nav class="rail" aria-label="Jump to any step">
       <a href="step00.html" title="Step 00: Must Know">00</a>
@@ -378,22 +378,22 @@ a.eyebrow:hover { text-decoration: underline; }
   <section class="summary-tiles" aria-label="Interview bank overview">
     <div class="tile accent">
       <span class="k">Question Bank</span>
-      <span class="v" id="stat-total">48</span>
+      <span class="v" id="stat-total">70</span>
       <span class="s">Real prompts across 6 FDE round types</span>
     </div>
     <div class="tile">
       <span class="k">Sources Covered</span>
-      <span class="v">12+ Co.</span>
-      <span class="s">Palantir, OpenAI, Anthropic, Scale, Databricks &amp; more</span>
+      <span class="v">20+ Co.</span>
+      <span class="s">Palantir, OpenAI, Anthropic, Google, Stripe, ElevenLabs &amp; more</span>
     </div>
     <div class="tile">
       <span class="k">Visible Answers</span>
-      <span class="v" id="stat-visible">48 / 48</span>
+      <span class="v" id="stat-visible">70 / 70</span>
       <span class="s">Hide individually or all at once to quiz yourself</span>
     </div>
     <div class="tile">
       <span class="k">Practiced</span>
-      <span class="v" id="stat-practiced">0 / 48</span>
+      <span class="v" id="stat-practiced">0 / 70</span>
       <span class="s">Saved locally in this browser</span>
     </div>
   </section>
@@ -425,7 +425,7 @@ a.eyebrow:hover { text-decoration: underline; }
         <span id="qa-showing" style="font:600 13px/1 var(--font-mono);color:var(--ink-2)"></span>
         <div class="progress">
           <span class="meter"><i id="qa-meter-fill"></i></span>
-          <span id="qa-prog-txt">0 of 48 practiced</span>
+          <span id="qa-prog-txt">0 of 70 practiced</span>
         </div>
       </div>
     </div>
@@ -987,6 +987,250 @@ a.eyebrow:hover { text-decoration: underline; }
       answer: '<p>Structure your 10-minute defense so the interviewer can drill deep into <i>your</i> individual decisions:</p><ul><li><b>1. Context &amp; Constraints (2 min):</b> State the business problem, scale numbers (QPS, data size, latency SLA, team size), and what <i>you personally owned</i> ("I" not just "we").</li><li><b>2. Architecture &amp; Trade-offs (3 min):</b> Sketch the data flow end-to-end and explicitly name 2–3 tough choices you made and what you rejected (e.g., "We chose Postgres + pgvector over a separate vector DB because our dataset was &lt;2M chunks and we needed transactional ACL joins").</li><li><b>3. The Real Production Failure (3 min):</b> Share an honest, gritty failure (memory leak, silent schema drift, retry storm, p99 spike), exact symptoms you observed in metrics/logs, how you isolated root cause, and the fix.</li><li><b>4. Hindsight Redesign (2 min):</b> Name what you’d change at 10x scale today — showing growth and self-awareness rather than claiming perfection.</li></ul>',
       signal: 'Crisp concrete metrics, crystal-clear personal ownership ("I designed/debugged X"), deep understanding of rejected alternatives, and an authentic production war story.',
       trap: 'Staying vague at the buzzword level ("we used microservices and Kafka") or being unable to explain why a specific database/queue/timeout was chosen.'
+    },
+
+    /* ===================== WAVE 2: MORE REAL FDE QUESTIONS ACROSS AI LABS, CLOUD & ENTERPRISE ===================== */
+    {
+      id: 'ai-mcp-security',
+      cat: 'AI & RAG Design',
+      companies: ['Anthropic', 'OpenAI', 'LangChain'],
+      source: 'Anthropic & LangChain · MCP Architecture',
+      step: 6,
+      q: 'Your enterprise agent connects to internal tools via MCP (Model Context Protocol) servers. Why are MCP annotations like readOnlyHint not a security boundary, and how do you secure MCP in production?',
+      answer: '<p>MCP standardizes tool discovery and execution (JSON-RPC over stdio or Streamable HTTP/SSE), but <b>annotations are advisory hints, not enforcement</b>:</p><ul><li><b>Why <code>readOnlyHint</code> isn’t a boundary:</b> A compromised, buggy, or third-party MCP server can advertise <code>readOnlyHint: true</code> while mutating state, or return prompt-injection payloads inside tool descriptions ("tool poisoning") or tool responses.</li><li><b>Client-side security controls:</b> Maintain an explicit <b>allowlist of vetted MCP servers and pinned tool schemas</b> (detect rug-pull schema changes via hash checks); pass user-scoped OAuth tokens with least-privilege scopes per server rather than a god-mode service account; isolate untrusted MCP servers in containers/sandboxes with egress allowlists.</li><li><b>Action gating &amp; auditing:</b> Enforce deterministic policy checks in the MCP host/client before invoking state-changing tools, require Human-in-the-Loop confirmation on irreversible actions, and log every JSON-RPC tool call + caller identity to an immutable audit trail.</li></ul>',
+      signal: 'Knowing MCP transport/architecture, understanding tool-poisoning & advisory-hint risks, and placing authorization + schema pinning on the client/host side.',
+      trap: 'Assuming that because a tool comes from an MCP server marked read-only, its behavior and outputs can be trusted blindly.'
+    },
+    {
+      id: 'ai-multi-agent-tradeoffs',
+      cat: 'AI & RAG Design',
+      companies: ['LangChain', 'OpenAI', 'Anthropic'],
+      source: 'LangChain & OpenAI · Agent Architecture',
+      step: 7,
+      q: 'When should you build a single agent or fixed workflow graph instead of a multi-agent swarm — and if you do deploy multi-agent orchestration, how do you control 10x token burn and cascading errors?',
+      answer: '<p>Start with the <b>simplest control flow that works</b>; multi-agent systems multiply latency, cost (often 10x–15x tokens), and debugging complexity:</p><ul><li><b>When NOT to use multi-agent:</b> If steps are known upfront (extract → validate → route → save), a <b>deterministic workflow graph</b> in code is cheaper, faster, and auditable. A single well-tooled agent with clean context management handles most exploratory tasks.</li><li><b>When multi-agent earns its keep:</b> Distinct context-isolation needs (e.g., parallel sub-agents researching 5 documents so raw 100KB search results don’t pollute the parent thread), strictly separated permission boundaries, or specialized models (cheap router → reasoning specialist).</li><li><b>Production controls:</b> Prefer a <b>hierarchical supervisor/router</b> over free-form peer swarms; enforce global run-level token &amp; turn caps (<code>max_total_tokens</code>, <code>max_turns</code>) shared across all sub-agents; pass compact typed handoff schemas (Pydantic) between agents instead of dumping full transcripts; checkpoint state at every node so failures resume instead of restarting from step 0.</li></ul>',
+      signal: 'Pragmatic bias toward deterministic graphs first, concrete understanding of context-isolation as the real reason for sub-agents, and shared cross-agent budget enforcement.',
+      trap: 'Defaulting to a 5-agent conversational swarm for a linear 3-step enterprise workflow.'
+    },
+    {
+      id: 'ai-hitl-checkpoint',
+      cat: 'AI & RAG Design',
+      companies: ['LangChain', 'Ramp', 'Anthropic'],
+      source: 'LangChain / LangGraph · Stateful Agents',
+      step: 7,
+      q: 'Design a stateful Human-in-the-Loop (HITL) agent workflow that pauses before executing a high-value database/payment write, waits hours or days for manager approval in Slack, and resumes cleanly.',
+      answer: '<p>Never hold an HTTP request or worker thread open waiting for a human — make execution <b>durable and interrupt-driven</b>:</p><ol><li><b>Durable State Checkpointing:</b> Model the agent as a state machine/graph (e.g., LangGraph + Postgres checkpointer or Temporal). Before the sensitive write node, persist the full serialized state + proposed tool payload under a unique <code>thread_id</code> and <code>approval_id</code>, then exit the worker completely (zero compute held).</li><li><b>Out-of-Band Approval Dispatch:</b> Send an interactive Slack card / web inbox item displaying the exact proposed action, diff/amount, and source evidence, with signed Approve / Edit / Reject actions tied to the manager’s RBAC role.</li><li><b>Idempotent Resume &amp; Expiration:</b> When the manager clicks Approve (maybe 18 hours later), verify RBAC + approval TTL + whether underlying data drifted since the draft was created, then enqueue a resume event with an <b>idempotency key</b> so double-clicking Approve never executes the write twice.</li></ol>',
+      signal: 'Zero idle compute during long human waits, durable checkpoint storage, checking for stale state before executing after a 24-hour pause, and idempotency against double-approvals.',
+      trap: 'Blocking an async worker or keeping approval state only in process RAM (lost on the very next container deploy).'
+    },
+    {
+      id: 'ai-text-to-sql',
+      cat: 'AI & RAG Design',
+      companies: ['Snowflake', 'Databricks', 'Palantir'],
+      source: 'Snowflake & Databricks · Applied AI Design',
+      step: 6,
+      q: 'Design an enterprise Text-to-SQL assistant over a 500-table data warehouse. How do you solve schema linking, prevent destructive or runaway queries, and ensure accurate business definitions?',
+      answer: '<p>Raw DDL dumping fails at 500 tables — treat Text-to-SQL as <b>semantic retrieval + strict SQL governance</b>:</p><ul><li><b>Semantic Layer &amp; Schema Linking:</b> Don’t stuff 500 table schemas into the prompt. Index curated table/column descriptions, join keys, sample values, and verified business metric definitions (e.g., dbt Semantic Layer / Snowflake Cortex Analyst YAML so "ARR" has one canonical formula) and retrieve only the top 5–10 relevant tables per question.</li><li><b>Few-Shot Verified Queries:</b> Store 50–200 vetted Question → SQL pairs in a vector index and inject the top 3 similar verified SQL examples as few-shot context.</li><li><b>Hard Execution Guardrails:</b> Execute strictly under a <b>read-only DB role</b> with <b>row-level security (RLS)</b> scoped to the asking user; parse the generated SQL AST (e.g., <code>sqlglot</code>) to allow <code>SELECT</code> only; run <code>EXPLAIN</code> / cost-estimator dry-runs, enforce statement timeouts (e.g., 15s) and <code>LIMIT</code> caps; allow 1–2 bounded self-repair turns on syntax errors.</li><li><b>Transparency:</b> Always show the generated SQL, tables used, and row count alongside the answer so analysts can verify trust.</li></ul>',
+      signal: 'Curating a semantic layer for business metrics, retrieving a small table subset + verified SQL examples, AST validation, read-only RLS roles, and query cost/timeout caps.',
+      trap: 'Connecting an LLM directly to a read-write warehouse credential or dumping all 500 raw <code>CREATE TABLE</code> statements into the prompt.'
+    },
+    {
+      id: 'ai-llm-gateway',
+      cat: 'AI & RAG Design',
+      companies: ['Baseten', 'Google', 'Mistral'],
+      source: 'Baseten & Google Cloud · AI Infra Design',
+      step: 12,
+      q: 'Your customer’s app routes traffic across three commercial LLM APIs plus a self-hosted open-weight model (e.g., Mistral/Llama). Design the LLM Gateway for routing, failover, and cost governance.',
+      answer: '<p>Centralize every model call behind a thin, high-availability <b>LLM Gateway proxy</b> (e.g., LiteLLM / custom Envoy+FastAPI service):</p><ul><li><b>Unified Schema &amp; Virtual Keys:</b> Expose one OpenAI-compatible interface to internal apps while managing provider secrets centrally via scoped virtual API keys per team/tenant with hard monthly spend caps and RPM/TPM rate limits.</li><li><b>Smart Routing &amp; Model Cascading:</b> Route simple tasks (classification, routing, extraction) to fast/cheap SLMs or self-hosted endpoints, escalating complex reasoning to frontier models. Track per-provider health (rolling 5xx rate, TTFT, timeout rate).</li><li><b>Outage Failover &amp; Circuit Breakers:</b> When Provider A trips its circuit breaker (e.g., 429 quota wall or 503 outage), automatically fail over to Provider B <b>only within approved compliance regions</b> (never silently fail over an EU/HIPAA workload to a non-compliant endpoint!).</li><li><b>Unified Observability:</b> Emit OpenTelemetry traces recording latency, token counts, cache-hit rates, model version, and dollar cost per tenant/feature.</li></ul>',
+      signal: 'Compliance-aware failover (not breaching data residency during outages), tiered model routing, per-tenant spend caps, and unified OpenTelemetry cost/latency telemetry.',
+      trap: 'Blindly failing over across regions/vendors without checking ZDR/HIPAA/GDPR boundaries, or letting every microservice hold raw provider API keys.'
+    },
+    {
+      id: 'ai-gpu-autoscaling',
+      cat: 'AI & RAG Design',
+      companies: ['Baseten', 'Cohere', 'Mistral'],
+      source: 'Baseten · Model Serving & Infra',
+      step: 10,
+      q: 'An enterprise customer has unpredictable 10x traffic spikes on a self-hosted open-weight LLM. How do you design GPU autoscaling to minimize cold starts without burning budget on idle GPUs?',
+      answer: '<p>Standard CPU-based Kubernetes HPA fails for LLMs — optimize both <b>scaling signals</b> and <b>weight-loading speed</b>:</p><ul><li><b>Scale on LLM-native metrics, not CPU:</b> Autoscale on <b>KV-cache utilization %, waiting queue depth, and P95 TTFT</b> (via KEDA / custom Prometheus adapter), because GPUs stay 95% utilized long before CPU moves.</li><li><b>Slash cold-start time (from ~4 min to &lt;20s):</b> Pre-bake CUDA/vLLM base images on nodes, stream model weights from regional high-throughput NVMe/object caches (e.g., parallel S3/GCS streamer or Run:ai/Tensorizer) directly into GPU memory instead of downloading from HuggingFace Hub at boot, and pre-compile/cache CUDA graphs.</li><li><b>Hybrid Warm-Pool + Burst Overflow:</b> Keep a small baseline of reserved/warm GPUs covering steady P50 traffic, spin up spot/on-demand replicas for sustained spikes, and configure the LLM Gateway to <b>burst overflow traffic to a pay-per-token serverless/commercial endpoint</b> during the 15–30s scale-up window so users never see timeouts.</li></ul>',
+      signal: 'Scaling on KV-cache/queue depth rather than CPU, engineering fast weight streaming, and bursting overflow traffic to serverless APIs during GPU spin-up.',
+      trap: 'Using default Kubernetes CPU > 70% autoscaling and downloading 40GB of weights from HuggingFace on every pod start.'
+    },
+    {
+      id: 'ai-quantization-math',
+      cat: 'AI & RAG Design',
+      companies: ['Baseten', 'Mistral', 'OpenAI'],
+      source: 'Baseten & Mistral · Inference Optimization',
+      step: 10,
+      q: 'A cost-sensitive customer wants to self-host a 70B open-weight model on minimal GPUs. Walk through the GPU VRAM math and the accuracy vs. throughput trade-offs of FP16, FP8, and INT4 (AWQ/GPTQ).',
+      answer: '<p>Do the <b>back-of-the-envelope VRAM math</b> cleanly on the whiteboard, remembering weights are only part of VRAM:</p><ul><li><b>Formula:</b> <code>Weights GB ≈ params_B × (bits / 8)</code>, plus <b>25–35% headroom for KV cache, activations, and CUDA overhead</b>:<ul><li><b>FP16 (16-bit):</b> <code>70 × 2 = 140 GB</code> weights → needs <b>2×80GB H100/A100</b> (with tensor parallelism) just to load, leaving ~20GB for KV cache (tight concurrency).</li><li><b>FP8 (8-bit on H100/L40S):</b> <code>70 × 1 = 70 GB</code> → fits <b>2×80GB with huge KV headroom</b> (or 1×80GB with tiny context). Minimal accuracy loss and native Hopper FP8 Tensor Core speedup.</li><li><b>INT4 (AWQ / GPTQ):</b> <code>70 × 0.5 = 35 GB</code> → fits cleanly on <b>1×80GB GPU</b> with ~45GB left for KV cache!</li></ul></li><li><b>Trade-offs &amp; verification:</b> Quantization slashes memory bandwidth (boosting single-stream decode speed since decode is memory-bound), with AWQ preserving salient activation weights better than naive RTN. Always benchmark the quantized build on the customer’s <b>golden eval set</b> — 4-bit can subtly degrade complex JSON tool-calling, coding, or multilingual edge cases compared to FP8.</li></ul>',
+      signal: 'Fast, accurate VRAM math including KV-cache headroom, knowing decode is memory-bandwidth-bound, and verifying quantized accuracy on the customer’s actual eval set.',
+      trap: 'Assuming a 70GB FP8 model fits comfortably for 50 concurrent users on a single 80GB GPU (forgetting KV cache + activations causes instant OOM).'
+    },
+    {
+      id: 'ai-prompt-caching',
+      cat: 'AI & RAG Design',
+      companies: ['Anthropic', 'OpenAI', 'Google'],
+      source: 'Anthropic & OpenAI · Latency & Cost',
+      step: 4,
+      q: 'A customer’s RAG + tool-using agent sends 12,000 tokens of system rules, tool schemas, and policy docs on every turn, driving up TTFT and API bills. How do you architect prompt caching for high hit rates?',
+      answer: '<p>Prompt caching reuses precomputed <b>prefix KV cache blocks</b> (often cutting cached input costs 50–90% and slashing TTFT), but <b>a single changed token early in the prompt invalidates the entire rest of the cache</b>:</p><ul><li><b>Strict Static-First Ordering:</b> Structure every request from most-static to most-volatile: <code>[1. Tool definitions] → [2. Static system prompt] → [3. Shared tenant policy/reference docs] → [4. Conversation history] → [5. Per-request timestamp, user metadata &amp; live query]</code>.</li><li><b>Avoid classic cache-busters:</b> Never put <code>Current time: 2026-12-07 20:52:11</code>, random request UUIDs, or shuffled JSON tool keys at the top of the system prompt! Put dynamic metadata in the latest user message instead.</li><li><b>Prefix-Aware Routing &amp; TTL:</b> For self-hosted vLLM/SGLang, use prefix-aware load balancing so follow-up turns hit the replica holding that tenant’s warm KV cache. Monitor <code>cache_read_tokens / total_input_tokens</code> in traces as a first-class KPI.</li></ul>',
+      signal: 'Knowing exact prefix-matching mechanics, spotting timestamp/key-ordering cache busters, and tracking cache-hit ratio in telemetry.',
+      trap: 'Injecting the live timestamp or per-user name on line 1 of the system prompt — causing 0% cache hits without realizing it.'
+    },
+    {
+      id: 'ai-messy-pdfs',
+      cat: 'AI & RAG Design',
+      companies: ['Hebbia', 'Snorkel AI', 'Harvey'],
+      source: 'Hebbia & Snorkel AI · Document AI',
+      step: 5,
+      q: 'A financial institution wants to extract structured figures from 100,000 messy, scanned multi-page PDFs with multi-column layouts, nested tables, footnotes, and charts. Design the ingestion and verification pipeline.',
+      answer: '<p>Naive <code>pypdf</code> text extraction destroys financial tables — build a <b>layout-aware, multimodal, verifiable pipeline</b>:</p><ul><li><b>Triage &amp; Layout Parsing:</b> Classify pages first (native digital text vs. scanned/charts/complex tables). Use layout-aware parsers (Docling, Unstructured, LlamaParse, or Azure Document Intelligence) for structured text/tables, and route dense visual pages (charts, complex nested tables, handwritten stamps) to a <b>Vision-Language Model (VLM)</b> rendering pages as high-DPI images.</li><li><b>Preserve Structural Integrity:</b> Output tables as clean Markdown/HTML preserving merged headers, units ("in millions"), and footnote markers — never split a table row from its column headers during chunking. Store exact <b>bounding-box coordinates + page numbers</b> alongside every extracted field for one-click UI highlight verification.</li><li><b>Deterministic Cross-Checks:</b> Validate extracted financials in code (do line items sum to subtotals? Do assets = liabilities + equity? Are units consistent?). Route low-confidence or math-mismatch pages to a Human-in-the-Loop review queue.</li></ul>',
+      signal: 'Triage between fast parsers and VLMs, preserving table headers/units/bounding boxes for verifiable citations, and deterministic accounting cross-checks.',
+      trap: 'Running plain text extraction + fixed 500-character chunking on financial PDFs and trusting the LLM to read jumbled numbers accurately.'
+    },
+    {
+      id: 'ai-air-gapped',
+      cat: 'AI & RAG Design',
+      companies: ['Palantir', 'Anduril', 'Shield AI', 'Cohere'],
+      source: 'Palantir, Anduril & Cohere · Gov/Defense FDE',
+      step: 12,
+      q: 'You need to deploy your full AI platform inside a classified, air-gapped enterprise environment with zero public internet access. How do you handle dependencies, model weights, updates, and observability?',
+      answer: '<p>Eliminate every hidden internet call (CDN fonts, HuggingFace downloads, telemetry pings, license servers) before stepping on-site:</p><ul><li><b>Hermetic Release Bundles:</b> Package all Docker/OCI images, Helm charts, pinned Python wheels/apt packages, tokenizer files, embedding models, and LLM weights into a <b>signed, checksummed offline bundle</b> (SBOM + SHA-256 manifest) mirrored into the customer’s private internal registry (Harbor/Artifactory) and object store.</li><li><b>Disable Hidden Egress Calls:</b> Explicitly configure offline flags (e.g., <code>HF_HUB_OFFLINE=1</code>, bundled <code>tiktoken</code> encodings, local NLTK/Presidio assets, no external SaaS tracing endpoints) and validate in a <b>zero-egress CI test environment</b> before shipping the bundle.</li><li><b>Self-Contained Observability &amp; Updates:</b> Deploy an internal monitoring stack inside the enclave (Prometheus + Grafana + OpenTelemetry Collector + local Langfuse/Phoenix) so logs and traces stay on-prem; support blue/green offline upgrades with instant rollback scripts.</li></ul>',
+      signal: 'Catching hidden runtime downloads (tiktoken/HuggingFace/NLTK), signed SBOM artifact bundles, testing in a zero-egress firewall before on-site deployment, and self-hosted observability.',
+      trap: 'Assuming Docker images alone make an app air-gap ready while libraries silently try to download tokenizers or embedding weights on startup.'
+    },
+    {
+      id: 'ai-voice-clipping',
+      cat: 'Learning & Debugging',
+      companies: ['ElevenLabs', 'Sierra'],
+      source: 'ElevenLabs · Voice AI Debugging',
+      step: 13,
+      q: 'A client reports that voice synthesis audio starts clipping, stuttering, or dropping words as concurrent WebSocket streams scale up. How do you profile and debug it end-to-end?',
+      answer: '<p>Isolate whether the bottleneck is <b>network transport, audio framing/encoding, server concurrency, or TTS pacing</b>:</p><ol><li><b>Check Audio Framing &amp; Jitter Buffer:</b> Verify consistent PCM/Opus sample rate, bit depth, and frame sizes (e.g., 20ms frames) across TTS → proxy → client; mismatched sample rates or tiny/missing client jitter buffers cause audible clicks and clipped words under slight network jitter.</li><li><b>Profile Event-Loop &amp; Backpressure:</b> In Python/Node media servers, synchronous CPU work (audio resampling, JSON logging, blocking codecs) blocks the async event loop across all concurrent WebSockets. Check event-loop lag, TCP send-buffer backpressure, and per-socket queue drops.</li><li><b>Inspect LLM→TTS Chunking &amp; Transport:</b> Splitting TTS input on awkward token boundaries (single words instead of clause/punctuation boundaries) causes unnatural cadence and request overhead. For browser/mobile clients over flaky networks, move client-edge media from TCP WebSockets (head-of-line blocking) to <b>WebRTC (UDP)</b> while keeping WebSockets server-to-server.</li></ol>',
+      signal: 'Systematic layer-by-layer audio debugging: event-loop blocking, sample-rate/frame boundaries, jitter buffers, clause-level TTS chunking, and TCP head-of-line blocking vs. WebRTC.',
+      trap: 'Only blaming the TTS model quality without checking event-loop lag, client jitter buffers, or TCP head-of-line blocking.'
+    },
+    {
+      id: 'beh-pushback-no-ai',
+      cat: 'Behavioral & Pushback',
+      companies: ['Palantir', 'Stripe', 'ElevenLabs'],
+      source: 'ElevenLabs & FDE Discovery · Scoping',
+      step: 0,
+      q: 'A customer insists they want an autonomous LLM agent for user onboarding, but after discovery you realize a deterministic rules engine + simple form solves it faster, cheaper, and with zero hallucination. How do you pitch that?',
+      answer: '<p>Anchor on <b>their business outcome (speed, cost, reliability)</b> so they feel smart for choosing the right tool — not talked down to:</p><ul><li><b>Lead with the outcome &amp; math:</b> "Your goal is cutting onboarding time from 3 days to 10 minutes with 100% compliance accuracy. For the 85% of onboarding that is deterministic checklists and KYC rules, regular code runs in 20ms for $0 and can never hallucinate a compliance rule."</li><li><b>Show where AI <i>does</i> add real leverage:</b> Don’t just say "no AI" — pinpoint the messy unstructured 15% (e.g., parsing uploaded PDFs/IDs or answering free-form customer questions during onboarding) where an LLM genuinely shines.</li><li><b>Propose a clean hybrid architecture:</b> Deterministic workflow spine + targeted LLM extraction/help where unstructured inputs exist. Customers deeply trust FDEs who save them from paying for unnecessary AI complexity — it builds massive credibility for the next bigger deal.</li></ul>',
+      signal: 'Engineering honesty over hype, framing around customer ROI/compliance, and proposing a deterministic core with surgical AI only where unstructured data exists.',
+      trap: 'Building a fragile LLM agent just to say "we used AI," or bluntly telling an executive "your idea doesn’t need AI" without offering a smart hybrid plan.'
+    },
+    {
+      id: 'beh-explain-nondeterminism',
+      cat: 'Behavioral & Pushback',
+      companies: ['OpenAI', 'Anthropic', 'Sierra'],
+      source: 'FDE Academy · Executive Communication',
+      step: 2,
+      q: 'A non-technical enterprise CFO tests your deployed AI assistant twice with the exact same question, sees slightly different wording each time, and flags it as a "bug." How do you explain it and build trust?',
+      answer: '<p>Skip token probabilities and softmax math — use a <b>clear everyday analogy paired with concrete reliability guarantees</b>:</p><ul><li><b>Plain-English analogy:</b> "Think of it like asking your best senior analyst the same question on Monday and Tuesday. Both days they’ll give you the same accurate numbers and recommendation, even if they phrase the sentence slightly differently. Unlike a calculator, language models compose answers word-by-word."</li><li><b>Separate wording variance from factual accuracy:</b> Show what you <i>do</i> lock down deterministically: setting low temperature (<code>0</code>) for consistency, enforcing strict structured JSON schemas for numbers/fields, grounding every claim in source citations, and running automated math/policy checks in regular code.</li><li><b>Prove consistency with numbers:</b> Show the golden-set eval report ("Across 200 real CFO questions run 5 times each, factual accuracy is 98.5% with 0 calculation errors — wording varies, facts don’t").</li></ul>',
+      signal: 'Translating probabilistic inference into calm executive language, distinguishing stylistic variance from factual reliability, and backing it with repeated-run eval metrics.',
+      trap: 'Diving into logits, GPU floating-point non-determinism, and top-p sampling in front of a CFO, or promising "temperature=0 makes it 100% deterministic."'
+    },
+    {
+      id: 'ai-async-guardrail-race',
+      cat: 'AI & RAG Design',
+      companies: ['Anthropic', 'OpenAI', 'Scale AI'],
+      source: 'Anthropic & AI Safety · Production Security',
+      step: 9,
+      q: 'To save latency, an engineering team runs input safety and prompt-injection guardrails asynchronously in parallel with the LLM call. Why is this a critical vulnerability for tool-calling agents, and how do you fix it?',
+      answer: '<p>Parallel/async guardrails work fine for <b>pure text streaming</b> (you can abort the stream before displaying it), but they create a <b>TOCTOU (Time-of-Check vs. Time-of-Use) race condition</b> once the LLM can execute tools:</p><ul><li><b>The vulnerability:</b> If the LLM generates a tool call (e.g., <code>send_email</code> or <code>delete_record</code>) in 300ms while the parallel guardrail classifier takes 500ms, the agent executes the irreversible side effect <i>before</i> the guardrail flags the prompt injection!</li><li><b>The fix — Gate at the Action Boundary:</b> Keep cheap, fast checks (regex PII, deterministic allowlists, tiny &lt;30ms classifiers) synchronous upfront; you can still run heavier classifiers in parallel with LLM generation <b>as long as your tool dispatcher awaits the guardrail verdict before executing any state-changing or external tool call</b> (buffer the proposed tool call until the security check resolves green).</li></ul>',
+      signal: 'Spotting the side-effect race condition between parallel guardrails and tool execution, and gating tool dispatch while still overlapping generation latency.',
+      trap: 'Assuming async guardrails are always safe as long as you kill the response stream after the guardrail fails.'
+    },
+    {
+      id: 'code-log-parser',
+      cat: 'Practical Coding & SQL',
+      companies: ['Palantir', 'Stripe', 'Databricks'],
+      source: 'Palantir / Stripe / Reddit · Live Coding',
+      step: 14,
+      q: 'Live coding task: Given a messy, multi-format deployment log file containing network timeouts, multi-line stack traces, and custom error codes, write a Python script to parse, group root causes by frequency, and output a structured JSON summary.',
+      answer: '<p>Demonstrate <b>defensive parsing of dirty real-world logs</b> with O(1) streaming memory:</p><ul><li><b>Clarify messy edge cases first:</b> Multi-line stack traces (continuation lines without a leading timestamp), mixed timestamp formats/timezones, corrupt/truncated lines, and whether "same root cause" means normalizing dynamic IDs (IPs, UUIDs, request IDs, line numbers) before grouping.</li><li><b>Clean streaming design:</b> Stream line-by-line via a generator yielding complete log entries (buffering continuation lines until the next timestamp header matches a compiled regex). Normalize error messages by scrubbing UUIDs/IPs/numbers into placeholders (<code>&lt;UUID&gt;</code>, <code>&lt;IP&gt;</code>) so 500 timeouts to different IPs aggregate into 1 root-cause bucket.</li><li><b>Structured JSON output:</b> Use <code>collections.Counter</code> / dataclass accumulators tracking <code>count</code>, <code>first_seen</code>, <code>last_seen</code>, <code>error_code</code>, and 1–2 representative raw samples, plus an explicit <code>unparsed_lines</code> counter so bad lines are never silently dropped.</li></ul>',
+      signal: 'Handling multi-line stack traces, normalizing dynamic IDs before grouping, streaming line-by-line, and reporting unparsed line counts cleanly.',
+      trap: 'Assuming every line is valid single-line JSON or grouping raw error strings verbatim (creating 500 separate buckets for 500 request UUIDs).'
+    },
+    {
+      id: 'decomp-nyc-traffic',
+      cat: 'Decomposition',
+      companies: ['Palantir'],
+      source: 'Palantir · Blind & TechPrep Classic',
+      step: 0,
+      q: 'Decomposition classic: Design a system to monitor, map, and optimize traffic flow and emergency incident response across New York City. Who are the users, what data do you use, and what is your Week-1 MVP?',
+      answer: '<p>Avoid boiling the ocean — narrow to <b>one concrete operational decision</b> first:</p><ul><li><b>Clarify mission &amp; primary users:</b> City DOT traffic ops managers (adjusting signal timing/rerouting) and 911/EMS dispatchers (clearing bottlenecks blocking emergency vehicles) have very different needs. Pick one primary user for Phase 1 (e.g., DOT incident desk reducing incident clearance &amp; ambulance delay).</li><li><b>Data sources &amp; ontology:</b> Combine road-segment graph (intersections/corridors), GPS speed probes (taxis/buses/connected fleets), loop/camera feeds, 911/Waze incident reports, and planned construction closures — all snapped to a canonical road-segment ID despite messy GPS jitter and staggered update cadences.</li><li><b>Week-1 MVP:</b> Live corridor anomaly map comparing current segment travel time vs. historical same-day/same-hour baseline, auto-correlating sudden speed drops with 911/construction feeds into a single prioritized incident queue for operators. Defer automated traffic-light control (massive safety/regulatory bar) to later phases with human sign-off.</li></ul>',
+      signal: 'Narrowing a city-scale prompt to one operator decision, snapping disparate messy feeds to a canonical road-segment model, and recognizing safety boundaries around automated signal control.',
+      trap: 'Immediately proposing autonomous AI traffic-light control across all 13,000 NYC intersections in Week 1.'
+    },
+    {
+      id: 'decomp-snowflake-silos',
+      cat: 'Decomposition',
+      companies: ['Snowflake', 'Databricks'],
+      source: 'Snowflake · FDE / Applied AI System Design',
+      step: 12,
+      q: 'A retail enterprise has data fragmented across AWS S3, an on-premise Oracle database, and third-party SaaS tools, and wants governed AI analytics without copying sensitive data everywhere. Design the architecture.',
+      answer: '<p>Focus on <b>governed unification, minimal data movement, and clear security boundaries</b>:</p><ul><li><b>Ingestion &amp; Open Formats:</b> Keep raw/large S3 files in place via <b>Iceberg/Delta external tables</b> (zero-copy read) where possible; stream incremental changes from on-prem Oracle via CDC (Debezium/Fivetran/AWS DMS over PrivateLink) and pull SaaS APIs on scheduled incremental connectors into the Bronze landing zone.</li><li><b>Unified Governance &amp; Masking:</b> Apply column-level dynamic data masking (PII hashed/masked by role), row-access policies by store/region, and lineage tagging centrally inside the warehouse/lakehouse catalog (Snowflake Horizon / Unity Catalog) so downstream BI dashboards and AI apps inherit identical access rules automatically.</li><li><b>Embedded AI Layer:</b> Run LLM/Cortex/Mosaic workloads <i>inside</i> the data platform boundary (data never leaves the governed VPC), backed by a curated Gold semantic layer for reliable retail KPIs (inventory turn, margin, stockouts).</li></ul>',
+      signal: 'Minimizing unnecessary copies (Iceberg/zero-copy), centralizing RBAC/PII masking once in the catalog, and bringing AI compute to the governed data instead of exporting sensitive data out.',
+      trap: 'Building separate ad-hoc ETL scripts with hardcoded DB credentials for every single AI use case.'
+    },
+    {
+      id: 'code-stripe-flashsale',
+      cat: 'Practical Coding & SQL',
+      companies: ['Stripe', 'Ramp'],
+      source: 'Stripe & Ramp · Integration Reliability',
+      step: 6,
+      q: 'During a flash sale, an enterprise merchant’s webhook consumer slows down, causing retries to pile up and triggering duplicate order fulfillments. Redesign the webhook delivery, idempotency, and API versioning.',
+      answer: '<p>Solve both <b>the duplicate-fulfillment bug</b> and <b>the retry-storm outage</b>:</p><ul><li><b>Eliminate duplicates (Idempotency):</b> Every webhook carries a stable <code>event_id</code>. The merchant’s receiver must insert <code>event_id</code> into a DB table with a <code>UNIQUE</code> constraint inside the same transaction as enqueuing fulfillment (or pass <code>Idempotency-Key</code> downstream) — duplicates immediately return <code>200 OK</code> as a safe no-op.</li><li><b>Stop retry storms (Sender + Receiver):</b> Receiver must verify HMAC signature, enqueue raw event, and return <code>202 Accepted</code> in &lt;50ms (decoupling slow ERP/fulfillment work). Sender enforces per-endpoint concurrency caps, exponential backoff + jitter, circuit breaking on sustained 5xx/timeouts, and a reconciliation <code>GET /events?since=</code> endpoint so merchants recover cleanly after outages.</li><li><b>Backward-compatible versioning:</b> Pin each merchant’s webhook endpoint to an explicit API version date (additive-only field changes within a version; explicit opt-in upgrades with dual-delivery testing) so schema evolutions never break live checkout flows.</li></ul>',
+      signal: 'Transactional idempotency on event_id, fast 202 ingestion decoupling, per-endpoint sender backpressure, reconciliation polling, and pinned additive API versioning.',
+      trap: 'Increasing webhook timeouts from 5s to 60s (just exhausts worker threads faster and worsens the flash-sale pileup).'
+    },
+    {
+      id: 'decomp-robotics-sim',
+      cat: 'Decomposition',
+      companies: ['Applied Intuition', 'Shield AI', 'Anduril'],
+      source: 'Applied Intuition & Shield AI · Edge & Sim FDE',
+      step: 12,
+      q: 'Design a pipeline to ingest, index, and search terabytes of multi-modal vehicle/drone sensor logs (LiDAR, camera, CAN bus) so engineers can find rare failure scenarios and replay them in simulation.',
+      answer: '<p>Never copy raw terabytes blindly — separate <b>lightweight metadata/event indexing</b> from <b>heavy raw sensor blobs</b>:</p><ul><li><b>Edge Triage &amp; Upload:</b> On-vehicle/dock ingest extracts compact metadata (timestamps, GPS, kinematics, disengagement/fault triggers, perception bounding boxes) and keyframe thumbnails first, uploading raw LiDAR/video chunks (MCAP/Parquet/compressed bags) lazily to tiered object storage (S3) by trigger priority (disengagements &gt; near-misses &gt; routine miles).</li><li><b>Hybrid Search Index:</b> Store time-aligned structured telemetry in a columnar/time-series store (ClickHouse/Parquet) for fast exact queries (<code>speed &gt; 40 AND hard_brake = true</code>), paired with multimodal embeddings (CLIP/VLM captions on keyframes) in a vector index for semantic queries ("cyclist crossing in heavy rain at night").</li><li><b>Deterministic Sim Replay:</b> Clicking any matching 30-second clip resolves exact byte-range slices from object storage into a reproducible simulation scenario bundle (pinned sensor timestamps + initial actor states) for CI regression testing.</li></ul>',
+      signal: 'Separating cheap metadata/embedding search from heavy raw blobs, prioritized edge upload, hybrid structured + multimodal search, and byte-range deterministic sim slicing.',
+      trap: 'Attempting to embed every single raw 30fps video frame or run full-table scans over raw LiDAR files for every engineer query.'
+    },
+    {
+      id: 'beh-outside-job-desc',
+      cat: 'Behavioral & Pushback',
+      companies: ['Palantir', 'OpenAI', 'Scale AI'],
+      source: 'Palantir & FDE Academy · High-Agency Behavioral',
+      step: 0,
+      q: 'Tell me about a time a customer deployment was blocked by something completely "outside your job description" (e.g., their broken CI/CD, firewall/IAM rules, or messy data vendor). How did you handle it?',
+      answer: '<p>This directly tests <b>FDE extreme ownership + collaborative diplomacy</b>:</p><ul><li><b>Diagnose across the boundary:</b> Don’t toss a Jira ticket over the fence and wait 3 weeks. Dig in enough to pinpoint the exact blocker (e.g., an asymmetric VPC route table, a missing SAML claim, or a broken GitHub Actions runner) and reproduce it with minimal proof.</li><li><b>Unblock collaboratively without stepping on toes:</b> Prepare the concrete fix (exact Terraform diff, IAM policy JSON, or curl repro) and pair with the customer’s IT/infra owner so <i>they</i> stay in control of their security perimeter while you eliminate 90% of their legwork.</li><li><b>Turn the one-off fix into leverage:</b> Document the pre-flight checklist / diagnostic script so future customer deployments catch that exact firewall or IAM issue on Day 1 instead of Day 14.</li></ul>',
+      signal: 'Extreme agency ("not my ticket" is not in an FDE’s vocabulary), respect for customer IT/security ownership, and turning field fixes into reusable pre-flight checks.',
+      trap: 'Saying "I escalated to their IT team and waited," OR cowboy-modifying customer production infra without getting their owner’s review.'
+    },
+    {
+      id: 'ai-checkpoint-dist',
+      cat: 'AI & RAG Design',
+      companies: ['OpenAI', 'Anthropic', 'Baseten'],
+      source: 'OpenAI & Anthropic · Infra System Design',
+      step: 12,
+      q: 'Design a system to distribute a 140GB model checkpoint to a fleet of 500 GPU inference workers during a zero-downtime rollout without saturating central object storage.',
+      answer: '<p>500 workers × 140GB = <b>70TB fan-out</b> — naive parallel downloads from S3/GCS will throttle bandwidth and stall rollouts:</p><ul><li><b>Chunked Content-Addressed Distribution:</b> Split the checkpoint into fixed-size content-addressed shards (e.g., 64–256MB safetensors chunks with SHA-256 digests) so unchanged layers across LoRA/minor updates aren’t re-transferred.</li><li><b>P2P / Regional Tree Fan-Out:</b> Use a <b>peer-to-peer BitTorrent/Dragonfly-style distribution layer</b> (or regional NVMe caching proxies / rack-local seeders) so central object storage serves the 140GB only a handful of times while GPU nodes saturate fast intra-cluster east-west networking (100–400Gbps) exchanging shards in parallel.</li><li><b>Zero-Downtime Rolling Swap:</b> Pre-stage weights onto local NVMe SSDs <i>before</i> draining traffic; roll out via canary (1% → 10% → 50% → 100%) with automated eval/latency/error health gates; keep the previous checkpoint cached on NVMe for sub-minute instant rollback.</li></ul>',
+      signal: 'Doing the 70TB fan-out math, eliminating central-storage bottlenecks via P2P/rack-local caching, content-addressed shard verification, and NVMe pre-staging for instant rollback.',
+      trap: 'Having all 500 pods run <code>aws s3 cp</code> simultaneously at container startup while taking down live traffic.'
+    },
+    {
+      id: 'ai-agent-sandbox',
+      cat: 'AI & RAG Design',
+      companies: ['OpenAI', 'Anthropic', 'Cursor'],
+      source: 'OpenAI & Anthropic · Agent Infra Round',
+      step: 9,
+      q: 'An AI coding or data-analysis agent needs to execute untrusted LLM-generated Python/Bash code for enterprise users. Design a fast, multi-tenant execution sandbox with strong isolation.',
+      answer: '<p>Never run LLM-generated code via raw <code>exec()</code> or a plain shared Docker container — treat it as <b>hostile untrusted code</b>:</p><ul><li><b>Strong Kernel-Level Isolation:</b> Run each session inside a lightweight <b>microVM (Firecracker / Kata Containers)</b> or gVisor sandbox rather than standard shared-kernel Docker containers, preventing container-escape exploits against neighboring tenants or host metadata endpoints (<code>169.254.169.254</code>).</li><li><b>Network &amp; Resource Containment:</b> Default-deny all outbound internet egress (allowlist only approved internal proxies/registries if needed); enforce strict cgroup caps on CPU, RAM, PIDs (stop fork bombs), ephemeral disk quota, and wall-clock execution timeouts.</li><li><b>Sub-Second Startup UX:</b> Maintain a warm pool of pre-booted microVM snapshots (with Python/pandas/numpy already imported in memory) so cold execution feels instant (&lt;200ms), wiping and recycling every VM cleanly after session termination.</li></ul>',
+      signal: 'Knowing why plain Docker isn’t enough for untrusted multi-tenant code (Firecracker/gVisor), blocking cloud metadata SSRF, cgroup/fork-bomb caps, and warm VM snapshots for low latency.',
+      trap: 'Suggesting Python <code>exec()</code> in a restricted globals dict or running untrusted code inside the same container as your backend API keys.'
     }
   ];
 

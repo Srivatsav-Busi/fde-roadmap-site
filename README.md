@@ -10,7 +10,8 @@ Image credits and licences are shown beside each figure.
 ## Files
 
 - `index.html` is the home page.
-- `step00.html` to `step14.html` are the 15 steps. Each file is self-contained.
+- `glossary.html` is the searchable beginner Jargon Decoder and 1-page FDE Cheat Sheet.
+- `step00.html` to `step14.html` are the 15 steps (each self-contained, with plain-English explanations, everyday analogies, interactive labs, customer Q&As, and quizzes).
 - `.nojekyll` tells GitHub Pages to serve the files as they are.
 
 ## Publish on GitHub Pages

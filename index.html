@@ -717,6 +717,13 @@ FDE.HUES = [25, 165, 300, 215, 350, 140, 265, 190, 325, 240, 10, 155, 285, 205, 
 .step-card p { font-size: 14px; line-height: 1.45; color: oklch(0.95 0.03 var(--sh)); }
 .step-card .labs { font: 600 11.5px/1.5 var(--font-mono); color: var(--tint); margin-top: auto; }
 .step-card .prog { align-self: flex-start; font: 600 11.5px/1 var(--font-body); padding: 5px 9px; border-radius: 999px; background: oklch(0.99 0.01 var(--sh)); color: oklch(0.4 0.17 var(--sh)); }
+.glossary-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px 22px; border-radius: var(--r); border: 2px solid var(--ink); background: var(--accent-soft); text-decoration: none; color: var(--ink); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.glossary-banner:hover { transform: translateY(-2px); box-shadow: 0 8px 20px oklch(0.3 0.06 var(--h) / 0.16); }
+.glossary-banner h2 { font-size: clamp(19px, 2.4vw, 24px); margin-top: 4px; }
+.glossary-banner p { color: var(--ink-2); font-size: 14.5px; max-width: 62ch; margin-top: 4px; }
+.glossary-cta { font: 600 14px/1 var(--font-body); padding: 11px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); white-space: nowrap; }
+.hero-pill { font: 600 12px/1 var(--font-body); padding: 6px 11px; border-radius: 999px; background: oklch(0.99 0.01 var(--h) / 0.16); color: oklch(0.99 0.01 var(--h)); text-decoration: none; border: 1px solid oklch(0.99 0.01 var(--h) / 0.3); }
+.hero-pill:hover { background: oklch(0.99 0.01 var(--h) / 0.28); }
 @media (prefers-color-scheme: dark) {
   .step-card { --hero: oklch(0.4 0.16 var(--sh)); }
 }
@@ -727,15 +734,26 @@ FDE.HUES = [25, 165, 300, 215, 350, 140, 265, 190, 325, 240, 10, 155, 285, 205, 
   <div class="wrap">
     <div class="hero-top">
       <span class="eyebrow">Interactive study companion</span>
-      <span class="eyebrow">15 steps · 8 phases</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px">
+        <a class="hero-pill" href="glossary.html">Glossary &amp; Cheat Sheet</a>
+        <span class="eyebrow">15 steps · 8 phases</span>
+      </div>
     </div>
     <div class="hero-text">
       <h1>Forward Deployed Engineer Roadmap</h1>
-      <p class="tagline">One page per step, in the order of a customer engagement. Each page has hands-on labs, sourced figures, a card for every reading in that step, and a short quiz.</p>
+      <p class="tagline">One page per step, in the order of a customer engagement. Each page has plain-English explanations, everyday analogies, hands-on labs, sourced figures, customer Q&amp;As, and a short quiz.</p>
     </div>
   </div>
 </header>
 <div class="wrap" style="display:flex;flex-direction:column;gap:40px;padding-block:44px 64px">
+  <a class="glossary-banner" href="glossary.html">
+    <div>
+      <span class="kicker">Start here if you're new</span>
+      <h2>Beginner Jargon Decoder &amp; 1-Page FDE Cheat Sheet</h2>
+      <p>73 AI, enterprise, cloud, and interview terms decoded in plain English with everyday analogies — plus quick decision tables and mental-math formulas.</p>
+    </div>
+    <span class="glossary-cta">Open Glossary →</span>
+  </a>
   <div id="phases" style="display:flex;flex-direction:column;gap:36px"></div>
   <p class="credit">A study companion to the <a href="https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap" target="_blank" rel="noopener">Forward Deployed Engineer Roadmap</a> by Amit Shekhar, Outcome School. The step order and the reading list are from that roadmap. The explanations, labs and quizzes here are original, and the numbers inside labs are adjustable examples, not benchmarks. Image credits and licences are shown beside each figure.</p>
 </div>
@@ -744,21 +762,21 @@ FDE.HUES = [25, 165, 300, 215, 350, 140, 265, 190, 325, 240, 10, 155, 285, 205, 
 (function () {
   var el = FDE.el;
   var INFO = [
-    ['The six words you will hear in the first customer meeting, placed on one picture.', 'Six words on one system · Customer-request drill · Quantization'],
+    ['The six words you will hear in the first customer meeting, plus discovery call, ROI and adoption basics.', 'Six words · Customer discovery · Quantization'],
     ['Enough machine learning to talk to a customer\'s data team and judge whether a model is good.', 'Threshold and confusion matrix · Gradient descent · Overfitting'],
     ['How a model turns text into tokens and tokens into a next-word guess.', 'Tokenizer · Next-token sampler · Context window'],
     ['There is no single best model. It depends on task, budget, latency and where data may go.', 'Model picker · Routing simulator · Mixture of experts'],
-    ['The fastest and cheapest win at a customer: say exactly what you want, with the right tokens in the window.', 'Prompt builder · Reasoning techniques · Compaction and caching'],
-    ['Make a model answer from the customer\'s own documents: find the right passages, then write from them.', 'RAG pipeline · Chunking · Hybrid search · Nearest neighbour'],
-    ['How an LLM goes from answering questions to doing work inside the customer\'s systems.', 'Agent loop · Four patterns · Function calling vs MCP vs A2A'],
+    ['The fastest and cheapest win at a customer: clear instructions, structured JSON outputs, and the right context.', 'Prompt builder · Reasoning · Compaction & caching'],
+    ['Make a model answer from customer data safely: retrieval, hybrid search, permissions (ACLs) and freshness.', 'RAG pipeline · Chunking · Hybrid search · Enterprise ACLs'],
+    ['How an LLM goes from answering questions to safely doing work inside messy customer APIs and legacy databases.', 'Agent loop · MCP vs A2A · Idempotency & retries'],
     ['What makes an agent reliable, and how coding agents let you ship a prototype in days.', 'Harness anatomy · Graph workflow · Coding agent loop'],
     ['Measure whether the system is good, prove it with the customer\'s test cases, and watch it live.', 'Eval harness · RAG metrics · Trace viewer'],
-    ['What the model may say, what it may do, and how attackers try to break both.', 'Prompt-injection sandbox · Watermark · Data poisoning'],
-    ['Where the seconds and the money go in an LLM request, and the levers that cut both.', 'Latency and cost calculator · KV cache · Batching · GPU fit'],
+    ['Safety guardrails, prompt injection defense, plus enterprise privacy: PII, ZDR, SOC 2/HIPAA, and VPC isolation.', 'Prompt-injection sandbox · Compliance & VPC · Watermark'],
+    ['Where the seconds and money go: KV cache, chunked prefill, multi-GPU scaling, and back-of-the-envelope math.', 'Latency & cost calculator · KV cache · Batching · GPU fit'],
     ['When prompting and RAG are not enough: is fine-tuning the right call, and which method fits.', 'Decision ladder · LoRA calculator · Distillation'],
-    ['Draw the whole AI system on a whiteboard, and advise where it should run.', 'Architecture on three clouds · Where to run · Hardware'],
+    ['Draw the whole AI system on a whiteboard (8-step framework), plus Docker, Terraform, VPCs and hardware.', 'Architecture on 3 clouds · DevOps basics · Hardware'],
     ['One production system that uses everything so far, inside a conversation that answers in about a second.', 'Latency budget · Turn-taking · Barge-in · Phone call ladder'],
-    ['What the three kinds of FDE interview round check, and a way to practise each.', 'Coding with agents · Customer scenarios · Self-assessment']
+    ['Every real FDE interview round: coding with agents, Decomposition, Re-engineering, Learning, and behavioral stories.', 'Coding with agents · Decomposition · Customer scenarios']
   ];
   var host = FDE.$('#phases');
   FDE.PHASES.forEach(function (p, pi) {

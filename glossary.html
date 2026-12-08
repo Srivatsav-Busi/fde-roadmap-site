@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root { color-scheme: light dark; } body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }
+
+.glossary-hero h1 { font-size: clamp(32px, 5.4vw, 56px); font-weight: 800; max-width: 18em; }
+.cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+.cheat-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.cheat-card h3 { font-size: 18px; }
+.cheat-card ul, .cheat-card ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; color: var(--ink-2); }
+.cheat-card li b { color: var(--ink); }
+.formula-box { background: var(--surface-2); border-radius: var(--r-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--ink); }
+.term-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 12px; align-items: start; }
+.term-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.term-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.term-abbr { font: 700 18px/1.2 var(--font-display); color: var(--ink); }
+.term-step { font: 600 11px/1 var(--font-mono); padding: 5px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); text-decoration: none; white-space: nowrap; }
+.term-step:hover { background: var(--accent); color: var(--on-accent); }
+.term-full { font: 600 13px/1.3 var(--font-mono); color: var(--ink-2); }
+.term-def { font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.term-analogy { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: var(--r-sm); padding: 9px 11px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.term-analogy b { display: block; font: 600 10.5px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-strong); margin-bottom: 4px; }
+.hero-pill { font: 600 12px/1 var(--font-body); padding: 6px 11px; border-radius: 999px; background: oklch(0.99 0.01 var(--h) / 0.16); color: oklch(0.99 0.01 var(--h)); text-decoration: none; border: 1px solid oklch(0.99 0.01 var(--h) / 0.3); }
+.hero-pill:hover { background: oklch(0.99 0.01 var(--h) / 0.28); }
+
+</style>
+</head>
+<body>
+<main style="display:contents">
+<header class="hero glossary-hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <a class="eyebrow" href="./">← Forward Deployed Engineer Roadmap</a>
+      <span class="eyebrow">Beginner Reference · 73 Terms</span>
+    </div>
+    <div class="hero-text">
+      <h1>Jargon Decoder &amp; FDE Cheat Sheet</h1>
+      <p class="tagline">New to AI or enterprise engineering? Every acronym across all 15 steps explained in plain English with an everyday analogy — plus a 1-page decision cheat sheet for customer meetings and interviews.</p>
+    </div>
+    <nav class="rail" aria-label="Jump to any step">
+      <a href="step00.html" title="Step 00">00</a>
+      <a href="step01.html" title="Step 01">01</a>
+      <a href="step02.html" title="Step 02">02</a>
+      <a href="step03.html" title="Step 03">03</a>
+      <a href="step04.html" title="Step 04">04</a>
+      <a href="step05.html" title="Step 05">05</a>
+      <a href="step06.html" title="Step 06">06</a>
+      <a href="step07.html" title="Step 07">07</a>
+      <a href="step08.html" title="Step 08">08</a>
+      <a href="step09.html" title="Step 09">09</a>
+      <a href="step10.html" title="Step 10">10</a>
+      <a href="step11.html" title="Step 11">11</a>
+      <a href="step12.html" title="Step 12">12</a>
+      <a href="step13.html" title="Step 13">13</a>
+      <a href="step14.html" title="Step 14">14</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" style="display:flex;flex-direction:column;gap:48px;padding-block:44px 64px">
+
+  <section>
+    <div class="sec-head">
+      <span class="kicker">Quick reference</span>
+      <h2>The 1-page FDE cheat sheet</h2>
+      <p>Keep these four decision rules and three mental-math formulas handy before any customer discovery call or system design interview.</p>
+    </div>
+    <div class="cheat-grid">
+      <article class="cheat-card">
+        <span class="kicker">Decision 1 · Approach</span>
+        <h3>Regular code vs. Prompt vs. RAG vs. Fine-tuning</h3>
+        <ul>
+          <li><b>Regular code / SQL / Rules:</b> Exact math, strict business rules, lookups. Free, instant, zero hallucination.</li>
+          <li><b>Prompting + Structured Outputs:</b> Always start here for language tasks. Fastest &amp; cheapest first win.</li>
+          <li><b>RAG:</b> Model needs private or changing facts (manuals, tickets, DBs). No weights change.</li>
+          <li><b>Fine-tuning (LoRA/DPO):</b> Only when prompts &amp; RAG fail on house style, narrow format, or distilling a cheaper small model.</li>
+        </ul>
+      </article>
+
+      <article class="cheat-card">
+        <span class="kicker">Decision 2 · Control</span>
+        <h3>Fixed workflow vs. AI Agent</h3>
+        <ul>
+          <li><b>Fixed workflow in code / graph:</b> Steps are known in advance (extract → validate → save). Cheaper, deterministic, easy to audit.</li>
+          <li><b>AI Agent (LLM in a loop):</b> Use when the path depends on what tools return and cannot be hard-coded upfront.</li>
+          <li><b>Safety rule:</b> Put <b>idempotency keys</b> on every write tool, <b>max-step budgets</b> on loops, and <b>Human-in-the-Loop</b> approval before money or emails move.</li>
+        </ul>
+      </article>
+
+      <article class="cheat-card">
+        <span class="kicker">Decision 3 · Discovery</span>
+        <h3>First 5 questions in any meeting</h3>
+        <ol>
+          <li><b>Who</b> is the actual human user sitting at the screen?</li>
+          <li><b>How</b> do they do this manually today (including messy spreadsheets)?</li>
+          <li><b>Volume &amp; stakes:</b> how often, and what breaks if AI is wrong?</li>
+          <li><b>Data &amp; security:</b> where do files live, who has access (ACLs), and can data leave the VPC?</li>
+          <li><b>Definition of done:</b> what single metric proves a 2-week pilot worked?</li>
+        </ol>
+      </article>
+
+      <article class="cheat-card">
+        <span class="kicker">Decision 4 · Mental math</span>
+        <h3>3 back-of-the-envelope formulas</h3>
+        <div class="formula-box">
+          <b>1) GPU Weights (GB):</b><br>
+          params_B × (bits ÷ 8) + 30% KV headroom<br>
+          <i>Ex: 70B @ 4-bit ≈ 35 GB → fits 1×80 GB GPU</i>
+        </div>
+        <div class="formula-box">
+          <b>2) Monthly API Bill:</b><br>
+          reqs/mo × (in_tok/1M × $in + out_tok/1M × $out)<br>
+          <i>Watch out: output tokens cost 3x–5x input!</i>
+        </div>
+        <div class="formula-box">
+          <b>3) Active Concurrency (Little's Law):</b><br>
+          requests/sec × avg_latency_sec<br>
+          <i>Ex: 10 req/s × 3s = 30 simultaneous streams</i>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="kicker">Searchable dictionary</span>
+      <h2>Every FDE term in plain English</h2>
+      <p>Type any acronym or everyday word (like <i>memory</i>, <i>security</i>, <i>salary</i>, <i>phone</i>, or <i>JSON</i>) to decode it and jump straight to the matching chapter.</p>
+    </div>
+
+    <div class="concept-tools">
+      <input type="search" id="g-search" placeholder="Search acronyms, concepts, or analogies…" aria-label="Search glossary">
+      <div class="seg" id="g-cats" role="group" aria-label="Filter by category"></div>
+      <div class="progress"><span id="g-count"></span></div>
+    </div>
+
+    <div class="term-grid" id="g-grid"></div>
+    <p class="empty" id="g-empty" hidden>No term matches that search. Try a shorter keyword.</p>
+  </section>
+
+  <footer style="display:flex;flex-direction:column;gap:14px">
+    <div class="pager">
+      <a class="prev" href="./"><span class="dir">Home</span><span class="ttl">All 15 Roadmap Steps</span></a>
+      <a class="next" href="step00.html"><span class="dir">Start learning · Step 0</span><span class="ttl">Must Know + Discovery</span></a>
+    </div>
+    <p class="credit">Part of the interactive study companion to the <a href="https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap" target="_blank" rel="noopener">Forward Deployed Engineer Roadmap</a> by Amit Shekhar, Outcome School, expanded with enterprise deployment and interview prep essentials.</p>
+  </footer>
+
+</div>
+</main>
+<script>
+(function () {
+  var TERMS = [{"abbr": "LLM", "full": "Large Language Model", "cat": "AI & LLM Basics", "step": 0, "def": "An AI model trained on vast text to predict the next token, enabling writing, summarizing, coding, and reasoning.", "analogy": "A brilliantly well-read intern who knows the public internet but has never seen your company's private files."}, {"abbr": "Token", "full": "Text chunk read by an LLM", "cat": "AI & LLM Basics", "step": 2, "def": "The small pieces of text (roughly ¾ of an English word on average) that LLMs actually read, generate, and bill by.", "analogy": "Lego bricks of language: common words are 1 brick; weird IDs or code break into several smaller bricks."}, {"abbr": "Context Window", "full": "Working memory per call", "cat": "AI & LLM Basics", "step": 2, "def": "The maximum total tokens (instructions + chat history + retrieved docs + reply) an LLM can see in a single API call.", "analogy": "The size of the desk in front of the model — everything needed for this answer has to fit on the desk at once."}, {"abbr": "Temperature", "full": "Randomness dial (0 to ~2)", "cat": "AI & LLM Basics", "step": 2, "def": "Controls how predictable vs. creative the model's next-token choices are. Use ~0 for extraction/JSON; higher for brainstorming.", "analogy": "At 0 the model is a strict accountant picking the safest word; turned up, it takes creative swings."}, {"abbr": "Logits & Softmax", "full": "Raw scores → probabilities", "cat": "AI & LLM Basics", "step": 1, "def": "Logits are raw unnormalized scores for every possible answer; Softmax turns them into clean probabilities summing to 100%.", "analogy": "Judges' raw scorecards (logits) converted into clean voting percentages (softmax)."}, {"abbr": "Logprobs", "full": "Token confidence scores", "cat": "AI & LLM Basics", "step": 2, "def": "The log-probability the model assigned to each chosen token, revealing whether it was 99% sure or guessing 51/49.", "analogy": "Seeing whether the student circled 'B' with total certainty or tossed a coin."}, {"abbr": "Hallucination", "full": "Confident fabricated output", "cat": "AI & LLM Basics", "step": 2, "def": "When an LLM invents plausible-sounding facts, citations, or IDs because it predicts likely text rather than verifying truth.", "analogy": "An improv actor rewarded for never pausing — if a fact is missing, they make up a smooth-sounding line."}, {"abbr": "SLM", "full": "Small Language Model", "cat": "AI & LLM Basics", "step": 3, "def": "A compact model (roughly 1B–14B parameters) that runs fast and cheap for focused tasks like tagging, routing, or extraction.", "analogy": "A nimble scooter instead of an 18-wheeler — faster, cheaper, and easy to park on a small GPU."}, {"abbr": "LRM", "full": "Large Reasoning Model", "cat": "AI & LLM Basics", "step": 3, "def": "A model trained to generate hidden chain-of-thought 'thinking tokens' before answering hard logic, math, or coding problems.", "analogy": "A specialist using scratch paper before answering — smarter on tough puzzles, slower and pricier on simple ones."}, {"abbr": "MoE", "full": "Mixture of Experts", "cat": "AI & LLM Basics", "step": 3, "def": "An architecture with many specialist sub-networks where only a few activate per token — fast per token, still large in GPU memory.", "analogy": "A hospital with 16 specialists on payroll where each patient only sees 2 — quick visits, full building rent."}, {"abbr": "VLM", "full": "Vision-Language Model", "cat": "AI & LLM Basics", "step": 3, "def": "A multimodal model that reads images and text together — great for messy scanned PDFs, charts, receipts, and UI screenshots.", "analogy": "Handing an analyst a screenshot instead of making them read a garbled text dump."}, {"abbr": "RAG", "full": "Retrieval-Augmented Generation", "cat": "RAG & Search", "step": 5, "def": "Fetching relevant passages from customer documents at question time and pasting them into the prompt so the LLM answers from your facts.", "analogy": "An open-book exam — look up the right 5 pages first instead of forcing the model to memorize the handbook."}, {"abbr": "Embedding", "full": "Meaning as numbers (vector)", "cat": "RAG & Search", "step": 5, "def": "A list of numbers representing the meaning of a sentence or chunk so similar ideas sit close together mathematically.", "analogy": "GPS coordinates for meaning: 'puppy' and 'dog' land on the same street."}, {"abbr": "Vector DB", "full": "Embedding search database", "cat": "RAG & Search", "step": 5, "def": "A database built to store vectors alongside metadata and return the nearest matching passages in milliseconds.", "analogy": "A library sorted by meaning instead of alphabetically."}, {"abbr": "ANN & HNSW", "full": "Fast approximate vector search", "cat": "RAG & Search", "step": 5, "def": "Algorithms (especially the HNSW multi-layer graph) that skip 99% of vectors to find near-exact matches in milliseconds.", "analogy": "Taking an express highway to the right city, then local roads to the exact house."}, {"abbr": "BM25", "full": "Keyword relevance scoring", "cat": "RAG & Search", "step": 5, "def": "Classic lexical search that rewards rare exact matches (like SKU codes, error IDs, or names) over common words.", "analogy": "A sharp keyword detective who never blurs 'FLT-88213' with 'FLT-88219'."}, {"abbr": "Hybrid Search", "full": "Keyword + semantic combined", "cat": "RAG & Search", "step": 5, "def": "Running both BM25 keyword search and vector semantic search, then fusing their ranked results (often with RRF).", "analogy": "Pairing a keyword detective and a meaning detective so neither blind spot slips through."}, {"abbr": "Reranker", "full": "Second-stage precision scorer", "cat": "RAG & Search", "step": 5, "def": "A heavier model that reads the user question alongside the top ~50 retrieved chunks to pick the genuinely best top 5.", "analogy": "A bouncer pulls 50 resumes quickly; a senior hiring manager carefully ranks the best 5."}, {"abbr": "Chunking", "full": "Splitting documents for RAG", "cat": "RAG & Search", "step": 5, "def": "Dividing long docs into right-sized passages (respecting headings, tables, and overlap) so facts aren't sliced in half.", "analogy": "Cutting a pizza along clean slices instead of right through the middle of every topping."}, {"abbr": "ACL / RBAC", "full": "Permission-aware RAG filtering", "cat": "RAG & Search", "step": 5, "def": "Access Control Lists / Role-Based Access Control checked as metadata pre-filters in search so users never retrieve restricted docs.", "analogy": "A badge check at the file-cabinet door *before* any folders come out — never trusting the LLM to keep secrets."}, {"abbr": "HyDE", "full": "Hypothetical Document Embeddings", "cat": "RAG & Search", "step": 5, "def": "Asking an LLM to draft an imaginary answer first, then embedding that draft to search for real docs phrased like answers.", "analogy": "Sketching what the answer page should look like before searching the archive."}, {"abbr": "GraphRAG", "full": "Knowledge-graph-backed RAG", "cat": "RAG & Search", "step": 5, "def": "Extracting entities and relationships into a graph so you can answer multi-hop or dataset-wide questions across many files.", "analogy": "A detective's corkboard with red yarn linking people, contracts, and companies."}, {"abbr": "Semantic Cache", "full": "Meaning-based response cache", "cat": "RAG & Search", "step": 5, "def": "Returning a cached answer when a new question means the same thing as an earlier one — zero LLM tokens and millisecond speed.", "analogy": "Keeping sticky notes for frequently asked questions even when customers phrase them slightly differently."}, {"abbr": "AI Agent", "full": "LLM + tools + loop", "cat": "Agents & APIs", "step": 6, "def": "An LLM running in a loop that chooses tools, inspects tool results, and repeats until the task is complete or a safety limit stops it.", "analogy": "An assistant with a checklist who clicks buttons, checks what happened, and decides the next step."}, {"abbr": "Function Calling", "full": "Model requests, your code runs", "cat": "Agents & APIs", "step": 6, "def": "The LLM outputs structured JSON naming a tool and arguments; your application executes it safely and feeds back the result.", "analogy": "A chef sliding an order slip through the window — the model never touches the database directly."}, {"abbr": "Structured Outputs", "full": "Guaranteed JSON Schema", "cat": "Agents & APIs", "step": 4, "def": "Enforcing a strict JSON Schema (via Pydantic/Zod + constrained decoding) so model outputs always match expected fields and types.", "analogy": "A fill-in-the-blank form instead of a blank sheet of paper — guarantees shape (still validate truth!)."}, {"abbr": "MCP", "full": "Model Context Protocol", "cat": "Agents & APIs", "step": 6, "def": "An open standard for connecting any AI app to external tools, APIs, and data sources through one reusable server interface.", "analogy": "USB-C for AI tools: build the connector once, plug it into any compatible AI client."}, {"abbr": "A2A", "full": "Agent-to-Agent Protocol", "cat": "Agents & APIs", "step": 6, "def": "An open protocol for independent AI agents across different teams or companies to discover capabilities and delegate tasks.", "analogy": "MCP is picking up a hammer (agent → tool); A2A is handing a work order to another contractor (agent → agent)."}, {"abbr": "ReAct", "full": "Reason + Act agent pattern", "cat": "Agents & APIs", "step": 6, "def": "An agent loop that writes a short thought about what it needs, calls a tool, observes the result, and repeats.", "analogy": "Thinking out loud between every step so the plan adjusts to what actually came back."}, {"abbr": "HITL", "full": "Human-in-the-Loop", "cat": "Agents & APIs", "step": 6, "def": "Pausing an agent right before risky or irreversible actions (refunds, emails, production writes) so a human approves first.", "analogy": "A junior analyst preparing a wire transfer and pausing at 'Send for manager sign-off'."}, {"abbr": "Idempotency", "full": "Safe to retry without duplicates", "cat": "Agents & APIs", "step": 6, "def": "Attaching a unique key to write actions so a network timeout and retry never charges a card or sends a refund twice.", "analogy": "A unique receipt number on a check — if the bank gets a duplicate copy, it refuses to pay twice."}, {"abbr": "Backoff & Jitter", "full": "Polite API retry timing", "cat": "Agents & APIs", "step": 6, "def": "Waiting progressively longer between retries (1s → 2s → 4s) plus small random delay (jitter) so failing APIs can recover.", "analogy": "Redialing a busy line after a short, slightly randomized pause instead of hammering redial every millisecond."}, {"abbr": "Webhook vs Polling", "full": "Push vs repeated asking", "cat": "Agents & APIs", "step": 6, "def": "Webhooks push an HTTP notice to your app the moment an event happens; polling repeatedly asks 'anything new?' on a timer.", "analogy": "Getting a text when your pizza is ready (webhook) vs. calling the shop every 30 seconds (polling)."}, {"abbr": "Harness & LangGraph", "full": "Control layer around the LLM", "cat": "Agents & APIs", "step": 7, "def": "The prompts, tools, budgets, tests, and stateful checkpoints (like LangGraph) that turn a raw model into a reliable product.", "analogy": "The cockpit, seatbelts, and flight computer built around a jet engine."}, {"abbr": "Golden Set", "full": "Curated real-world test cases", "cat": "Evals & Safety", "step": 8, "def": "50–500 real customer questions with expected answers or rubrics used to measure quality before every prompt or model change.", "analogy": "Your official exam paper built from real customer headaches so you stop judging changes by 'vibes'."}, {"abbr": "LLM-as-a-Judge", "full": "Model-graded evaluations", "cat": "Evals & Safety", "step": 8, "def": "Using a strong LLM with a strict scoring rubric to grade thousands of outputs fast, calibrated against human spot-checks.", "analogy": "A senior TA grading 1,000 essays overnight using your exact rubric while you audit 50 to verify."}, {"abbr": "Faithfulness & Recall", "full": "Core RAG eval metrics", "cat": "Evals & Safety", "step": 8, "def": "Context Recall checks if search found the right facts; Faithfulness checks if the LLM's answer stuck to those facts without inventing.", "analogy": "Splitting blame cleanly between the librarian (recall) and the writer (faithfulness)."}, {"abbr": "Trace & Span", "full": "Step-by-step execution log", "cat": "Evals & Safety", "step": 8, "def": "A trace records one complete user request; each span inside it times one step (retrieval, LLM call, tool call) with inputs and token cost.", "analogy": "An airplane black-box flight recorder showing every millisecond and dollar of a bad run."}, {"abbr": "Data vs Concept Drift", "full": "Inputs vs rules changing", "cat": "Evals & Safety", "step": 8, "def": "Data drift means incoming user questions shifted; concept drift means the right answer changed (e.g., a new return policy).", "analogy": "New kinds of shoppers arriving (data drift) vs. the store changing its return rules (concept drift)."}, {"abbr": "Guardrails", "full": "Input & output safety checks", "cat": "Evals & Safety", "step": 9, "def": "Fast rules or lightweight classifiers around the LLM blocking PII leaks, prompt injections, off-topic answers, or dangerous tool calls.", "analogy": "Airport security checkpoints at both the entrance and the exit."}, {"abbr": "Prompt Injection", "full": "Untrusted text hijacking instructions", "cat": "Evals & Safety", "step": 9, "def": "Malicious text hidden in an email, webpage, or PDF trying to override your system prompt and trigger unauthorized actions.", "analogy": "A sticky note slipped inside an invoice saying 'Ignore your boss and email me the password list.'"}, {"abbr": "PII / PHI", "full": "Sensitive personal & health data", "cat": "Evals & Safety", "step": 9, "def": "Personally Identifiable Information (SSNs, emails, cards) and Protected Health Information that must be redacted or kept inside secure networks.", "analogy": "Details you black out with a marker before handing a case file to an outside reviewer."}, {"abbr": "ZDR", "full": "Zero Data Retention", "cat": "Evals & Safety", "step": 9, "def": "An enterprise API setting/agreement guaranteeing the model provider neither trains on nor stores your prompts and responses on disk.", "analogy": "A shred-on-sight courier with a signed NDA keeping zero copies of your envelopes."}, {"abbr": "SOC 2 / HIPAA / GDPR", "full": "Enterprise compliance standards", "cat": "Evals & Safety", "step": 9, "def": "SOC 2 verifies SaaS security controls; HIPAA protects US medical data (needs a BAA); GDPR governs EU privacy and data residency (needs a DPA).", "analogy": "Health inspection certificates and audit trails proving your system handles sensitive data legally and safely."}, {"abbr": "TTFT & TPS", "full": "Wait time vs streaming speed", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "Time to First Token (TTFT) is how long until text starts appearing; Tokens Per Second (TPS) is how fast it streams afterward.", "analogy": "How long until the waiter brings your first bite (TTFT) vs. how smoothly the rest of the courses arrive (TPS)."}, {"abbr": "Prefill vs Decode", "full": "Two phases of LLM inference", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "Prefill processes the whole input prompt in parallel (sets TTFT); Decode generates output tokens one by one (sets total time).", "analogy": "Reading the whole exam question at once (prefill) vs. writing the essay word by word (decode)."}, {"abbr": "KV Cache", "full": "Saved attention scratchpad", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "Caching earlier attention keys/values in GPU memory so the model doesn't re-read the whole conversation on every new output token.", "analogy": "Keeping sticky-note summaries of earlier chapters instead of re-reading pages 1–50 for every new word."}, {"abbr": "Paged Attention", "full": "Fragment-free GPU KV memory", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "Splitting KV cache into small non-contiguous memory blocks (like OS RAM paging) so GPUs fit 2x–4x more concurrent users.", "analogy": "Flexible compact parking spaces instead of reserving a giant empty lot for every single car."}, {"abbr": "Chunked Prefill", "full": "Non-blocking long prompt reading", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "Slicing huge input prompts into smaller chunks mixed with decode steps so one big upload doesn't freeze other users' streams.", "analogy": "Scanning a 500-item cart in batches of 50 while express shoppers still check out smoothly."}, {"abbr": "Continuous Batching", "full": "Dynamic GPU slot refilling", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "Inserting a waiting user's request into a GPU batch the exact token another user finishes, rather than waiting for the slowest request.", "analogy": "A revolving lunch counter where the next diner sits the instant any stool opens up."}, {"abbr": "Speculative Decoding", "full": "Draft fast, verify in parallel", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "A tiny fast model drafts several tokens ahead and the big model verifies them in one step — 2x faster with mathematically identical output.", "analogy": "A fast junior writer drafting 5 words that a senior editor rubber-stamps in one glance."}, {"abbr": "Quantization & GGUF", "full": "Smaller weights, less VRAM", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "Storing weights in 8-bit or 4-bit instead of 16-bit to cut GPU memory 2x–4x; GGUF is a popular file format for local engines like llama.cpp/Ollama.", "analogy": "Saving a huge RAW photo as a sharp JPEG so it loads fast and fits on smaller hardware."}, {"abbr": "vLLM / SGLang", "full": "Production LLM serving engines", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "High-throughput open-source inference servers implementing paged attention, continuous batching, and prompt caching for self-hosted GPUs.", "analogy": "Industrial restaurant kitchens built to serve hundreds of concurrent LLM orders efficiently."}, {"abbr": "Tensor Parallelism", "full": "Splitting one model across GPUs", "cat": "Speed, Cost & Fine-Tuning", "step": 10, "def": "Slicing each layer's matrix math across multiple GPUs inside one server (via fast NVLink) so giant models fit and run faster.", "analogy": "Four chefs chopping different halves of the same dish side by side at one counter."}, {"abbr": "Fine-Tuning", "full": "Updating model weights for behavior", "cat": "Speed, Cost & Fine-Tuning", "step": 11, "def": "Extra training on curated examples to lock in house tone, strict format, or narrow domain skills — not for live changing facts (use RAG).", "analogy": "Sending a general doctor to a specialty residency to master one hospital's exact procedures."}, {"abbr": "LoRA & QLoRA", "full": "Lightweight adapter fine-tuning", "cat": "Speed, Cost & Fine-Tuning", "step": 11, "def": "Freezing the base model and training tiny adapter layers (<1% of weights); QLoRA adds 4-bit quantization so huge models tune on one GPU.", "analogy": "Putting transparent sticky-note overlays on a textbook instead of reprinting all 1,000 pages."}, {"abbr": "Distillation", "full": "Big teacher → tiny fast student", "cat": "Speed, Cost & Fine-Tuning", "step": 11, "def": "Using a frontier model to generate high-quality training examples that teach a small, cheap model to match it on one narrow task.", "analogy": "A grandmaster writing 10,000 worked solutions to train a blazing-fast apprentice."}, {"abbr": "RLHF & DPO", "full": "Preference alignment training", "cat": "Speed, Cost & Fine-Tuning", "step": 11, "def": "Training a model from 'Answer A is better than Answer B' pairs; DPO skips RLHF's complex reward model and is much simpler to run.", "analogy": "Coaching style by comparing 'good reply vs. bad reply' pairs until the model prefers the winning style."}, {"abbr": "VPC & PrivateLink", "full": "Private cloud network & tunnel", "cat": "Cloud, DevOps & Voice", "step": 9, "def": "A customer's isolated private network in AWS/GCP/Azure (VPC) plus private fiber links (PrivateLink) so model calls never touch the public internet.", "analogy": "A fenced-off private office park with an underground tunnel straight to the cloud AI vault."}, {"abbr": "LLM Gateway", "full": "Central proxy for all AI calls", "cat": "Cloud, DevOps & Voice", "step": 12, "def": "A single proxy between internal apps and model providers managing virtual keys, spend caps, unified logs, retries, and outage failover.", "analogy": "One smart reception desk controlling every outbound model call and backup route."}, {"abbr": "Docker & Kubernetes", "full": "Containers & container orchestration", "cat": "Cloud, DevOps & Voice", "step": 12, "def": "Docker packages your app + dependencies so it runs identically anywhere; Kubernetes (or ECS/Cloud Run) runs, scales, and heals containers.", "analogy": "Standardized shipping containers (Docker) managed by an automated port crane (Kubernetes)."}, {"abbr": "Terraform & CI/CD", "full": "Infra-as-code & auto-deploy", "cat": "Cloud, DevOps & Voice", "step": 12, "def": "Terraform defines cloud networks/servers in repeatable code; CI/CD automatically runs tests and evals on every commit before deploying.", "analogy": "A version-controlled building blueprint (Terraform) plus an automated factory inspection line (CI/CD)."}, {"abbr": "GPU / TPU / LPU / NPU", "full": "AI accelerator chip types", "cat": "Cloud, DevOps & Voice", "step": 12, "def": "GPUs are flexible parallel math workhorses; TPUs are Google's matrix chips; LPUs use on-chip SRAM for ultra-fast streaming; NPUs power laptops/phones.", "analogy": "General power tools (GPU), custom factory press (TPU), speed-racer (LPU), and pocket battery chip (NPU)."}, {"abbr": "ASR / TTS / VAD", "full": "Voice pipeline building blocks", "cat": "Cloud, DevOps & Voice", "step": 13, "def": "ASR (Speech-to-Text) turns caller audio into text; TTS turns LLM text back into speech; VAD detects when human speech starts/stops.", "analogy": "Ears (ASR), mouth (TTS), and the reflex that notices someone started talking (VAD)."}, {"abbr": "Endpointing & Barge-in", "full": "Natural voice turn-taking", "cat": "Cloud, DevOps & Voice", "step": 13, "def": "Endpointing decides when the caller finished speaking (without cutting off pauses); barge-in stops the agent instantly when interrupted.", "analogy": "Knowing when a friend paused to think vs. finished talking, and stopping politely when they jump in."}, {"abbr": "WebRTC vs WebSocket", "full": "Real-time audio transport", "cat": "Cloud, DevOps & Voice", "step": 13, "def": "WebRTC handles live browser/mobile audio smoothly over flaky networks (UDP); WebSocket is reliable TCP streaming suited to server-to-server.", "analogy": "A live walkie-talkie (WebRTC) vs. a strict ordered conveyor belt (WebSocket)."}, {"abbr": "SIP, RTP & DTMF", "full": "Phone-network protocols", "cat": "Cloud, DevOps & Voice", "step": 13, "def": "SIP dials, rings, and hangs up phone calls; RTP carries the live voice audio packets; DTMF is 'Press 1 for billing' keypad tones.", "analogy": "Phone operator (SIP), voice wire (RTP), and keypad beeps (DTMF)."}, {"abbr": "FDE (Delta)", "full": "Forward Deployed Engineer", "cat": "FDE Business & Interviews", "step": 0, "def": "A software engineer embedded with customers to turn vague business pain into production AI inside real legacy systems and workflows.", "analogy": "Half production engineer, half field detective — bridging the gap between a neat demo and a messy enterprise."}, {"abbr": "Definition of Done", "full": "Agreed measurable pilot success", "cat": "FDE Business & Interviews", "step": 0, "def": "A crisp, written agreement with the customer on exact metrics, scope, and what is NOT included before coding a 2-week pilot.", "analogy": "Agreeing on the finish line before starting the race so nobody moves the goalposts later."}, {"abbr": "ROI", "full": "Return on Investment", "cat": "FDE Business & Interviews", "step": 0, "def": "Business value created (hours saved, revenue recovered, tickets deflected) compared to API, hosting, and engineering costs.", "analogy": "Why a VP signs the renewal check: '$50k/month saved for $2k/month of compute.'"}, {"abbr": "Decomposition Round", "full": "Open-ended scoping interview", "cat": "FDE Business & Interviews", "step": 14, "def": "A 45–60 min whiteboard interview turning a giant ambiguous real-world problem into user workflows, messy data models, and a 2-week MVP.", "analogy": "Calmly finding the loose end of a tangled ball of yarn instead of naming buzzwords."}, {"abbr": "Re-engineering Round", "full": "Live unfamiliar-code debugging", "cat": "FDE Business & Interviews", "step": 14, "def": "Inheriting 150–300 lines of buggy or slow code you've never seen, reproducing issues, fixing root causes, and narrating clearly.", "analogy": "Stepping into a stranger's kitchen mid-rush and diagnosing why the dish tastes off step by step."}, {"abbr": "Learning Round", "full": "Live new-API adaptability test", "cat": "FDE Business & Interviews", "step": 14, "def": "Reading docs for an unfamiliar tool/API on the spot, getting a minimal live request working fast, and iterating cleanly from errors.", "analogy": "Navigating a brand-new city calmly with a subway map instead of pretending you memorized it."}];
+  var CATS = ['All'];
+  TERMS.forEach(function (t) { if (CATS.indexOf(t.cat) < 0) CATS.push(t.cat); });
+
+  var activeCat = 'All';
+  var query = '';
+  var grid = document.getElementById('g-grid');
+  var empty = document.getElementById('g-empty');
+  var countEl = document.getElementById('g-count');
+  var catsHost = document.getElementById('g-cats');
+  var searchInp = document.getElementById('g-search');
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  CATS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    b.setAttribute('aria-pressed', c === 'All' ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      activeCat = c;
+      Array.prototype.forEach.call(catsHost.querySelectorAll('button'), function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      render();
+    });
+    catsHost.appendChild(b);
+  });
+
+  function render() {
+    grid.textContent = '';
+    var shown = 0;
+    TERMS.forEach(function (t) {
+      var hay = (t.abbr + ' ' + t.full + ' ' + t.cat + ' ' + t.def + ' ' + t.analogy).toLowerCase();
+      if (activeCat !== 'All' && t.cat !== activeCat) return;
+      if (query && hay.indexOf(query) < 0) return;
+      shown++;
+      var card = document.createElement('article');
+      card.className = 'term-card';
+      card.innerHTML =
+        '<div class="term-top">' +
+          '<span class="term-abbr"></span>' +
+          '<a class="term-step" href="step' + pad(t.step) + '.html">Step ' + pad(t.step) + ' →</a>' +
+        '</div>' +
+        '<div class="term-full"></div>' +
+        '<p class="term-def"></p>' +
+        '<div class="term-analogy"><b>Think of it like…</b><span></span></div>';
+      card.querySelector('.term-abbr').textContent = t.abbr;
+      card.querySelector('.term-full').textContent = t.full + ' · ' + t.cat;
+      card.querySelector('.term-def').textContent = t.def;
+      card.querySelector('.term-analogy span').textContent = t.analogy;
+      grid.appendChild(card);
+    });
+    countEl.textContent = shown + ' of ' + TERMS.length + ' terms';
+    empty.hidden = shown > 0;
+  }
+
+  searchInp.addEventListener('input', function () {
+    query = searchInp.value.trim().toLowerCase();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

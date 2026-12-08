@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root { color-scheme: light dark; } body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }</style>
+<title>Forward Deployed Engineer Roadmap · Interactive</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<style>
+/* Layout: a full-bleed colour band names the step, then one reading column of labs, concepts and a quiz.
+   Each chapter sets --h (its hue); every accent colour is derived from it. */
+:root {
+  --h: 265;
+  --bg: oklch(0.985 0.006 var(--h));
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.962 0.014 var(--h));
+  --ink: oklch(0.23 0.035 var(--h));
+  --ink-2: oklch(0.46 0.03 var(--h));
+  --line: oklch(0.89 0.02 var(--h));
+  --accent: oklch(0.53 0.2 var(--h));
+  --accent-strong: oklch(0.42 0.17 var(--h));
+  --accent-soft: oklch(0.94 0.045 var(--h));
+  --on-accent: oklch(0.99 0.01 var(--h));
+  --hero: oklch(0.5 0.2 var(--h));
+  --hero-deep: oklch(0.4 0.17 var(--h));
+  --hero-tint: oklch(0.86 0.1 var(--h));
+  --c1: oklch(0.6 0.2 28);
+  --c2: oklch(0.68 0.16 70);
+  --c3: oklch(0.6 0.16 150);
+  --c4: oklch(0.6 0.14 220);
+  --c5: oklch(0.55 0.2 285);
+  --c6: oklch(0.6 0.21 345);
+  --good: oklch(0.55 0.15 150);
+  --warn: oklch(0.62 0.15 70);
+  --bad: oklch(0.55 0.2 25);
+  --good-soft: oklch(0.94 0.05 150);
+  --warn-soft: oklch(0.95 0.06 80);
+  --bad-soft: oklch(0.94 0.045 25);
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 14px;
+  --r-sm: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(0.17 0.02 var(--h));
+    --surface: oklch(0.21 0.025 var(--h));
+    --surface-2: oklch(0.255 0.03 var(--h));
+    --ink: oklch(0.95 0.012 var(--h));
+    --ink-2: oklch(0.76 0.03 var(--h));
+    --line: oklch(0.33 0.035 var(--h));
+    --accent: oklch(0.74 0.15 var(--h));
+    --accent-strong: oklch(0.84 0.11 var(--h));
+    --accent-soft: oklch(0.29 0.07 var(--h));
+    --on-accent: oklch(0.16 0.03 var(--h));
+    --hero: oklch(0.4 0.16 var(--h));
+    --hero-deep: oklch(0.3 0.12 var(--h));
+    --hero-tint: oklch(0.8 0.11 var(--h));
+    --c1: oklch(0.72 0.17 28);
+    --c2: oklch(0.8 0.14 75);
+    --c3: oklch(0.75 0.15 150);
+    --c4: oklch(0.75 0.12 220);
+    --c5: oklch(0.72 0.15 285);
+    --c6: oklch(0.74 0.17 345);
+    --good: oklch(0.76 0.15 150);
+    --warn: oklch(0.8 0.14 75);
+    --bad: oklch(0.72 0.17 25);
+    --good-soft: oklch(0.29 0.06 150);
+    --warn-soft: oklch(0.3 0.06 75);
+    --bad-soft: oklch(0.29 0.07 25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: oklch(0.17 0.02 var(--h));
+  --surface: oklch(0.21 0.025 var(--h));
+  --surface-2: oklch(0.255 0.03 var(--h));
+  --ink: oklch(0.95 0.012 var(--h));
+  --ink-2: oklch(0.76 0.03 var(--h));
+  --line: oklch(0.33 0.035 var(--h));
+  --accent: oklch(0.74 0.15 var(--h));
+  --accent-strong: oklch(0.84 0.11 var(--h));
+  --accent-soft: oklch(0.29 0.07 var(--h));
+  --on-accent: oklch(0.16 0.03 var(--h));
+  --hero: oklch(0.4 0.16 var(--h));
+  --hero-deep: oklch(0.3 0.12 var(--h));
+  --hero-tint: oklch(0.8 0.11 var(--h));
+  --c1: oklch(0.72 0.17 28);
+  --c2: oklch(0.8 0.14 75);
+  --c3: oklch(0.75 0.15 150);
+  --c4: oklch(0.75 0.12 220);
+  --c5: oklch(0.72 0.15 285);
+  --c6: oklch(0.74 0.17 345);
+  --good: oklch(0.76 0.15 150);
+  --warn: oklch(0.8 0.14 75);
+  --bad: oklch(0.72 0.17 25);
+  --good-soft: oklch(0.29 0.06 150);
+  --warn-soft: oklch(0.3 0.06 75);
+  --bad-soft: oklch(0.29 0.07 25);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent-strong); text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+
+.wrap {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main.wrap { display: flex; flex-direction: column; gap: 56px; padding-block: 48px 72px; }
+main.wrap > * { min-width: 0; }
+
+/* ---------- hero ---------- */
+.hero {
+  background: var(--hero);
+  color: oklch(0.99 0.01 var(--h));
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+  padding-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute; right: -80px; top: -120px;
+  width: 420px; height: 420px; border-radius: 50%;
+  background: var(--hero-deep);
+  opacity: 0.55;
+}
+.hero .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 26px; }
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.eyebrow { font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--hero-tint); }
+a.eyebrow { text-decoration: none; }
+a.eyebrow:hover { text-decoration: underline; }
+.hero-main { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; }
+.numeral {
+  font: 800 clamp(88px, 17vw, 168px)/0.8 var(--font-display);
+  letter-spacing: -0.05em;
+  color: var(--hero-tint);
+  font-variant-numeric: tabular-nums;
+}
+.hero-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 56px); font-weight: 700; }
+.tagline { font-size: clamp(16px, 1.9vw, 19px); max-width: 56ch; color: oklch(0.95 0.03 var(--h)); }
+.phases { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.phases li {
+  font: 600 12px/1 var(--font-body);
+  padding: 7px 11px; border-radius: 999px;
+  border: 1px solid oklch(0.99 0.01 var(--h) / 0.3);
+  color: oklch(0.95 0.03 var(--h));
+}
+.phases li[aria-current="true"] { background: oklch(0.99 0.01 var(--h)); color: var(--hero-deep); border-color: transparent; }
+.rail { display: flex; flex-wrap: wrap; gap: 5px; }
+.rail a, .rail span {
+  font: 600 12px/1 var(--font-mono);
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 8px; text-decoration: none;
+  background: oklch(0.99 0.01 var(--h) / 0.13);
+  color: oklch(0.97 0.02 var(--h));
+}
+.rail a:hover { background: oklch(0.99 0.01 var(--h) / 0.3); }
+.rail [aria-current="page"] { background: var(--hero-tint); color: var(--hero-deep); }
+
+/* ---------- section heads ---------- */
+.sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); }
+.sec-head p { color: var(--ink-2); max-width: 65ch; }
+.kicker { font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-strong); }
+
+/* ---------- why + asks ---------- */
+.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+.why-lead { display: flex; flex-direction: column; gap: 14px; }
+.why-lead h2 { font-size: clamp(24px, 3.2vw, 32px); }
+.why-lead p { font-size: 17px; max-width: 60ch; }
+.asks { display: flex; flex-direction: column; gap: 10px; }
+.asks h3 { font-size: 15px; font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.ask { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.ask > button {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px;
+  font: 600 16px/1.4 var(--font-body);
+}
+.ask > button::before { content: "“"; font: 800 34px/0.8 var(--font-display); color: var(--accent); }
+.ask > button::after { content: "+"; margin-left: auto; font: 500 22px/1 var(--font-mono); color: var(--accent); }
+.ask[data-open="true"] > button::after { content: "–"; }
+.ask-a { padding: 0 16px 16px 44px; color: var(--ink-2); }
+.ask-a b { color: var(--ink); }
+
+/* ---------- labs ---------- */
+.lab { border: 2px solid var(--ink); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.lab-head { background: var(--accent-soft); padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; border-bottom: 2px solid var(--ink); }
+.lab-tag { align-self: flex-start; font: 700 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 6px 9px; border-radius: 6px; }
+.lab-head h2 { font-size: clamp(22px, 3vw, 28px); }
+.lab-head p { color: var(--ink-2); max-width: 68ch; }
+.lab-body { padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+.lab-body > * { min-width: 0; }
+.lab-note { background: var(--surface-2); border-radius: var(--r-sm); padding: 12px 14px; color: var(--ink-2); font-size: 15px; }
+.lab-note b { color: var(--ink); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.split > * { min-width: 0; }
+.stage { background: var(--surface-2); border-radius: var(--r-sm); padding: 16px; overflow-x: auto; }
+.stage svg { display: block; max-width: 100%; height: auto; }
+.stage svg text { font-family: var(--font-body); fill: var(--ink); }
+
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > label, .field > .label { font: 600 13px/1.3 var(--font-body); color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
+.field output, .val { font-family: var(--font-mono); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
+input[type="text"], input[type="number"], input[type="search"], select, textarea {
+  width: 100%; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-sm); padding: 9px 11px;
+}
+textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 17px; height: 17px; }
+.check { display: flex; align-items: center; gap: 9px; font-weight: 500; cursor: pointer; }
+
+.btn {
+  cursor: pointer; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink);
+  font: 600 14px/1 var(--font-body); padding: 10px 14px; border-radius: 999px;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 999px; }
+.seg button {
+  cursor: pointer; border: 0; background: transparent; color: var(--ink-2);
+  font: 600 13px/1 var(--font-body); padding: 9px 13px; border-radius: 999px;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 12px; }
+.tile { background: var(--surface-2); border-radius: var(--r-sm); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile .k { font: 600 12px/1.3 var(--font-body); color: var(--ink-2); }
+.tile .v { font: 700 26px/1.1 var(--font-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tile .s { font-size: 12px; color: var(--ink-2); }
+.tile.accent { background: var(--accent); color: var(--on-accent); }
+.tile.accent .k, .tile.accent .s { color: var(--on-accent); opacity: 0.85; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font-body); padding: 6px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.accent { background: var(--accent-soft); color: var(--accent-strong); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 14px/1 var(--font-mono); padding: 6px 8px; border-radius: 6px; background: var(--surface-2); }
+
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: minmax(70px, 130px) minmax(0, 1fr) 58px; gap: 10px; align-items: center; font-size: 14px; }
+.bar-row .name { font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .track { height: 16px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+.bar-row .fill { height: 100%; background: var(--accent); border-radius: 5px; transition: width 0.25s ease; }
+.bar-row .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.bar-row.off { opacity: 0.38; }
+.bar-row.off .fill { background: var(--ink-2); }
+
+.tbl-wrap { overflow-x: auto; }
+.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.tbl th { text-align: left; font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); padding: 8px 10px; border-bottom: 2px solid var(--ink); }
+.tbl td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.steps button {
+  cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 13px/1.2 var(--font-body); padding: 9px 12px; border-radius: var(--r-sm); display: flex; gap: 8px; align-items: center;
+}
+.steps button .n { font-family: var(--font-mono); color: var(--accent-strong); }
+.steps button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.steps button[aria-pressed="true"] .n { color: var(--on-accent); }
+.callout { border-radius: var(--r-sm); padding: 14px 16px; background: var(--accent-soft); }
+.callout h4 { font-size: 17px; margin-bottom: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+
+/* ---------- concepts ---------- */
+.concept-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 16px; }
+.concept-tools input[type="search"] { flex: 1 1 220px; max-width: 320px; }
+.progress { display: flex; align-items: center; gap: 10px; font: 600 13px/1 var(--font-mono); color: var(--ink-2); margin-left: auto; }
+.progress .meter { width: 110px; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.progress .meter i { display: block; height: 100%; background: var(--good); width: 0; transition: width 0.3s; }
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: start; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
+.concept[data-open="true"] { border-color: var(--ink); }
+.concept[data-done="true"] .concept-t::after { content: "✓"; color: var(--good); margin-left: 8px; font-family: var(--font-mono); }
+.concept > button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.concept-g { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; color: var(--ink-2); }
+.concept-g i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--accent)); }
+.concept-t { font: 700 17px/1.25 var(--font-display); }
+.concept-d { color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+.concept-more { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+.concept-more .field-note { background: var(--accent-soft); border-radius: var(--r-sm); padding: 10px 12px; }
+.concept-more .field-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
+.concept-links { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; font-weight: 600; }
+.empty { color: var(--ink-2); padding: 20px 0; }
+
+/* ---------- quiz ---------- */
+.quiz { display: flex; flex-direction: column; gap: 16px; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.q h3 { font: 600 17px/1.4 var(--font-body); letter-spacing: 0; }
+.q h3 span { font-family: var(--font-mono); color: var(--accent-strong); margin-right: 8px; }
+.q-opts { display: grid; gap: 8px; }
+.q-opts button {
+  cursor: pointer; text-align: left; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: 11px 13px; border-radius: var(--r-sm); font: 500 15px/1.4 var(--font-body);
+}
+.q-opts button:hover:not(:disabled) { border-color: var(--ink); }
+.q-opts button:disabled { cursor: default; }
+.q-opts button[data-state="right"] { background: var(--good-soft); border-color: var(--good); }
+.q-opts button[data-state="wrong"] { background: var(--bad-soft); border-color: var(--bad); }
+.q-why { color: var(--ink-2); font-size: 15px; }
+.q-why b { color: var(--ink); }
+.score { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 600 15px/1.3 var(--font-body); }
+
+/* ---------- takeaway + nav ---------- */
+.takeaway { background: var(--ink); color: var(--bg); border-radius: var(--r); padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; gap: 12px; }
+.takeaway .kicker { color: var(--hero-tint); }
+.takeaway p { font: 600 clamp(20px, 2.8vw, 28px)/1.3 var(--font-display); max-width: 30em; text-wrap: balance; }
+.pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.pager > * { border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; text-decoration: none; color: var(--ink); background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
+.pager a:hover { border-color: var(--ink); }
+.pager .dir { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.pager .ttl { font: 700 17px/1.25 var(--font-display); }
+.pager .next { text-align: right; }
+.credit { color: var(--ink-2); font-size: 13.5px; max-width: 75ch; }
+
+
+
+/* ---------- figures (sourced images) ---------- */
+.figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.figure .frame { background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px; display: grid; place-items: center; overflow: hidden; }
+.figure img { display: block; max-width: 100%; max-height: 420px; height: auto; width: auto; }
+.figure figcaption { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.figure figcaption b { color: var(--ink); }
+.figure figcaption .src { display: block; font-size: 12px; margin-top: 2px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; align-items: start; }
+
+/* ---------- animation helpers ---------- */
+@keyframes fde-dash { to { stroke-dashoffset: -24; } }
+@keyframes fde-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: 0.75; } }
+@keyframes fde-pop { from { transform: translateY(8px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fde-blink { 50% { opacity: 0.25; } }
+.flow { stroke-dasharray: 6 6; animation: fde-dash 0.9s linear infinite; }
+.pulse { animation: fde-pulse 1.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.pop { animation: fde-pop 0.3s ease-out both; }
+.blink { animation: fde-blink 1s steps(2) infinite; }
+.icon-tile { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; font: 600 12px/1.2 var(--font-body); color: var(--ink-2); text-align: center; }
+.icon-tile img { width: 44px; height: 44px; background: #fff; border-radius: 10px; padding: 5px; border: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  .why { grid-template-columns: minmax(0, 1fr); }
+  main.wrap { gap: 44px; padding-block: 36px 56px; }
+  .lab-head, .lab-body { padding: 16px; }
+  .progress { margin-left: 0; }
+  .bar-row { grid-template-columns: minmax(60px, 92px) minmax(0, 1fr) 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+:root { --h: 265; }
+</style>
+<script>
+/* FDE chapter kit: renders the hero, customer questions, concept cards, quiz, takeaway and pager
+   from one FDE.page({...}) call. Labs are plain HTML sections written per chapter. */
+(function () {
+  var PHASES = ['Discover', 'Learn the toolbox', 'Prototype', 'Prove value', 'Harden', 'Deploy', 'Ship a real use case', 'Get hired'];
+  var CH = [
+    { n: 0, t: 'Must Know', p: 0 },
+    { n: 1, t: 'AI and Machine Learning Essentials', p: 1 },
+    { n: 2, t: 'How LLMs Work', p: 1 },
+    { n: 3, t: 'Choosing the Right Model for the Customer', p: 1 },
+    { n: 4, t: 'Prompt Engineering and Context Engineering', p: 2 },
+    { n: 5, t: 'RAG on Customer Data', p: 2 },
+    { n: 6, t: 'AI Agents and Tool Integration', p: 2 },
+    { n: 7, t: 'Agentic Engineering and Coding Agents', p: 2 },
+    { n: 8, t: 'Evaluation and Observability', p: 3 },
+    { n: 9, t: 'AI Safety, Security, and Trust', p: 4 },
+    { n: 10, t: 'Latency and Cost in Production', p: 4 },
+    { n: 11, t: 'Fine-Tuning and Customizing Models', p: 4 },
+    { n: 12, t: 'AI System Design and Infrastructure', p: 5 },
+    { n: 13, t: 'Real-Time Voice AI Agent', p: 6 },
+    { n: 14, t: 'FDE Interviews', p: 7 }
+  ];
+  var LINKS = {"0": "step00.html", "1": "step01.html", "2": "step02.html", "3": "step03.html", "4": "step04.html", "5": "step05.html", "6": "step06.html", "7": "step07.html", "8": "step08.html", "9": "step09.html", "10": "step10.html", "11": "step11.html", "12": "step12.html", "13": "step13.html", "14": "step14.html"};
+  var HOME = "./";
+  function tgt(u) { return /^https?:/.test(u) ? '_blank' : null; }
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, attrs) {
+    var e = document.createElement(tag), k;
+    attrs = attrs || {};
+    for (k in attrs) {
+      if (attrs[k] == null || attrs[k] === false) continue;
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x != null && x !== false) e.append(x); });
+      else e.append(c);
+    }
+    return e;
+  }
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svg(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag), k;
+    attrs = attrs || {};
+    for (k in attrs) {
+      if (attrs[k] == null) continue;
+      if (k === 'text') e.textContent = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) if (arguments[i]) e.append(arguments[i]);
+    return e;
+  }
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem('fde:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('fde:' + k, JSON.stringify(v)); } catch (e) { } }
+  };
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function fmt(n, d) { return Number(n).toLocaleString('en-US', { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: 0 }); }
+  function cat(i) { return 'var(--c' + ((i % 6) + 1) + ')'; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  /* seg(el, onChange): wires a .seg button group; returns current data-v */
+  function seg(root, onChange) {
+    var btns = $$('button', root);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (onChange) onChange(b.dataset.v, b);
+      });
+    });
+    var cur = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+    return cur ? cur.dataset.v : null;
+  }
+  /* bind(id, fn): range/select/input -> updates <output for=id> and calls fn(value) on input */
+  function bind(id, fn, show) {
+    var inp = document.getElementById(id);
+    var out = $('output[for="' + id + '"]');
+    function go() {
+      var v = inp.type === 'checkbox' ? inp.checked : (inp.type === 'range' || inp.type === 'number' ? parseFloat(inp.value) : inp.value);
+      if (out) out.textContent = show ? show(v) : v;
+      if (fn) fn(v);
+    }
+    inp.addEventListener('input', go);
+    inp.addEventListener('change', go);
+    if (out) out.textContent = show ? show(inp.type === 'range' || inp.type === 'number' ? parseFloat(inp.value) : inp.value) : inp.value;
+    return inp;
+  }
+
+
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { }
+  /* player(n, render, ms): step-through animation. render(i) draws frame i (0..n-1).
+     Returns {play, pause, toggle, go(i), i}. Starts paused on frame 0; never auto-plays. */
+  function player(n, render, ms) {
+    var st = { i: 0, timer: null, onstate: null };
+    function go(i) { st.i = ((i % n) + n) % n; render(st.i); }
+    function pause() { if (st.timer) { clearInterval(st.timer); st.timer = null; if (st.onstate) st.onstate(false); } }
+    function play() {
+      if (st.timer) return;
+      st.timer = setInterval(function () { if (st.i >= n - 1) { pause(); return; } go(st.i + 1); }, ms || 900);
+      if (st.onstate) st.onstate(true);
+      if (st.i >= n - 1) go(0);
+    }
+    st.go = function (i) { pause(); go(i); }; st.play = play; st.pause = pause;
+    st.toggle = function () { st.timer ? pause() : play(); };
+    render(0);
+    return st;
+  }
+  /* loop(fn): requestAnimationFrame loop, fn(tSeconds, dtSeconds). Returns {start, stop, running}. */
+  function loop(fn) {
+    var h = { running: false }, last = 0, t0 = 0, id = 0;
+    function tick(ts) { if (!h.running) return; if (!t0) { t0 = ts; last = ts; } fn((ts - t0) / 1000, Math.min(0.05, (ts - last) / 1000)); last = ts; id = requestAnimationFrame(tick); }
+    h.start = function () { if (h.running) return; h.running = true; t0 = 0; id = requestAnimationFrame(tick); };
+    h.stop = function () { h.running = false; cancelAnimationFrame(id); };
+    return h;
+  }
+
+  function hero(cfg, ch) {
+    var host = $('#fde-hero'); if (!host) return;
+    var rail = el('nav', { class: 'rail', 'aria-label': 'All steps' });
+    CH.forEach(function (c) {
+      var cur = c.n === ch.n, url = LINKS[c.n];
+      var a = (url && !cur) ? el('a', { href: url, target: tgt(url), rel: 'noopener', title: 'Step ' + c.n + ': ' + c.t, text: pad(c.n) })
+        : el('span', { title: 'Step ' + c.n + ': ' + c.t, text: pad(c.n) });
+      if (cur) a.setAttribute('aria-current', 'page');
+      rail.append(a);
+    });
+    var phases = el('ol', { class: 'phases', 'aria-label': 'Engagement lifecycle' });
+    PHASES.forEach(function (p, i) {
+      phases.append(el('li', { text: p, 'aria-current': i === ch.p ? 'true' : null }));
+    });
+    host.replaceWith(el('header', { class: 'hero' },
+      el('div', { class: 'wrap' },
+        el('div', { class: 'hero-top' },
+          el(HOME ? 'a' : 'span', { class: 'eyebrow', href: HOME, text: 'Forward Deployed Engineer Roadmap' }),
+          el('span', { class: 'eyebrow', text: 'Step ' + ch.n + ' of 14 · ' + PHASES[ch.p] })),
+        el('div', { class: 'hero-main' },
+          el('div', { class: 'numeral', 'aria-hidden': 'true', text: pad(ch.n) }),
+          el('div', { class: 'hero-text' },
+            el('h1', { text: cfg.title || ch.t }),
+            el('p', { class: 'tagline', text: cfg.tagline || '' }))),
+        phases, rail)));
+  }
+
+  function why(cfg) {
+    var host = $('#fde-why'); if (!host) return;
+    var asks = el('div', { class: 'asks' }, el('h3', { text: 'In the customer meeting' }));
+    (cfg.asks || []).forEach(function (a, i) {
+      var box = el('div', { class: 'ask', 'data-open': 'false' });
+      var ans = el('div', { class: 'ask-a', html: a.a, hidden: '' });
+      var btn = el('button', { type: 'button', 'aria-expanded': 'false', text: a.q, onclick: function () {
+        var open = box.dataset.open !== 'true';
+        box.dataset.open = open; btn.setAttribute('aria-expanded', open); ans.hidden = !open;
+      } });
+      box.append(btn, ans); asks.append(box);
+    });
+    host.replaceWith(el('section', { class: 'why' },
+      el('div', { class: 'why-lead' },
+        el('span', { class: 'kicker', text: 'Why an FDE needs this' }),
+        el('h2', { text: cfg.whyTitle || 'What this step gets you' }),
+        el('p', { html: cfg.why || '' })),
+      asks));
+  }
+
+  function concepts(cfg, ch) {
+    var host = $('#fde-concepts'); if (!host || !cfg.concepts) return;
+    var key = 'done:' + ch.n, done = store.get(key, {});
+    var groups = [];
+    cfg.concepts.forEach(function (c) { if (c.g && groups.indexOf(c.g) < 0) groups.push(c.g); });
+    var filter = 'all', query = '';
+    var grid = el('div', { class: 'concept-grid' });
+    var meterFill = el('i'), countTxt = el('span');
+    var cards = cfg.concepts.map(function (c, i) {
+      var card = el('article', { class: 'concept', 'data-open': 'false', 'data-done': done[i] ? 'true' : 'false' });
+      card.style.setProperty('--dot', cat(Math.max(0, groups.indexOf(c.g))));
+      var more = el('div', { class: 'concept-more', hidden: '' });
+      if (c.more) more.append(el('p', { html: c.more }));
+      if (c.field) more.append(el('div', { class: 'field-note', html: '<b>At the customer</b>' + c.field }));
+      var cb = el('input', { type: 'checkbox', id: 'done-' + ch.n + '-' + i });
+      cb.checked = !!done[i];
+      cb.addEventListener('change', function () {
+        done[i] = cb.checked; store.set(key, done);
+        card.dataset.done = cb.checked; tally();
+      });
+      var links = el('div', { class: 'concept-links' });
+      if (c.url) links.append(el('a', { href: c.url, target: '_blank', rel: 'noopener', text: /outcomeschool\.com\/blog/.test(c.url) ? 'Read the blog' : 'Open the guide' }));
+      if (c.video) links.append(el('a', { href: c.video, target: '_blank', rel: 'noopener', text: 'Watch the video' }));
+      links.append(el('label', { class: 'check', for: cb.id }, cb, 'Done'));
+      more.append(links);
+      var btn = el('button', { type: 'button', 'aria-expanded': 'false', onclick: function () {
+        var open = card.dataset.open !== 'true';
+        card.dataset.open = open; btn.setAttribute('aria-expanded', open); more.hidden = !open;
+      } },
+        c.g ? el('span', { class: 'concept-g' }, el('i'), c.g) : null,
+        el('span', { class: 'concept-t', text: c.t }),
+        el('span', { class: 'concept-d', text: c.d }));
+      card.append(btn, more);
+      grid.append(card);
+      return { c: c, node: card };
+    });
+    var empty = el('p', { class: 'empty', text: 'No concept matches that search.', hidden: '' });
+    function apply() {
+      var shown = 0;
+      cards.forEach(function (x) {
+        var hit = (filter === 'all' || x.c.g === filter) &&
+          (!query || (x.c.t + ' ' + x.c.d + ' ' + (x.c.more || '')).toLowerCase().indexOf(query) >= 0);
+        x.node.hidden = !hit; if (hit) shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+    function tally() {
+      var n = cards.filter(function (x, i) { return done[i]; }).length;
+      countTxt.textContent = n + ' of ' + cards.length + ' done';
+      meterFill.style.width = (100 * n / cards.length) + '%';
+    }
+    var tools = el('div', { class: 'concept-tools' });
+    var search = el('input', { type: 'search', id: 'concept-search-' + ch.n, placeholder: 'Search concepts', 'aria-label': 'Search concepts' });
+    search.addEventListener('input', function () { query = search.value.trim().toLowerCase(); apply(); });
+    tools.append(search);
+    if (groups.length > 1) {
+      var sg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Filter by group' },
+        el('button', { type: 'button', 'data-v': 'all', 'aria-pressed': 'true', text: 'All' }));
+      groups.forEach(function (g) { sg.append(el('button', { type: 'button', 'data-v': g, 'aria-pressed': 'false', text: g })); });
+      seg(sg, function (v) { filter = v; apply(); });
+      tools.append(sg);
+    }
+    tools.append(el('div', { class: 'progress' }, el('span', { class: 'meter' }, meterFill), countTxt));
+    host.replaceWith(el('section', { class: 'concepts' },
+      el('div', { class: 'sec-head' },
+        el('span', { class: 'kicker', text: 'Concept map' }),
+        el('h2', { text: cfg.conceptsTitle || 'Every concept in this step' }),
+        el('p', { text: cfg.conceptsNote || 'Open a card for the plain explanation and where it shows up at a customer. The reading order follows the roadmap. Tick each one off as you finish its blog.' })),
+      tools, grid, empty));
+    tally();
+  }
+
+  function quiz(cfg, ch) {
+    var host = $('#fde-quiz'); if (!host || !cfg.quiz) return;
+    var right = 0, answered = 0, total = cfg.quiz.length;
+    var scoreTxt = el('span', { text: 'Answer all ' + total + ' to see your score.' });
+    var list = el('div', { class: 'quiz' });
+    function build() {
+      list.textContent = ''; right = 0; answered = 0;
+      scoreTxt.textContent = 'Answer all ' + total + ' to see your score.';
+      cfg.quiz.forEach(function (q, qi) {
+        var whyEl = el('p', { class: 'q-why', hidden: '' });
+        var opts = el('div', { class: 'q-opts' });
+        q.options.forEach(function (o, oi) {
+          var b = el('button', { type: 'button', text: o, onclick: function () {
+            $$('button', opts).forEach(function (x, xi) {
+              x.disabled = true;
+              if (xi === q.answer) x.dataset.state = 'right';
+            });
+            var ok = oi === q.answer;
+            if (!ok) b.dataset.state = 'wrong';
+            whyEl.innerHTML = '<b>' + (ok ? 'Correct. ' : 'Not quite. ') + '</b>' + q.why;
+            whyEl.hidden = false;
+            answered++; if (ok) right++;
+            if (answered === total) {
+              scoreTxt.textContent = 'You got ' + right + ' of ' + total + '. ' +
+                (right === total ? 'Ready to explain this to a customer.' : 'Reopen the concept cards for the ones you missed.');
+            } else {
+              scoreTxt.textContent = answered + ' of ' + total + ' answered.';
+            }
+          } });
+          opts.append(b);
+        });
+        list.append(el('div', { class: 'q' },
+          el('h3', {}, el('span', { text: 'Q' + (qi + 1) }), q.q), opts, whyEl));
+      });
+    }
+    build();
+    host.replaceWith(el('section', { class: 'quiz-sec' },
+      el('div', { class: 'sec-head' },
+        el('span', { class: 'kicker', text: 'Quick check' }),
+        el('h2', { text: 'Could you explain it tomorrow?' }),
+        el('p', { text: 'The roadmap asks one question after every step: if a customer asked about this tomorrow, could you explain it and make a decision?' })),
+      list,
+      el('div', { class: 'score', style: 'margin-top:16px' }, scoreTxt,
+        el('button', { type: 'button', class: 'btn', text: 'Reset quiz', onclick: build }))));
+  }
+
+  function tail(cfg, ch) {
+    var t = $('#fde-takeaway');
+    if (t && cfg.takeaway) t.replaceWith(el('section', { class: 'takeaway' },
+      el('span', { class: 'kicker', text: 'If you remember one thing' }),
+      el('p', { text: cfg.takeaway })));
+    var n = $('#fde-nav'); if (!n) return;
+    var pager = el('div', { class: 'pager' });
+    [ch.n - 1, ch.n + 1].forEach(function (k, i) {
+      var c = CH[k]; if (!c) { pager.append(el('span', { style: 'visibility:hidden' })); return; }
+      var url = LINKS[k];
+      var node = el(url ? 'a' : 'div', { class: i ? 'next' : 'prev', href: url || null, target: url ? tgt(url) : null, rel: url ? 'noopener' : null },
+        el('span', { class: 'dir', text: (i ? 'Next' : 'Previous') + ' · Step ' + c.n }),
+        el('span', { class: 'ttl', text: c.t }));
+      pager.append(node);
+    });
+    n.replaceWith(el('footer', { style: 'display:flex;flex-direction:column;gap:18px' }, pager,
+      el('p', { class: 'credit', html: 'A study companion to the <a href="https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap" target="_blank" rel="noopener">Forward Deployed Engineer Roadmap</a> by Amit Shekhar, Outcome School. The step order and the reading list are from that roadmap. The explanations, labs and quiz here are original, and the numbers inside labs are adjustable examples, not benchmarks.' })));
+  }
+
+  function page(cfg) {
+    var ch = CH[cfg.step];
+    hero(cfg, ch); why(cfg); concepts(cfg, ch); quiz(cfg, ch); tail(cfg, ch);
+  }
+
+  window.FDE = { page: page, el: el, svg: svg, $: $, $$: $$, store: store, clamp: clamp, fmt: fmt, cat: cat, seg: seg, bind: bind, player: player, loop: loop, reduced: reduced, CH: CH, PHASES: PHASES };
+})();
+
+FDE.HUES = [25, 165, 300, 215, 350, 140, 265, 190, 325, 240, 10, 155, 285, 205, 335];
+</script>
+</head>
+<body>
+<style>
+.home-hero h1 { font-size: clamp(36px, 6.4vw, 68px); font-weight: 800; max-width: 14em; }
+.phase-block { display: flex; flex-direction: column; gap: 14px; }
+.phase-block > h2 { font-size: clamp(20px, 2.6vw, 26px); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.phase-block > h2 span { font: 600 12px/1 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.step-card {
+  --hero: oklch(0.5 0.2 var(--sh)); --tint: oklch(0.86 0.1 var(--sh));
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  padding: 18px; border-radius: var(--r); text-decoration: none;
+  background: var(--hero); color: oklch(0.99 0.01 var(--sh));
+  position: relative; overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.step-card::after { content: ""; position: absolute; right: -50px; top: -60px; width: 170px; height: 170px; border-radius: 50%; background: oklch(0.4 0.17 var(--sh)); opacity: 0.55; }
+.step-card > * { position: relative; z-index: 1; }
+.step-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px oklch(0.3 0.1 var(--sh) / 0.3); }
+.step-card .num { font: 800 54px/0.85 var(--font-display); letter-spacing: -0.04em; color: var(--tint); font-variant-numeric: tabular-nums; }
+.step-card h3 { font-size: 21px; }
+.step-card p { font-size: 14px; line-height: 1.45; color: oklch(0.95 0.03 var(--sh)); }
+.step-card .labs { font: 600 11.5px/1.5 var(--font-mono); color: var(--tint); margin-top: auto; }
+.step-card .prog { align-self: flex-start; font: 600 11.5px/1 var(--font-body); padding: 5px 9px; border-radius: 999px; background: oklch(0.99 0.01 var(--sh)); color: oklch(0.4 0.17 var(--sh)); }
+@media (prefers-color-scheme: dark) {
+  .step-card { --hero: oklch(0.4 0.16 var(--sh)); }
+}
+@media (prefers-reduced-motion: reduce) { .step-card { transition: none; } .step-card:hover { transform: none; } }
+</style>
+<main style="display:contents">
+<header class="hero home-hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="eyebrow">Interactive study companion</span>
+      <span class="eyebrow">15 steps · 8 phases</span>
+    </div>
+    <div class="hero-text">
+      <h1>Forward Deployed Engineer Roadmap</h1>
+      <p class="tagline">One page per step, in the order of a customer engagement. Each page has hands-on labs, sourced figures, a card for every reading in that step, and a short quiz.</p>
+    </div>
+  </div>
+</header>
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px;padding-block:44px 64px">
+  <div id="phases" style="display:flex;flex-direction:column;gap:36px"></div>
+  <p class="credit">A study companion to the <a href="https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap" target="_blank" rel="noopener">Forward Deployed Engineer Roadmap</a> by Amit Shekhar, Outcome School. The step order and the reading list are from that roadmap. The explanations, labs and quizzes here are original, and the numbers inside labs are adjustable examples, not benchmarks. Image credits and licences are shown beside each figure.</p>
+</div>
+</main>
+<script>
+(function () {
+  var el = FDE.el;
+  var INFO = [
+    ['The six words you will hear in the first customer meeting, placed on one picture.', 'Six words on one system · Customer-request drill · Quantization'],
+    ['Enough machine learning to talk to a customer\'s data team and judge whether a model is good.', 'Threshold and confusion matrix · Gradient descent · Overfitting'],
+    ['How a model turns text into tokens and tokens into a next-word guess.', 'Tokenizer · Next-token sampler · Context window'],
+    ['There is no single best model. It depends on task, budget, latency and where data may go.', 'Model picker · Routing simulator · Mixture of experts'],
+    ['The fastest and cheapest win at a customer: say exactly what you want, with the right tokens in the window.', 'Prompt builder · Reasoning techniques · Compaction and caching'],
+    ['Make a model answer from the customer\'s own documents: find the right passages, then write from them.', 'RAG pipeline · Chunking · Hybrid search · Nearest neighbour'],
+    ['How an LLM goes from answering questions to doing work inside the customer\'s systems.', 'Agent loop · Four patterns · Function calling vs MCP vs A2A'],
+    ['What makes an agent reliable, and how coding agents let you ship a prototype in days.', 'Harness anatomy · Graph workflow · Coding agent loop'],
+    ['Measure whether the system is good, prove it with the customer\'s test cases, and watch it live.', 'Eval harness · RAG metrics · Trace viewer'],
+    ['What the model may say, what it may do, and how attackers try to break both.', 'Prompt-injection sandbox · Watermark · Data poisoning'],
+    ['Where the seconds and the money go in an LLM request, and the levers that cut both.', 'Latency and cost calculator · KV cache · Batching · GPU fit'],
+    ['When prompting and RAG are not enough: is fine-tuning the right call, and which method fits.', 'Decision ladder · LoRA calculator · Distillation'],
+    ['Draw the whole AI system on a whiteboard, and advise where it should run.', 'Architecture on three clouds · Where to run · Hardware'],
+    ['One production system that uses everything so far, inside a conversation that answers in about a second.', 'Latency budget · Turn-taking · Barge-in · Phone call ladder'],
+    ['What the three kinds of FDE interview round check, and a way to practise each.', 'Coding with agents · Customer scenarios · Self-assessment']
+  ];
+  var host = FDE.$('#phases');
+  FDE.PHASES.forEach(function (p, pi) {
+    var grid = el('div', { class: 'steps-grid' });
+    FDE.CH.filter(function (c) { return c.p === pi; }).forEach(function (c) {
+      var done = FDE.store.get('done:' + c.n, {}), k = Object.keys(done).filter(function (i) { return done[i]; }).length;
+      grid.append(el('a', { class: 'step-card', href: 'step' + (c.n < 10 ? '0' : '') + c.n + '.html', style: '--sh:' + FDE.HUES[c.n] },
+        el('span', { class: 'num', 'aria-hidden': 'true', text: (c.n < 10 ? '0' : '') + c.n }),
+        el('h3', { text: c.t }),
+        el('p', { text: INFO[c.n][0] }),
+        el('span', { class: 'labs', text: INFO[c.n][1] }),
+        k ? el('span', { class: 'prog', text: k + ' reading' + (k > 1 ? 's' : '') + ' ticked' }) : null));
+    });
+    host.append(el('section', { class: 'phase-block' },
+      el('h2', {}, el('span', { text: 'Phase ' + (pi + 1) }), p), grid));
+  });
+})();
+</script>
+
+</body>
+</html>

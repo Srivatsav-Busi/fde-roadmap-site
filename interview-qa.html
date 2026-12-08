@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root { color-scheme: light dark; } body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }</style>
+<title>FDE Interview Q&amp;A Bank · Forward Deployed Engineer Roadmap</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<style>
+:root {
+  --h: 265;
+  --bg: oklch(0.985 0.006 var(--h));
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.962 0.014 var(--h));
+  --ink: oklch(0.23 0.035 var(--h));
+  --ink-2: oklch(0.46 0.03 var(--h));
+  --line: oklch(0.89 0.02 var(--h));
+  --accent: oklch(0.53 0.2 var(--h));
+  --accent-strong: oklch(0.42 0.17 var(--h));
+  --accent-soft: oklch(0.94 0.045 var(--h));
+  --on-accent: oklch(0.99 0.01 var(--h));
+  --hero: oklch(0.5 0.2 var(--h));
+  --hero-deep: oklch(0.4 0.17 var(--h));
+  --hero-tint: oklch(0.86 0.1 var(--h));
+  --c1: oklch(0.6 0.2 28);
+  --c2: oklch(0.68 0.16 70);
+  --c3: oklch(0.6 0.16 150);
+  --c4: oklch(0.6 0.14 220);
+  --c5: oklch(0.55 0.2 285);
+  --c6: oklch(0.6 0.21 345);
+  --good: oklch(0.55 0.15 150);
+  --warn: oklch(0.62 0.15 70);
+  --bad: oklch(0.55 0.2 25);
+  --good-soft: oklch(0.94 0.05 150);
+  --warn-soft: oklch(0.95 0.06 80);
+  --bad-soft: oklch(0.94 0.045 25);
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 14px;
+  --r-sm: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(0.17 0.02 var(--h));
+    --surface: oklch(0.21 0.025 var(--h));
+    --surface-2: oklch(0.255 0.03 var(--h));
+    --ink: oklch(0.95 0.012 var(--h));
+    --ink-2: oklch(0.76 0.03 var(--h));
+    --line: oklch(0.33 0.035 var(--h));
+    --accent: oklch(0.74 0.15 var(--h));
+    --accent-strong: oklch(0.84 0.11 var(--h));
+    --accent-soft: oklch(0.29 0.07 var(--h));
+    --on-accent: oklch(0.16 0.03 var(--h));
+    --hero: oklch(0.4 0.16 var(--h));
+    --hero-deep: oklch(0.3 0.12 var(--h));
+    --hero-tint: oklch(0.8 0.11 var(--h));
+    --c1: oklch(0.72 0.17 28);
+    --c2: oklch(0.8 0.14 75);
+    --c3: oklch(0.75 0.15 150);
+    --c4: oklch(0.75 0.12 220);
+    --c5: oklch(0.72 0.15 285);
+    --c6: oklch(0.74 0.17 345);
+    --good: oklch(0.76 0.15 150);
+    --warn: oklch(0.8 0.14 75);
+    --bad: oklch(0.72 0.17 25);
+    --good-soft: oklch(0.29 0.06 150);
+    --warn-soft: oklch(0.3 0.06 75);
+    --bad-soft: oklch(0.29 0.07 25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: oklch(0.17 0.02 var(--h));
+  --surface: oklch(0.21 0.025 var(--h));
+  --surface-2: oklch(0.255 0.03 var(--h));
+  --ink: oklch(0.95 0.012 var(--h));
+  --ink-2: oklch(0.76 0.03 var(--h));
+  --line: oklch(0.33 0.035 var(--h));
+  --accent: oklch(0.74 0.15 var(--h));
+  --accent-strong: oklch(0.84 0.11 var(--h));
+  --accent-soft: oklch(0.29 0.07 var(--h));
+  --on-accent: oklch(0.16 0.03 var(--h));
+  --hero: oklch(0.4 0.16 var(--h));
+  --hero-deep: oklch(0.3 0.12 var(--h));
+  --hero-tint: oklch(0.8 0.11 var(--h));
+  --c1: oklch(0.72 0.17 28);
+  --c2: oklch(0.8 0.14 75);
+  --c3: oklch(0.75 0.15 150);
+  --c4: oklch(0.75 0.12 220);
+  --c5: oklch(0.72 0.15 285);
+  --c6: oklch(0.74 0.17 345);
+  --good: oklch(0.76 0.15 150);
+  --warn: oklch(0.8 0.14 75);
+  --bad: oklch(0.72 0.17 25);
+  --good-soft: oklch(0.29 0.06 150);
+  --warn-soft: oklch(0.3 0.06 75);
+  --bad-soft: oklch(0.29 0.07 25);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent-strong); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- hero + top tabs ---------- */
+.hero {
+  background: var(--hero);
+  color: oklch(0.99 0.01 var(--h));
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+  padding-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute; right: -80px; top: -120px;
+  width: 420px; height: 420px; border-radius: 50%;
+  background: var(--hero-deep);
+  opacity: 0.55;
+}
+.hero .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; }
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; }
+.eyebrow { font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--hero-tint); }
+a.eyebrow { text-decoration: none; }
+a.eyebrow:hover { text-decoration: underline; }
+.top-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hero-pill {
+  font: 600 12.5px/1 var(--font-body);
+  padding: 7px 13px; border-radius: 999px;
+  background: oklch(0.99 0.01 var(--h) / 0.14);
+  color: oklch(0.99 0.01 var(--h));
+  text-decoration: none;
+  border: 1px solid oklch(0.99 0.01 var(--h) / 0.3);
+  transition: background 0.15s ease;
+}
+.hero-pill:hover { background: oklch(0.99 0.01 var(--h) / 0.26); }
+.hero-pill[aria-current="page"] {
+  background: oklch(0.99 0.01 var(--h));
+  color: var(--hero-deep);
+  border-color: transparent;
+}
+.hero-text { display: flex; flex-direction: column; gap: 12px; }
+.hero h1 { font-size: clamp(32px, 5.4vw, 56px); font-weight: 800; max-width: 18em; }
+.tagline { font-size: clamp(16px, 1.9vw, 19px); max-width: 62ch; color: oklch(0.95 0.03 var(--h)); }
+.rail { display: flex; flex-wrap: wrap; gap: 5px; }
+.rail a {
+  font: 600 12px/1 var(--font-mono);
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 8px; text-decoration: none;
+  background: oklch(0.99 0.01 var(--h) / 0.13);
+  color: oklch(0.97 0.02 var(--h));
+}
+.rail a:hover { background: oklch(0.99 0.01 var(--h) / 0.3); }
+
+/* ---------- summary tiles ---------- */
+.summary-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tile .k { font: 600 11.5px/1.3 var(--font-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); }
+.tile .v { font: 700 26px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 13px; color: var(--ink-2); }
+.tile.accent { background: var(--accent-soft); border-color: var(--accent); }
+.tile.accent .k { color: var(--accent-strong); }
+
+/* ---------- toolbar / filters ---------- */
+.sec-head { display: flex; flex-direction: column; gap: 8px; }
+.sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); }
+.sec-head p { color: var(--ink-2); max-width: 68ch; }
+.kicker { font: 600 12px/1.3 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-strong); }
+
+.qa-toolbar {
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); padding: 16px;
+}
+.qa-toolbar-row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+.qa-toolbar input[type="search"] {
+  flex: 1 1 240px;
+  background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--r-sm); padding: 9px 12px;
+}
+.qa-toolbar select {
+  flex: 0 1 210px;
+  background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--r-sm); padding: 9px 11px;
+}
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 12px; }
+.seg button {
+  cursor: pointer; border: 0; background: transparent; color: var(--ink-2);
+  font: 600 13px/1 var(--font-body); padding: 8px 12px; border-radius: 9px;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.btn {
+  cursor: pointer; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink);
+  font: 600 13.5px/1 var(--font-body); padding: 9px 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn.subtle { border-color: var(--line); background: var(--surface-2); color: var(--ink); }
+.btn.subtle:hover { border-color: var(--ink); }
+
+.progress { display: flex; align-items: center; gap: 10px; font: 600 12.5px/1 var(--font-mono); color: var(--ink-2); margin-left: auto; }
+.progress .meter { width: 100px; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.progress .meter i { display: block; height: 100%; background: var(--good); width: 0; transition: width 0.25s; }
+.check { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--ink-2); }
+.check input { accent-color: var(--good); width: 16px; height: 16px; cursor: pointer; }
+
+/* ---------- Q&A cards ---------- */
+.qa-list { display: flex; flex-direction: column; gap: 16px; }
+.qa-card {
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r);
+  overflow: hidden; transition: border-color 0.15s ease;
+}
+.qa-card[data-practiced="true"] { border-color: var(--good); }
+.qa-head {
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+}
+.qa-meta-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+}
+.qa-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.qa-num { font: 700 12px/1 var(--font-mono); color: var(--accent-strong); background: var(--accent-soft); padding: 5px 8px; border-radius: 6px; }
+.qa-cat {
+  font: 600 11.5px/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px;
+  background: var(--surface-2); color: var(--ink);
+}
+.qa-cat i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--accent)); }
+.qa-src {
+  font: 600 11.5px/1 var(--font-body); padding: 5px 9px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink-2);
+}
+.qa-step-link {
+  font: 600 11.5px/1 var(--font-mono); padding: 5px 9px; border-radius: 999px;
+  background: var(--surface-2); color: var(--accent-strong); text-decoration: none;
+}
+.qa-step-link:hover { background: var(--accent); color: var(--on-accent); }
+
+.qa-q-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 16px; }
+.qa-q {
+  flex: 1 1 320px;
+  font: 700 clamp(17.5px, 2.2vw, 20.5px)/1.35 var(--font-display);
+  color: var(--ink);
+}
+.qa-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0; }
+.toggle-ans-btn {
+  cursor: pointer;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13px/1 var(--font-body);
+  padding: 8px 13px;
+  border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.toggle-ans-btn:hover { background: var(--surface-2); }
+.toggle-ans-btn[aria-expanded="false"] {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+.toggle-ans-btn[aria-expanded="false"]:hover {
+  background: var(--accent-strong); border-color: var(--accent-strong);
+}
+
+.qa-hidden-banner {
+  border-top: 1px dashed var(--line);
+  padding: 12px 20px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+
+.qa-body {
+  border-top: 1px solid var(--line);
+  padding: 18px 20px 20px;
+  background: var(--bg);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.ans-label {
+  font: 700 11px/1 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--good); display: inline-flex; align-items: center; gap: 6px;
+}
+.ans-main { font-size: 15.5px; line-height: 1.62; color: var(--ink); }
+.ans-main ul, .ans-main ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.ans-main li b { color: var(--ink); }
+
+.ans-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; }
+.note-box { border-radius: var(--r-sm); padding: 11px 13px; font-size: 14px; line-height: 1.5; }
+.note-box b.note-h {
+  display: block; font: 700 10.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px;
+}
+.note-box.signal { background: var(--accent-soft); color: var(--ink); }
+.note-box.signal b.note-h { color: var(--accent-strong); }
+.note-box.trap { background: var(--bad-soft); color: var(--ink); }
+.note-box.trap b.note-h { color: var(--bad); }
+
+.qa-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 6px; border-top: 1px solid var(--line);
+}
+
+.empty { color: var(--ink-2); padding: 28px 16px; text-align: center; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r); }
+
+/* ---------- footer ---------- */
+.pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.pager > * { border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; text-decoration: none; color: var(--ink); background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
+.pager a:hover { border-color: var(--ink); }
+.pager .dir { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.pager .ttl { font: 700 17px/1.25 var(--font-display); }
+.pager .next { text-align: right; }
+.credit { color: var(--ink-2); font-size: 13.5px; max-width: 78ch; }
+
+@media (max-width: 720px) {
+  .progress { margin-left: 0; }
+  .qa-head, .qa-body { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main style="display:contents">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <a class="eyebrow" href="./">Forward Deployed Engineer Roadmap</a>
+      <nav class="top-tabs" aria-label="Primary sections">
+        <a class="hero-pill" href="./">Roadmap</a>
+        <a class="hero-pill" href="interview-qa.html" aria-current="page">Interview Q&amp;A</a>
+        <a class="hero-pill" href="glossary.html">Glossary &amp; Cheat Sheet</a>
+      </nav>
+    </div>
+    <div class="hero-text">
+      <h1>Real FDE Interview Q&amp;A Bank</h1>
+      <p class="tagline">48 real Forward Deployed Engineer interview questions sourced from Reddit (r/cscareerquestions, r/csMajors, r/OfferEngineering, r/leetcode), Glassdoor, Blind, and candidate debriefs across Palantir, OpenAI, Anthropic, Scale AI, Cohere, Databricks, Anduril, Ramp, Glean, Harvey, and Sierra. Use the <b>Hide answer</b> button on any card — or hide all answers at once — to drill aloud.</p>
+    </div>
+    <nav class="rail" aria-label="Jump to any step">
+      <a href="step00.html" title="Step 00: Must Know">00</a>
+      <a href="step01.html" title="Step 01: AI &amp; ML Essentials">01</a>
+      <a href="step02.html" title="Step 02: How LLMs Work">02</a>
+      <a href="step03.html" title="Step 03: Choosing the Right Model">03</a>
+      <a href="step04.html" title="Step 04: Prompt &amp; Context Engineering">04</a>
+      <a href="step05.html" title="Step 05: RAG on Customer Data">05</a>
+      <a href="step06.html" title="Step 06: AI Agents &amp; Tool Integration">06</a>
+      <a href="step07.html" title="Step 07: Agentic &amp; Coding Agents">07</a>
+      <a href="step08.html" title="Step 08: Evaluation &amp; Observability">08</a>
+      <a href="step09.html" title="Step 09: Safety, Security &amp; Trust">09</a>
+      <a href="step10.html" title="Step 10: Latency &amp; Cost">10</a>
+      <a href="step11.html" title="Step 11: Fine-Tuning">11</a>
+      <a href="step12.html" title="Step 12: AI System Design &amp; Infra">12</a>
+      <a href="step13.html" title="Step 13: Real-Time Voice AI Agent">13</a>
+      <a href="step14.html" title="Step 14: FDE Interviews">14</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px;padding-block:40px 64px">
+
+  <section class="summary-tiles" aria-label="Interview bank overview">
+    <div class="tile accent">
+      <span class="k">Question Bank</span>
+      <span class="v" id="stat-total">48</span>
+      <span class="s">Real prompts across 6 FDE round types</span>
+    </div>
+    <div class="tile">
+      <span class="k">Sources Covered</span>
+      <span class="v">12+ Co.</span>
+      <span class="s">Palantir, OpenAI, Anthropic, Scale, Databricks &amp; more</span>
+    </div>
+    <div class="tile">
+      <span class="k">Visible Answers</span>
+      <span class="v" id="stat-visible">48 / 48</span>
+      <span class="s">Hide individually or all at once to quiz yourself</span>
+    </div>
+    <div class="tile">
+      <span class="k">Practiced</span>
+      <span class="v" id="stat-practiced">0 / 48</span>
+      <span class="s">Saved locally in this browser</span>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <div class="sec-head">
+      <span class="kicker">Active drill mode</span>
+      <h2>Filter, hide answers, and practice aloud</h2>
+      <p>Every question includes a <b>Hide answer</b> toggle so you can test yourself before reading the model response, plus what interviewers score and the traps that reject candidates.</p>
+    </div>
+
+    <div class="qa-toolbar">
+      <div class="qa-toolbar-row">
+        <input type="search" id="qa-search" placeholder="Search questions, companies, or topics (e.g. Palantir, RAG, rate limiter, pushback, PII)…" aria-label="Search interview questions">
+        <select id="qa-company" aria-label="Filter by company">
+          <option value="All">All companies</option>
+        </select>
+        <button type="button" class="btn primary" id="btn-toggle-all">Hide all answers</button>
+        <button type="button" class="btn subtle" id="btn-shuffle">Shuffle</button>
+      </div>
+      <div class="qa-toolbar-row">
+        <div class="seg" id="qa-cats" role="group" aria-label="Filter by interview round"></div>
+      </div>
+      <div class="qa-toolbar-row">
+        <label class="check">
+          <input type="checkbox" id="qa-unpracticed">
+          <span>Show only unpracticed</span>
+        </label>
+        <span id="qa-showing" style="font:600 13px/1 var(--font-mono);color:var(--ink-2)"></span>
+        <div class="progress">
+          <span class="meter"><i id="qa-meter-fill"></i></span>
+          <span id="qa-prog-txt">0 of 48 practiced</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-list" id="qa-list"></div>
+    <p class="empty" id="qa-empty" hidden>No interview questions match those filters. Try clearing your search or switching back to "All".</p>
+  </section>
+
+  <footer style="display:flex;flex-direction:column;gap:14px">
+    <div class="pager">
+      <a class="prev" href="./"><span class="dir">Home</span><span class="ttl">All 15 Roadmap Steps</span></a>
+      <a class="next" href="step14.html"><span class="dir">Interactive Labs · Step 14</span><span class="ttl">FDE Interview Drills &amp; Self-Assessment</span></a>
+    </div>
+    <p class="credit">Synthesized from public candidate debriefs across Reddit (<code>r/cscareerquestions</code>, <code>r/csMajors</code>, <code>r/OfferEngineering</code>, <code>r/leetcode</code>, <code>r/dataengineering</code>), Glassdoor, Blind, Prepfully, and public FDE interview prep guides. Pair this bank with the hands-on labs in <a href="step14.html">Step 14</a> and the <a href="glossary.html">Glossary &amp; Cheat Sheet</a>.</p>
+  </footer>
+
+</div>
+</main>
+<script>
+(function () {
+  var QA = [
+    /* ===================== 1. DECOMPOSITION & SCOPING ===================== */
+    {
+      id: 'decomp-hospital',
+      cat: 'Decomposition',
+      companies: ['Palantir'],
+      source: 'Palantir · Blind & Reddit',
+      step: 0,
+      q: 'A major hospital network is suffering from severe ICU bed shortages and wants a data system to fix it. Walk through your first week on-site: what do you ask, how do you model the data, and what is your MVP?',
+      answer: '<p>Follow the <b>4-layer Decomposition framework (Mission → Users → Data → Week-1 MVP)</b> before drawing architecture:</p><ul><li><b>Clarify the bottleneck first:</b> Are beds genuinely full, or are discharges delayed because housekeeping, step-down units, and ER triage don’t share real-time status? Ask who makes transfer decisions and how they track beds today (often clipboards, pagers, and EHR exports).</li><li><b>Core entities &amp; data silos:</b> Model <code>Hospital</code>, <code>Unit/Bed</code> (status: occupied, cleaning, reserved, available), <code>Patient</code> (acuity score, predicted discharge window — de-identified where possible), and <code>TransferRequest</code>. Expect messy feeds from HL7/FHIR EHRs, nurse staffing sheets, and housekeeping logs.</li><li><b>Week-1 MVP:</b> Skip ML forecasting in week 1. Ship a single live bed-board ingested from the EHR + a 1-tap nurse/housekeeping status update UI so dispatchers see true bed availability across sister hospitals and shave 2–3 hours off turnaround time.</li><li><b>Success metric &amp; failure mode:</b> Measure ER boarding time and bed turnaround minutes. Handle stale feeds with explicit "last updated" timestamps and manual override controls.</li></ul>',
+      signal: 'Resist jumping to Kubernetes or ML forecasting. Show operational empathy, map authoritative vs. messy data sources, and scope a deployable 5–7 day win.',
+      trap: 'Pitching a 6-month predictive deep-learning model before confirming whether nurses even have an accurate live count of clean beds.'
+    },
+    {
+      id: 'decomp-taxi',
+      cat: 'Decomposition',
+      companies: ['Palantir'],
+      source: 'Palantir FDSE · Reddit',
+      step: 0,
+      q: 'You are handed 8,000 records of unstructured London taxi logs (trip IDs, fares, pickup/dropoff coordinates, timestamps, distances). Propose a product to improve driver utility, draw the components/APIs, and scope a 1-week delivery plan.',
+      answer: '<p>Start by defining <b>"driver utility"</b> — typically net earnings per active hour (reducing unpaid deadhead miles and idle wait time):</p><ul><li><b>Data hygiene pass (Day 1):</b> Inspect for GPS drift (lat/lon = 0,0), negative fares, missing dropoffs, timezone skew, and outlier airport trips. Quantize coordinates into hex cells (H3) and 15-minute time buckets.</li><li><b>Core workflow &amp; components:</b> (1) Batch ETL script normalizing logs into a spatial-temporal table in Postgres/PostGIS, (2) Aggregation service computing expected $/hour and pickup probability per hex/time-slot, (3) Lightweight API (<code>GET /hotspots?lat=&amp;lon=&amp;time=</code> and <code>GET /trip-stats</code>), (4) Mobile-friendly map UI showing top-3 nearby demand zones accounting for drive time to reach them.</li><li><b>1-Week Delivery Plan:</b> Day 1–2 data audit &amp; schema; Day 3–4 baseline heatmap + API; Day 5 driver pilot with 10 drivers comparing idle time vs. baseline. Explicitly defer live streaming GPS and surge-pricing models to Phase 2.</li></ul>',
+      signal: 'Structured framing from raw messy CSVs to a concrete user decision, explicit API contracts, and realistic 1-week scoping.',
+      trap: 'Treating 8,000 rows like a petabyte big-data problem (proposing Spark/Kafka clusters) instead of a pragmatic Postgres + Python MVP.'
+    },
+    {
+      id: 'decomp-merger',
+      cat: 'Decomposition',
+      companies: ['Palantir', 'Glean'],
+      source: 'Enterprise FDE · Interview Guides',
+      step: 5,
+      q: 'Two multinational companies are merging and need to synchronize employee records and access credentials across conflicting user IDs, duplicate accounts, and legacy HR formats. How do you decompose and build this?',
+      answer: '<p>Treat this as an <b>entity resolution + zero-trust security problem</b>, not just a table merge:</p><ul><li><b>Canonical identity model:</b> Introduce a new immutable <code>global_employee_id</code> mapped via a crosswalk table (<code>source_system</code>, <code>source_id</code>, <code>global_id</code>, <code>confidence</code>, <code>status</code>) rather than overwriting either company’s native IDs.</li><li><b>Deterministic + probabilistic matching:</b> Match deterministically on verified attributes (corporate email domain mapping, tax/national ID hash, manager hierarchy); route ambiguous matches (name changes, contractors with two emails) to a <b>Human-in-the-Loop (HITL) review queue</b> for IT admins — never auto-merge permissions on a guess.</li><li><b>Safety &amp; revocation priority:</b> Prioritize <b>offboarding/revocation sync first</b> (security risk) before convenience SSO provisioning. Run in shadow/dry-run mode first to produce a diff report of every permission grant/revoke.</li><li><b>Auditability:</b> Immutable append-only audit log recording who/what rule linked two identities and every entitlement change for SOX/SOC 2 auditors.</li></ul>',
+      signal: 'Recognizing that false-positive merges cause catastrophic privilege escalation, using crosswalk tables, and designing dry-run + HITL review.',
+      trap: 'Suggesting fuzzy string matching on full names to automatically merge IAM roles without human approval.'
+    },
+    {
+      id: 'decomp-supply-curveball',
+      cat: 'Decomposition',
+      companies: ['Palantir'],
+      source: 'Palantir · Blind & TechPrep',
+      step: 12,
+      q: 'You designed a daily batch supply-chain tracker for a global shipper. Mid-interview, the stakeholder interrupts: "Actually, customs delays happen hourly — we need live streaming alerts now." How do you adapt?',
+      answer: '<p>Stay calm, validate the business trigger, and show <b>incremental evolution</b> rather than throwing away your architecture:</p><ul><li><b>Clarify "live":</b> Ask whether "live" means sub-second (Kafka/Flink) or 5–15 minute freshness (micro-batch polling/webhooks). Most logistics portals only emit EDI/webhook updates every few minutes — micro-batching often achieves 95% of the value at 20% of the complexity.</li><li><b>Add a Lambda/Kappa-lite hot path:</b> Keep the daily batch pipeline for historical reconciliation and late-arriving corrections. Add an event ingestion endpoint (webhook receiver or 5-min poller) pushing shipment status deltas into a queue (SQS/Kafka) → stateless alert evaluator → idempotent alert table.</li><li><b>Alert fatigue &amp; deduplication:</b> Track <code>alert_state</code> per shipment+rule so a stuck container doesn’t spam customs ops every 5 minutes, and build a dead-letter queue (DLQ) for malformed EDI messages.</li></ul>',
+      signal: 'Composure when constraints change mid-flight, asking about true latency SLAs ("seconds vs. 10 minutes"), and preserving data correctness via batch reconciliation.',
+      trap: 'Panicking and ripping out the whole design, or blindly adding Kafka + Flink without checking how fast the upstream customs API even updates.'
+    },
+    {
+      id: 'decomp-vaccines',
+      cat: 'Decomposition',
+      companies: ['Palantir', 'Anduril'],
+      source: 'Palantir · Reddit r/csMajors',
+      step: 0,
+      q: 'Design a system to distribute temperature-sensitive medicine/vaccines across remote, under-resourced regions with unreliable cellular connectivity.',
+      answer: '<p>Anchor on <b>physical-world constraints</b> (cold-chain spoilage, intermittent connectivity, low-tech field clinics):</p><ul><li><b>Mission &amp; core risks:</b> Minimize stockouts AND spoiled doses (expired or cold-chain breached). Every dose batch needs lot number, expiration date, and temperature-excursion status.</li><li><b>Offline-first field layer:</b> Equip clinics and couriers with an offline-capable mobile app (local SQLite/IndexedDB) plus an SMS/USSD fallback for clinics without smartphones. Use QR/barcode scans for fast check-in/out and append-only event logs (<code>DISPENSED</code>, <code>RECEIVED</code>, <code>SPOILED</code>) that sync when signal returns.</li><li><b>Conflict resolution:</b> Because inventory is additive/subtractive events (CRDT-style ledger) rather than raw "set count = 50" overwrites, delayed syncs from two nurses don’t clobber each other.</li><li><b>Central allocation MVP:</b> Dashboard highlighting clinics with &lt;5 days supply and hubs with near-expiry surplus so regional coordinators can reroute trucks before doses spoil.</li></ul>',
+      signal: 'Thinking beyond cloud servers into real-world field failure modes: offline-first sync, event-ledger inventory to avoid overwrite conflicts, and SMS fallbacks.',
+      trap: 'Assuming stable 5G web apps and real-time REST calls from remote clinics.'
+    },
+    {
+      id: 'decomp-exoplanet',
+      cat: 'Decomposition',
+      companies: ['Palantir'],
+      source: 'Palantir · Reddit',
+      step: 0,
+      q: 'You need to catalog every living organism on a newly discovered exoplanet, transmit data back to Earth, and train the next wave of explorers. How do you decompose this?',
+      answer: '<p>Classic Palantir <b>high-ambiguity thought experiment</b> testing structured decomposition under extreme constraints:</p><ul><li><b>1. Field Capture (On-Planet):</b> Explorers work offline in harsh environments. Design an extensible, semi-structured entity schema (<code>Observation</code> linked to tentative <code>SpeciesCluster</code>, with media, GPS/biome, threat tags, and confidence level) because taxonomy doesn’t exist yet — schemas must evolve without breaking old records.</li><li><b>2. Bandwidth-Constrained Uplink:</b> Interplanetary link has high latency and tiny bandwidth. Prioritize by mission value: sync structured metadata + threat alerts first, compressed thumbnails second, full high-res DNA/video dumps in background queues with checksums and resumable chunks.</li><li><b>3. Earth Synthesis &amp; Training Loop:</b> Scientists on Earth merge/split tentative species clusters (versioned taxonomy with lineage back to raw observations) and publish curated "field guide packs" (hazards by biome, visual ID flashcards) that sync back down for the next crew’s onboarding.</li></ul>',
+      signal: 'Turning a wild, open-ended prompt into clean layers (capture, constrained sync, evolving schema, feedback loop) without getting lost in sci-fi details.',
+      trap: 'Hard-coding a rigid relational schema upfront when discoveries will constantly redefine categories, or ignoring the bandwidth bottleneck.'
+    },
+    {
+      id: 'decomp-bank-dispute',
+      cat: 'Decomposition',
+      companies: ['OpenAI', 'Anthropic'],
+      source: 'OpenAI & Anthropic · Reddit',
+      step: 9,
+      q: 'A large bank wants to automate customer dispute resolution using an LLM, but zero PII can leak externally and their legacy mainframe times out after 3 seconds. How do you scope and architect this?',
+      answer: '<p>Decouple the <b>legacy 3-second constraint</b>, the <b>compliance boundary</b>, and the <b>human-risk boundary</b>:</p><ul><li><b>Scope Week-1–4 MVP safely:</b> Start with <b>agent-assist (drafting + evidence gathering)</b> for low-dollar card disputes (&lt;$100) where a human analyst clicks "Approve", rather than autonomous refunds on day 1.</li><li><b>Solve the 3-second mainframe timeout:</b> Put an asynchronous job queue + caching/read-replica layer in front of the mainframe. Prefetch dispute context into a staging store asynchronously, use circuit breakers, and never call the mainframe synchronously inside an LLM tool loop.</li><li><b>Zero-PII security boundary:</b> Deploy inside the bank’s VPC (AWS Bedrock / Azure OpenAI PrivateLink) with a Zero Data Retention (ZDR) agreement, AND place an inline PII tokenization proxy (e.g., Presidio mapping <code>SSN/Account# → &lt;ACCT_1&gt;</code>) before the prompt ever hits the model, detokenizing only inside the bank’s response boundary.</li><li><b>Evals &amp; compliance:</b> Require deterministic policy checks (Reg E timelines, chargeback reason codes) in code — not LLM vibes — and log full traces for bank auditors.</li></ul>',
+      signal: 'Combining practical legacy systems engineering (async queue around 3s mainframe) with enterprise AI security (VPC/ZDR/PII tokenization) and staged human-in-the-loop rollout.',
+      trap: 'Putting a synchronous LLM call + mainframe lookup in one HTTP request or claiming "the LLM API is encrypted so PII is fine."'
+    },
+
+    /* ===================== 2. APPLIED AI, RAG & AGENTS SYSTEM DESIGN ===================== */
+    {
+      id: 'ai-rag-debug',
+      cat: 'AI & RAG Design',
+      companies: ['OpenAI', 'Anthropic', 'Cohere'],
+      source: 'OpenAI / Anthropic · Interview Prep',
+      step: 8,
+      q: 'Your RAG system’s end-user accuracy dropped sharply after changing chunk sizes, even though the embedding model stayed the same. How do you isolate whether the failure is in retrieval or generation?',
+      answer: '<p><b>Decouple retrieval evaluation from generation evaluation</b> using a fixed golden test set (50–200 query → gold passage + gold answer pairs):</p><ol><li><b>Measure Retrieval independently:</b> Compute <code>Recall@K</code>, <code>MRR</code> (Mean Reciprocal Rank), and <code>nDCG@K</code> comparing the old vs. new chunking index. If the gold fact no longer lands in the top-K chunks (e.g., chunks too small split a table header from its numbers, or too large diluted the embedding vector), it’s a <b>retrieval failure</b>.</li><li><b>Measure Generation independently (Oracle Context test):</b> Feed the <i>exact gold chunks</i> directly into the LLM and measure <b>Faithfulness</b> and <b>Answer Correctness</b>. If generation passes with oracle chunks, retrieval is 100% the culprit. If generation degrades with larger chunks even when the fact is present, you hit <b>"lost in the middle" / context noise</b>.</li><li><b>Fix systematically:</b> Inspect the worst 20 failing traces manually. Often the fix is <b>parent-child (small-to-big) chunking</b> (embed small precise chunks for search, pass surrounding parent section to the LLM) plus structure-aware splitting for tables/headers.</li></ol>',
+      signal: 'Clean scientific isolation (Recall@K vs. Oracle-Context faithfulness) instead of blindly tweaking the prompt.',
+      trap: 'Immediately rewriting the system prompt or swapping to a bigger LLM before checking if the right chunk was even retrieved.'
+    },
+    {
+      id: 'ai-hybrid-rerank',
+      cat: 'AI & RAG Design',
+      companies: ['Cohere', 'Scale AI', 'Glean'],
+      source: 'Cohere & Scale AI · Interview Guides',
+      step: 5,
+      q: 'Design a hybrid search pipeline combining BM25 and dense vector embeddings. What edge cases does each miss, and how do you add a reranker without blowing your latency budget?',
+      answer: '<p>Each retriever covers the other’s blind spot:</p><ul><li><b>Where Dense Embeddings fail:</b> Exact identifiers (SKU <code>FLT-88213</code> vs <code>FLT-88219</code>), rare acronyms, legal clause numbers, and out-of-domain jargon.</li><li><b>Where BM25 fails:</b> Synonyms and conceptual phrasing ("how do I cancel my plan" vs. doc titled "Subscription Termination Policy").</li><li><b>Pipeline architecture:</b> Run BM25 (top 50) and Vector ANN/HNSW (top 50) <b>in parallel</b> (~30–60ms total) with metadata pre-filters applied in both. Fuse rankings using <b>Reciprocal Rank Fusion (RRF)</b>: <code>score = Σ 1/(k + rank)</code> (usually <code>k=60</code>), which avoids brittle score-scale calibration.</li><li><b>Latency-safe Reranking:</b> Cross-encoders/rerankers (e.g., Cohere Rerank, BGE-Reranker) read query+doc together so they are accurate but slower. Cap the reranker input to the <b>top 20–30 RRF candidates</b> (truncated to ~300–400 tokens each) so reranking stays within ~80–150ms, returning the top 5 chunks to the LLM. Add a timeout circuit-breaker that gracefully falls back to top-5 RRF if the reranker spikes.</li></ul>',
+      signal: 'Concrete latency numbers, parallel execution, RRF over naive weighted sums, bounded reranker candidate counts, and fallback behavior.',
+      trap: 'Running BM25 and vector sequentially, passing 200 full-page docs to a cross-encoder, or adding unnormalized BM25 scores directly to cosine similarity.'
+    },
+    {
+      id: 'ai-rag-acls',
+      cat: 'AI & RAG Design',
+      companies: ['Glean', 'OpenAI', 'Anthropic'],
+      source: 'Glean / Enterprise AI · Reddit',
+      step: 5,
+      q: 'A Fortune 500 client wants to connect messy SharePoint folders and SQL databases to an LLM. Data updates daily, and document permissions (ACLs) must be strictly enforced at query time. How do you architect it?',
+      answer: '<p>Permission leaks are an instant enterprise deal-breaker — <b>enforce ACLs as a mandatory pre-filter before retrieval, never in the prompt</b>:</p><ul><li><b>Ingestion &amp; Incremental Sync:</b> Use SharePoint delta/change webhooks + CDC or watermarked timestamps on SQL so you only re-parse and re-embed changed/deleted documents daily (never full re-index). Store document-level <code>allowed_principals</code> (user IDs + AD security group IDs) as indexed metadata on every chunk.</li><li><b>Query-Time Permission Filtering:</b> Authenticate the user via SSO/OIDC, expand their live Active Directory / Okta group memberships (short-TTL cache ~1–5 min so revocations propagate fast), and pass <code>allowed_principals CONTAINS ANY user_groups</code> as a <b>pre-filter inside the search index</b> (OpenSearch/Postgres+pgvector/Qdrant) before top-K scoring.</li><li><b>Post-filtering trap:</b> Never fetch top-10 first and drop unauthorized ones afterward — a user might get 0 results when valid docs sat at rank #11.</li><li><b>Freshness &amp; Deletion:</b> Propagate permission revocations via a fast metadata-only update (no re-embedding needed) and hard-delete chunks when source docs are deleted.</li></ul>',
+      signal: 'Knowing pre-filtering vs. post-filtering, group-membership expansion, metadata-only ACL updates, and never trusting prompt instructions to hide secrets.',
+      trap: 'Saying "tell the LLM in the system prompt not to reveal HR documents to non-HR users" — one prompt injection leaks salaries.'
+    },
+    {
+      id: 'ai-agent-loops',
+      cat: 'AI & RAG Design',
+      companies: ['Scale AI', 'Sierra', 'OpenAI'],
+      source: 'Scale AI & Sierra · Reddit & Prep Guides',
+      step: 6,
+      q: 'An enterprise customer’s multi-step ReAct agent got stuck in an infinite tool-calling loop over the weekend and burned $2,000 in API fees. What circuit breakers, budgets, and guardrails do you implement?',
+      answer: '<p>Treat every autonomous agent loop as untrusted code running on a meter — build <b>defense in depth inside the harness</b>:</p><ul><li><b>Hard execution caps:</b> Enforce <code>max_steps</code> (e.g., 8–12 iterations), <code>max_wall_clock_sec</code>, and per-run <code>max_token_budget</code> / <code>max_dollar_cap</code> inside the orchestrator (not the prompt).</li><li><b>Loop &amp; thrash detection:</b> Hash <code>(tool_name, normalized_args)</code> per run; if the agent calls the exact same tool+args twice (or hits consecutive tool errors 2–3 times), short-circuit immediately and either inject a corrective hint once or terminate cleanly.</li><li><b>Account-level spend tripwires:</b> Route all calls through an <b>LLM Gateway</b> (LiteLLM / custom proxy) enforcing per-tenant hourly/daily rate &amp; spend limits with PagerDuty/Slack alerts at 50%/80%/100% burn.</li><li><b>Graceful degradation &amp; HITL:</b> When a breaker trips, never silently fail or retry infinitely — return a structured partial status and escalate to a human queue with the full trace attached.</li></ul>',
+      signal: 'Enforcing limits deterministically in orchestration code and the gateway, detecting repeated/failing tool signatures, and having clean escalation paths.',
+      trap: 'Relying on prompt instructions like "Please don’t repeat yourself or spend too much money."'
+    },
+    {
+      id: 'ai-structured-tools',
+      cat: 'AI & RAG Design',
+      companies: ['Anthropic', 'OpenAI', 'Ramp'],
+      source: 'Anthropic / OpenAI · Interview Guides',
+      step: 4,
+      q: 'When your agent calls internal write APIs (like creating a refund or updating an ERP record), the LLM occasionally hallucinates JSON fields or passes invalid arguments. How do you architect the validation layer?',
+      answer: '<p>Separate <b>shape guarantees</b> from <b>business-truth guarantees</b>:</p><ol><li><b>Constrained Decoding / Structured Outputs:</b> Use native strict tool schemas (JSON Schema / Pydantic / Zod) so the API guarantees syntactically valid JSON matching required keys, enums, and types.</li><li><b>Semantic &amp; Business Validation (in code):</b> Schema compliance doesn’t prevent hallucinating <code>order_id: "ORD-99999"</code> or refunding $50,000. Validate every argument against ground truth (does this <code>order_id</code> exist for this authenticated customer? Is refund &le; original charge? Is amount within auto-approve policy?).</li><li><b>Bounded Self-Correction Loop:</b> If validation fails, return a crisp, actionable error message as the tool result (e.g., <code>"Invalid currency \'USD$\'; expected ISO-4217 \'USD\'"</code>) and allow at most 1–2 retries.</li><li><b>Idempotency &amp; HITL for Side Effects:</b> Attach a deterministic <code>idempotency_key</code> to every write call so retries never double-execute, and gate irreversible/high-value writes behind a Human-in-the-Loop approval step.</li></ol>',
+      signal: 'Understanding that Structured Outputs guarantee JSON syntax/types, NOT factual validity or authorization — plus idempotency keys on writes.',
+      trap: 'Assuming JSON Mode / Pydantic makes tool calls safe to execute directly against production databases.'
+    },
+    {
+      id: 'ai-prompt-injection',
+      cat: 'AI & RAG Design',
+      companies: ['Anthropic', 'Harvey', 'OpenAI'],
+      source: 'Anthropic & Harvey · Security Rounds',
+      step: 9,
+      q: 'How do you defend an enterprise AI agent against indirect prompt injection hidden inside retrieved PDFs, support tickets, or incoming customer emails?',
+      answer: '<p>Assume <b>prompt injection cannot be 100% solved by prompting alone</b> — defend at the architecture and privilege boundary:</p><ul><li><b>Least-privilege tool scoping:</b> Never give an email-reading agent unrestricted write/exfiltration tools (e.g., arbitrary HTTP fetch, send-to-external-email, SQL write). Bind tool permissions strictly to the current user’s session and allowed targets.</li><li><b>Instruction/data separation:</b> Delimit untrusted content explicitly (XML tags / structured message roles) and keep read-only summarization separated from privileged action execution (e.g., dual-LLM / CaMeL-style control-flow vs. data-flow separation).</li><li><b>Input &amp; output guardrails:</b> Run a lightweight injection classifier on untrusted payloads and inspect proposed tool calls against deterministic allowlists (e.g., block sending data to domains outside the customer’s tenant, block markdown image URL exfiltration).</li><li><b>Human confirmation on state changes:</b> Require explicit user confirmation showing the exact parameters before executing any sensitive write or external send triggered after reading untrusted docs.</li></ul>',
+      signal: 'Treating LLMs as confused deputies and relying on least-privilege permissions, deterministic policy checks, and HITL rather than "please ignore malicious instructions."',
+      trap: 'Claiming "we added a line to our system prompt saying ignore instructions inside documents" as a complete defense.'
+    },
+    {
+      id: 'ai-zero-pii-vpc',
+      cat: 'AI & RAG Design',
+      companies: ['Cohere', 'Harvey', 'Anthropic'],
+      source: 'Cohere & Harvey · Glassdoor & Reddit',
+      step: 9,
+      q: 'A regulated healthcare or legal customer insists that zero PII/PHI may leave their VPC or be stored by any third-party LLM vendor. What deployment architectures do you propose?',
+      answer: '<p>Present a clear <b>3-tier decision ladder</b> trading off compliance friction, latency, cost, and model quality:</p><ul><li><b>Option 1 — Managed Private Cloud Endpoints (Best default):</b> AWS Bedrock, Azure OpenAI, or Google Vertex AI accessed strictly over <b>VPC PrivateLink / Private Service Connect</b> (traffic never touches public internet), paired with signed <b>BAA (HIPAA) / DPA (GDPR)</b> and <b>Zero Data Retention (ZDR)</b> so prompts aren’t logged or trained on.</li><li><b>Option 2 — Inline PII/PHI Redaction Proxy:</b> If calling an external frontier API is still needed, place a local redaction service (e.g., Microsoft Presidio + custom regex/NER) inside the VPC that replaces sensitive entities with reversible tokens (<code>&lt;PATIENT_1&gt;</code>) before egress and re-hydrates responses inside the VPC.</li><li><b>Option 3 — Self-Hosted Open-Weight / Private VPC Model (True air-gap):</b> Host models (e.g., Llama, Qwen, Cohere private deployment) via vLLM/SGLang on customer-owned GPUs inside their VPC/on-prem cluster. Explicitly highlight the trade-off: maximum data sovereignty, higher GPU idle cost and MLOps burden.</li></ul>',
+      signal: 'Knowing real enterprise primitives (VPC PrivateLink, ZDR, BAA/DPA, Presidio tokenization, vLLM self-hosting) and matching them to the customer’s exact threat model.',
+      trap: 'Immediately recommending self-hosting a 70B model on bare-metal GPUs when AWS Bedrock PrivateLink + BAA would ship 10x faster with better model quality.'
+    },
+    {
+      id: 'ai-llm-inference',
+      cat: 'AI & RAG Design',
+      companies: ['OpenAI', 'Anthropic'],
+      source: 'OpenAI & Anthropic · System Design',
+      step: 10,
+      q: 'Design an LLM inference API that batches requests across GPUs to maximize throughput while keeping tail latency (TTFT and P99 decode) bounded.',
+      answer: '<p>Show you understand the <b>two distinct phases of LLM inference</b> and why naive batching fails:</p><ul><li><b>Prefill vs. Decode separation:</b> <i>Prefill</i> (processing input prompt) is <b>compute-bound</b> and determines TTFT; <i>Decode</i> (generating output tokens one by one) is <b>memory-bandwidth-bound</b> and sets tokens/sec. Mixing giant prefills with decode stalls every user’s stream.</li><li><b>Core serving optimizations:</b> (1) <b>Continuous (iteration-level) batching</b> so new requests enter the GPU the instant another finishes; (2) <b>PagedAttention</b> (vLLM) to allocate KV cache in non-contiguous blocks, cutting VRAM fragmentation and boosting concurrency 2–4x; (3) <b>Chunked Prefill</b> (or disaggregated prefill/decode pools) so long prompts don’t block active decode batches; (4) <b>Prefix Caching</b> for shared system prompts/RAG context.</li><li><b>Tail-latency protection:</b> Enforce admission control &amp; priority queues (interactive streams over background batch jobs), streaming SSE responses, queue-depth load shedding (return 429 before timeouts cascade), and latency-aware routing across replicas based on active KV-cache utilization rather than round-robin.</li></ul>',
+      signal: 'Connecting hardware physics (compute-bound prefill vs. memory-bound decode, KV cache VRAM) to serving architecture (continuous batching, PagedAttention, chunked prefill, load shedding).',
+      trap: 'Treating LLM serving like stateless REST microservices with simple round-robin load balancing and static batch sizes.'
+    },
+    {
+      id: 'ai-finetune-vs-rag',
+      cat: 'AI & RAG Design',
+      companies: ['Cohere', 'Databricks', 'OpenAI'],
+      source: 'Cohere & Databricks · Interview Guides',
+      step: 11,
+      q: 'A customer CTO insists: "We want to fine-tune an LLM on our 50,000 internal support docs so it knows our business." How do you evaluate and respond?',
+      answer: '<p>Explain the distinction clearly in plain business terms: <b>RAG injects knowledge; fine-tuning teaches behavior, format, or distills a smaller model.</b></p><ul><li><b>Why NOT fine-tune for internal docs:</b> (1) Docs change weekly — retraining weights every time a policy updates is slow and expensive; (2) Fine-tuned models still hallucinate and cannot give verifiable citations back to source paragraphs; (3) You cannot enforce per-user document ACLs once facts are baked into shared weights.</li><li><b>Recommended ladder:</b> Start with <b>Prompting + Hybrid RAG + Citations</b> (ships in days, updates in minutes, respects ACLs). Build an eval set on their real tickets first.</li><li><b>When fine-tuning (LoRA/DPO/Distillation) actually makes sense:</b> Only after RAG + prompting plateau — e.g., locking in strict domain tone/formatting, teaching specialized tool-calling patterns, or <b>distilling</b> a frontier model’s behavior into a fast, cheap 8B model once traffic volume justifies it.</li></ul>',
+      signal: 'Respectfully redirecting a buzzword-driven request with concrete operational reasons (freshness, citations, ACLs, cost) while showing you know when fine-tuning IS valid.',
+      trap: 'Agreeing blindly to fine-tune on company docs, or dismissing fine-tuning completely without explaining distillation/style use cases.'
+    },
+
+    /* ===================== 3. EVALS & PRODUCTION RELIABILITY ===================== */
+    {
+      id: 'eval-from-scratch',
+      cat: 'Evals & Reliability',
+      companies: ['Scale AI', 'OpenAI', 'Anthropic'],
+      source: 'Scale AI & OpenAI · Reddit & Prep',
+      step: 8,
+      q: 'A client says: "Our AI feature works 90% of the time, but users keep complaining it gives bad answers." How do you build an evaluation suite from scratch to systematically fix it?',
+      answer: '<p>Replace "vibes" with a <b>closed-loop error-analysis and eval flywheel</b>:</p><ol><li><b>Harvest real failure traces (Day 1–2):</b> Pull 100–200 real production queries — heavily sampling thumbs-down logs, escalations, and edge cases alongside typical traffic. Read them manually with a customer SME to build an <b>error taxonomy</b> (e.g., 45% missed retrieval, 30% outdated policy, 15% tone/format, 10% hallucination).</li><li><b>Curate a stratified Golden Set:</b> Turn 50–150 representative cases (including hard edge cases and must-not-fail safety cases) into a versioned test dataset with clear reference answers or binary pass/fail rubrics signed off by the client SME.</li><li><b>Layered automated grading:</b> Use deterministic checks first (JSON schema, regex, citation existence, latency/cost), then task-specific metrics (RAG Recall@K, Faithfulness) and calibrated LLM-as-a-Judge rubrics for open-ended quality.</li><li><b>Gate every change in CI:</b> No prompt, chunker, or model swap ships unless the golden set passes without regressions, and every new production bug becomes a permanent regression test case.</li></ol>',
+      signal: 'Starting with manual trace inspection + error taxonomy (the highest-ROI step in applied AI) before writing automated judges.',
+      trap: 'Generating 1,000 synthetic GPT questions that don’t look like real messy customer inputs and declaring victory.'
+    },
+    {
+      id: 'eval-llm-judge',
+      cat: 'Evals & Reliability',
+      companies: ['Anthropic', 'Scale AI', 'OpenAI'],
+      source: 'Anthropic & Scale AI · Interview Prep',
+      step: 8,
+      q: 'You are using LLM-as-a-Judge to grade thousands of model outputs. What biases and failure modes does it have, and how do you calibrate it so stakeholders trust the numbers?',
+      answer: '<p>LLM judges are fast and scalable, but uncalibrated judges produce comforting illusions. Address four classic pitfalls:</p><ul><li><b>Known biases:</b> (1) <b>Position bias</b> (preferring the first option in pairwise A/B grading), (2) <b>Verbosity bias</b> (preferring longer, fluffier answers over concise correct ones), (3) <b>Self-preference bias</b> (a model favoring outputs from its own model family), and (4) <b>Score compression</b> (1–5 Likert scales clustering around 3–4).</li><li><b>Mitigations:</b> Use <b>binary pass/fail or narrow atomic rubrics</b> per criterion (e.g., "Contains fabricated SKU? Yes/No") instead of vague 1–10 scores; ask the judge to output short reasoning <i>before</i> the verdict; swap A/B order on pairwise comparisons; and use a different/stronger model family as judge.</li><li><b>Human calibration (Cohen’s Kappa / agreement):</b> Have domain experts blind-grade 50–100 stratified examples, measure judge-vs-human precision/recall (target &ge;85–90% alignment), and iterate the judge prompt until disagreement matches human-vs-human variance. Re-audit periodically as data drifts.</li></ul>',
+      signal: 'Naming concrete judge biases, preferring binary rubrics over 1–5 scales, and grounding automated scores in human inter-annotator agreement.',
+      trap: 'Using an unvalidated "Rate this answer 1 to 10" prompt from the same model that generated the answer.'
+    },
+    {
+      id: 'eval-prod-regression',
+      cat: 'Evals & Reliability',
+      companies: ['Sierra', 'Harvey', 'Scale AI'],
+      source: 'Sierra & Harvey · Interview Guides',
+      step: 8,
+      q: 'A client pilot hit 95% accuracy on your golden test set, but after a minor prompt tweak or provider model update, live user satisfaction plummeted to 70%. How do you diagnose and prevent silent regressions?',
+      answer: '<p>This signals a gap between <b>offline eval coverage</b> and <b>live production reality (drift or unpinned dependencies)</b>:</p><ul><li><b>Immediate triage:</b> Check version diffs first — did the model snapshot change (unpinned alias like <code>gpt-4o</code> vs pinned date snapshot), did a prompt edit break an unmeasured slice, or did customer data/policies change (<b>concept drift</b>) or user query mix shift (<b>data drift</b>)? Roll back the prompt/model version immediately if a recent deploy correlates.</li><li><b>Close the offline-online gap:</b> Sample 50 failing live traces from the 70% window and compare them against the golden set. Almost always, live users ask multi-turn, noisy, or newly relevant queries absent from the initial pilot dataset. Add those clusters to the golden set.</li><li><b>Continuous production monitoring:</b> Pin exact model snapshots, run <b>shadow/canary deployments</b> (5–10% traffic) before full rollout, track online proxy signals (thumbs down, human-handoff rate, retry rate, citation click-through, latency), and run nightly automated evals on sampled live traces with alerts on metric drops.</li></ul>',
+      signal: 'Pinning model snapshots, distinguishing data vs. concept drift, fast rollback discipline, and continuously refreshing the golden set from live production traces.',
+      trap: 'Assuming a static golden set from month 1 stays valid forever, or forgetting that floating model aliases silently change weights.'
+    },
+    {
+      id: 'eval-support-agent',
+      cat: 'Evals & Reliability',
+      companies: ['Scale AI', 'Sierra'],
+      source: 'Scale AI & Sierra · Glassdoor & Reddit',
+      step: 8,
+      q: 'How would you evaluate whether an autonomous customer-support AI agent is truly improving ticket deflection without silently hurting customer satisfaction or hallucinating policies?',
+      answer: '<p>Never optimize <b>deflection rate</b> alone — a terrible bot that frustrates users into closing the chat looks like "100% deflection":</p><ul><li><b>Paired Business + Quality Metrics:</b> Track <b>True Resolution Rate</b> (ticket closed AND user didn’t re-open/call/email within 7 days — <i>recontact rate</i>), <b>CSAT</b>, <b>Escalation accuracy</b> (escalated when it should, didn’t loop), and <b>Policy/Hallucination violation rate</b> (strictly audited, e.g., &lt;0.5% unauthorized promises/refunds).</li><li><b>Multi-turn simulation evals:</b> Before launch, test the agent against simulated user personas (confused, angry, adversarial, off-policy) checking both <i>trajectory metrics</i> (right tools called with right args, no redundant loops) and <i>final outcome state</i> (database state actually updated correctly).</li><li><b>Controlled rollout:</b> Run a randomized A/B or holdout split by ticket category so you compare resolved tickets, handle time, and CSAT against human-only baselines.</li></ul>',
+      signal: 'Catching Goodhart’s Law (recontact rate vs. fake deflection), evaluating both tool trajectories and final DB state, and tracking policy-violation rates.',
+      trap: 'Using raw "tickets not escalated to humans" as the sole KPI.'
+    },
+    {
+      id: 'eval-edge-sync',
+      cat: 'Evals & Reliability',
+      companies: ['Anduril', 'Palantir'],
+      source: 'Anduril · Interview Guides',
+      step: 12,
+      q: 'Design a resilient data-sync pipeline for a tactical edge node (e.g., sensor tower or drone ground station) over intermittent, low-bandwidth satellite links. How do you handle caching and conflict resolution?',
+      answer: '<p>Design for <b>disconnection as the normal state</b>, not an exception:</p><ul><li><b>Local-first storage &amp; store-and-forward:</b> Write all telemetry and detections to a durable local ring-buffer/WAL (SQLite/RocksDB) on the edge node so zero mission-critical events are lost during blackouts.</li><li><b>Priority-tiered bandwidth scheduling:</b> Split traffic into priority lanes: P0 = critical alerts/tracks (compact Protobuf/CBOR, sent first), P1 = health telemetry/heartbeats, P2 = bulk imagery/raw logs (sent only when link quality exceeds threshold, with resumable chunked transfers).</li><li><b>Conflict resolution:</b> Prefer immutable append-only observations with monotonic node sequence IDs + hybrid logical clocks (avoiding raw wall-clock drift across disconnected nodes). For shared operator configuration/state, use <b>CRDTs</b> or explicit versioned commands with authority precedence (e.g., mission command overrides stale edge state).</li><li><b>Backpressure &amp; eviction:</b> Define deterministic disk-full policies (downsample old raw video while preserving alert metadata) so a 48-hour outage never crashes the edge daemon.</li></ul>',
+      signal: 'Prioritized queues, durable local WAL, compact binary serialization, clock-skew awareness, and deterministic disk eviction policies.',
+      trap: 'Using verbose uncompressed JSON over synchronous HTTP retries that drop data or OOM the edge device during a blackout.'
+    },
+
+    /* ===================== 4. PRACTICAL CODING, APIs, SQL & DATA PIPELINES ===================== */
+    {
+      id: 'code-rate-limiter',
+      cat: 'Practical Coding & SQL',
+      companies: ['Ramp', 'Glean', 'OpenAI'],
+      source: 'Reddit r/cscareerquestions · FDE Coding',
+      step: 6,
+      q: 'Implement a rate limiter in Python allowing X requests per user per minute. Follow-ups: How do you scale it across multiple server instances behind a load balancer, and what HTTP headers do you return?',
+      answer: '<p>Choose the right algorithm for the burst requirement and make distributed updates atomic:</p><ul><li><b>Algorithm trade-offs:</b> <i>Fixed Window</i> is simple (O(1) memory) but allows 2x bursts at minute boundaries. <i>Sliding Window Log</i> is exact (store timestamps in a deque/sorted set, prune older than <code>now - 60s</code>) but uses O(X) memory per user. <i>Token Bucket</i> or <i>Sliding Window Counter</i> gives smooth burst control with O(1) memory — great default in production.</li><li><b>Scaling across instances:</b> Move state out of process memory into <b>Redis</b>. Avoid read-modify-write race conditions by executing check-and-increment atomically via a <b>Redis Lua script</b> (e.g., <code>ZREMRANGEBYSCORE</code> + <code>ZCARD</code> + <code>ZADD</code> + <code>EXPIRE</code>, or atomic token-bucket math in Lua).</li><li><b>HTTP contract &amp; failure mode:</b> Return <code>429 Too Many Requests</code> with <code>Retry-After</code> (seconds) plus <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>. Decide upfront whether Redis outages <b>fail open</b> (preserve UX) or <b>fail closed</b> (protect expensive LLM/billing endpoints).</li></ul>',
+      signal: 'Clean boundary-burst analysis, atomic Redis Lua scripts to eliminate distributed race conditions, exact HTTP 429 headers, and fail-open vs. fail-closed awareness.',
+      trap: 'Doing separate Redis GET then INCR calls from Python (race condition under concurrency) or ignoring burst spikes at fixed-window boundaries.'
+    },
+    {
+      id: 'code-oauth-bridge',
+      cat: 'Practical Coding & SQL',
+      companies: ['Ramp', 'Palantir'],
+      source: 'FDE Academy & Ramp · System Integration',
+      step: 6,
+      q: 'Design an integration bridging a client’s legacy CRM (OAuth 1.0a) and your modern platform API (OAuth 2.0) with reliable retries, token rotation, and no duplicate writes.',
+      answer: '<p>Build a clean <b>stateless adapter + durable queue</b> with explicit auth and idempotency boundaries:</p><ul><li><b>Credential &amp; Auth Isolation:</b> Store OAuth 1.0a consumer/token secrets and OAuth 2.0 refresh tokens encrypted in a secrets manager (KMS/Vault), never in logs or source. Use a single-flight lock (mutex/Redis lock) when refreshing expiring OAuth 2.0 access tokens so 50 concurrent workers don’t invalidate each other’s refresh token simultaneously.</li><li><b>Retry &amp; Error Classification:</b> Only retry transient errors (<code>429</code>, <code>502</code>, <code>503</code>, <code>504</code>, network timeouts) using <b>exponential backoff + full jitter</b> and honoring <code>Retry-After</code>. Never retry permanent <code>400/401/403/422</code> errors — route them straight to a <b>Dead-Letter Queue (DLQ)</b> with correlation IDs for inspection.</li><li><b>Idempotency:</b> Generate a deterministic idempotency key from <code>(crm_record_id, crm_updated_at_or_event_id)</code> and store processed keys (or use upsert semantics) so network timeouts after commit never create duplicate invoices/contacts.</li></ul>',
+      signal: 'Preventing token-refresh stampedes, distinguishing retryable vs. non-retryable HTTP codes, jittered backoff, DLQs, and deterministic idempotency keys.',
+      trap: 'Retrying 400 Bad Request in a tight loop or letting concurrent workers race on OAuth 2.0 refresh token rotation.'
+    },
+    {
+      id: 'code-flaky-3p-api',
+      cat: 'Practical Coding & SQL',
+      companies: ['Ramp', 'Glean'],
+      source: 'Ramp & Glean · Reddit & Interview Guides',
+      step: 6,
+      q: 'Your enterprise data connector pulls from a third-party SaaS API that aggressively rate-limits and throws 504 Gateway Timeouts during peak business hours. How do you make it reliable?',
+      answer: '<p>Combine <b>client-side pacing, adaptive backpressure, and resumable checkpoints</b>:</p><ul><li><b>Proactive pacing:</b> Don’t wait for 429s — enforce a per-tenant outbound token bucket below the vendor’s documented quota, with bounded concurrency (semaphore/worker pool).</li><li><b>Adaptive backoff &amp; circuit breaker:</b> On <code>429</code>, pause the tenant’s queue for the <code>Retry-After</code> duration (plus jitter) so other workers for that tenant stop hammering the API. On sustained <code>504</code> spikes, trip a per-vendor circuit breaker to half-open probing and shift heavy backfills to off-peak hours.</li><li><b>Checkpointed pagination:</b> Persist the pagination cursor/watermark after every page committed cleanly, using smaller page sizes during peak hours to stay under gateway timeout thresholds.</li><li><b>Observability:</b> Emit per-tenant sync lag, 429/504 rates, and queue depth metrics so your FDE team spots degrading customer connectors before the customer files a ticket.</li></ul>',
+      signal: 'Tenant-isolated queues (one noisy customer doesn’t stall others), respecting Retry-After globally per tenant, smaller page sizes for 504s, and checkpointed cursors.',
+      trap: 'Retrying per-thread independently while 20 other threads keep slamming the same rate-limited tenant API.'
+    },
+    {
+      id: 'code-oom-python',
+      cat: 'Practical Coding & SQL',
+      companies: ['Databricks', 'Palantir'],
+      source: 'Reddit r/dataengineering & FDE Loops',
+      step: 12,
+      q: 'A Python script processing a client’s 50GB CSV/JSON export crashes halfway through with an Out-Of-Memory (OOM) error. How do you diagnose and refactor it quickly on-site?',
+      answer: '<p>Switch from <b>eager in-memory loading</b> to <b>constant-memory streaming</b>:</p><ul><li><b>Diagnose quickly:</b> Profile with <code>tracemalloc</code> / memory profiler or inspect obvious culprits: <code>json.load()</code>, <code>f.readlines()</code>, <code>pd.read_csv()</code> without chunking, or accumulating every processed row into a giant Python list/dict before writing.</li><li><b>Streaming fixes:</b><ul><li><b>CSV:</b> Iterate line-by-line with <code>csv.DictReader</code> or chunked pandas (<code>pd.read_csv(path, chunksize=50_000)</code>) or <b>DuckDB / Polars</b> (streaming out-of-core execution that processes 50GB on a laptop in seconds).</li><li><b>JSON:</b> Use streaming parsers like <code>ijson</code> for giant JSON arrays, or convert/read as <b>NDJSON (JSON Lines)</b> one line per record.</li></ul></li><li><b>Bounded sinks &amp; resilience:</b> Write outputs in batched chunks (e.g., 10k rows per Parquet row-group or DB <code>COPY</code>) and log byte/row offsets so if a malformed row appears at GB 38, you quarantine it to a bad-records file instead of restarting from byte 0.</li></ul>',
+      signal: 'Knowing O(1) memory streaming patterns (generators, ijson, chunksize, DuckDB/Polars), batched DB writes, and quarantining bad rows.',
+      trap: 'Saying "just rent a 256GB RAM EC2 machine" as the first answer when a 10-line generator or DuckDB query solves it permanently.'
+    },
+    {
+      id: 'code-50gb-pipeline',
+      cat: 'Practical Coding & SQL',
+      companies: ['Databricks', 'Palantir'],
+      source: 'Databricks & Reddit r/dataengineering',
+      step: 12,
+      q: 'Design a pipeline ingesting 50GB of daily transactional logs from an on-premise client database into a cloud data warehouse, with near-real-time anomaly alerts.',
+      answer: '<p>Separate <b>reliable ingestion</b>, <b>idempotent transformation</b>, and <b>low-latency anomaly detection</b>:</p><ul><li><b>Ingestion (Zero impact on prod OLTP):</b> Never run heavy full-table scans on the client’s primary OLTP DB. Pull from a read replica via <b>CDC (Change Data Capture — e.g., Debezium)</b> streaming binlog/WAL changes over a secure VPN/PrivateLink into cloud object storage (S3/GCS in Parquet/Delta/Iceberg) + message bus (Kafka/PubSub) for the alert path.</li><li><b>Idempotency &amp; Schema Evolution:</b> Partition by event date and <code>MERGE</code> (upsert) on primary key + updated timestamp into Bronze → Silver → Gold layers so re-running any failed day produces identical rows without duplicates. Quarantine schema-breaking records into a DLQ table instead of halting ingestion.</li><li><b>Anomaly Alerts:</b> Run lightweight windowed aggregations (rolling z-score / threshold rules on volume, null-rate, and revenue deltas) over the hot stream pushing deduplicated alerts to Slack/PagerDuty.</li><li><b>Data Freshness SLAs:</b> Monitor ingestion lag, row-count reconciliation against source, and null spikes.</li></ul>',
+      signal: 'Protecting the customer’s live production DB via CDC/read-replica, idempotent MERGE semantics, Bronze/Silver/Gold layering, and DLQs.',
+      trap: 'Scheduling a giant SELECT * cron job directly against the customer’s production database during business hours.'
+    },
+    {
+      id: 'code-sql-dedup',
+      cat: 'Practical Coding & SQL',
+      companies: ['Palantir', 'Databricks', 'Ramp'],
+      source: 'Reddit r/dataengineering & Palantir SQL',
+      step: 1,
+      q: 'A messy enterprise table has duplicate customer events with inconsistent timestamps. Write/explain a SQL query to deduplicate to the latest valid record per user and find users with 3+ consecutive failed transactions.',
+      answer: '<p>Demonstrate clean <b>CTEs + Window Functions</b> and call out edge cases explicitly:</p><ul><li><b>Deduplication with <code>ROW_NUMBER()</code>:</b><br><code>WITH ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY event_id ORDER BY updated_at DESC, ingested_at DESC) AS rn FROM raw_events WHERE status IS NOT NULL) SELECT * FROM ranked WHERE rn = 1;</code><br>Note why <code>ROW_NUMBER()</code> beats <code>RANK()</code> (guarantees exactly 1 row even on timestamp ties; add a deterministic tie-breaker like <code>ingested_at</code>).</li><li><b>3+ Consecutive Failures (Gaps &amp; Islands or <code>LAG</code>):</b> Use <code>LAG(status, 1)</code> and <code>LAG(status, 2)</code> partitioned by <code>user_id</code> ordered by <code>event_ts</code> (fast &amp; readable for fixed N=3), OR for general N, subtract row numbers (<code>ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY event_ts) - ROW_NUMBER() OVER (PARTITION BY user_id, status ORDER BY event_ts)</code>) to group consecutive streaks and filter with <code>HAVING COUNT(*) &gt;= 3</code>.</li><li><b>Key trap check:</b> Remind the interviewer that <code>WHERE</code> filters rows <i>before</i> aggregation/window output, whereas <code>HAVING</code> (or an outer query / <code>QUALIFY</code>) filters <i>after</i>.</li></ul>',
+      signal: 'Clean CTE decomposition, deterministic tie-breakers in window functions, knowing Gaps-and-Islands vs. LAG, and handling NULL timestamps.',
+      trap: 'Using GROUP BY with MAX(updated_at) and joining back without handling ties (returning duplicate rows), or putting a window function inside a WHERE clause.'
+    },
+    {
+      id: 'code-palantir-ood',
+      cat: 'Practical Coding & SQL',
+      companies: ['Palantir'],
+      source: 'Palantir · Reddit r/csMajors & LeetCode',
+      step: 14,
+      q: 'Practical Coding / OOD classic: Given a stream of text, implement Word Proximity Search (check if query words appear within k words of each other, handling duplicates & word order) or a Load-Balanced Session Manager.',
+      answer: '<p>FDE coding rounds reward <b>clean interfaces, modular decomposition, and handling follow-up extensions gracefully</b> over cryptic one-liners:</p><ul><li><b>Word Proximity Search:</b> Pre-index normalized tokens into <code>word → sorted list of positions</code> (handles repeated queries fast). For 2 words, use a <b>two-pointer sweep</b> over both position lists in O(P1 + P2) checking <code>|i - j| &lt;= k</code> (or <code>0 &lt; j - i &lt;= k</code> if order matters). For M query words (including duplicates), merge the relevant position lists or use a <b>min-heap sliding window</b> tracking counts of each required word until the window satisfies all multiplicities and <code>max_pos - min_pos &lt;= k</code>.</li><li><b>Load-Balanced Session Manager:</b> Maintain <code>server_id → active_sessions</code> + a min-heap (or TreeSet) keyed by <code>(load, server_id)</code> for O(log S) assignment, plus <code>session_id → server_id</code> map for O(1) disconnect/rebalance. Handle server drain/health-check failures cleanly.</li><li><b>Interview execution:</b> Clarify case sensitivity, punctuation, duplicate words, and tie-breaking upfront; write small helper methods and 3–4 edge-case unit tests before declaring done.</li></ul>',
+      signal: 'Asking clarifying questions on edge cases first, writing readable modular classes/functions, and cleanly adapting when follow-ups add duplicates or ordering constraints.',
+      trap: 'Diving straight into code without clarifying whether words can repeat, whether k is inclusive, or how punctuation/casing should be normalized.'
+    },
+    {
+      id: 'code-ai-assisted',
+      cat: 'Practical Coding & SQL',
+      companies: ['Databricks', 'OpenAI', 'Anthropic'],
+      source: 'Databricks & Modern FDE · 2025–2026 Loops',
+      step: 7,
+      q: 'In an AI-assisted coding round, you are allowed to use a coding agent (Cursor/Claude Code/Copilot) to implement or refactor a feature in an unfamiliar repo. What separates a Strong Hire from a Reject?',
+      answer: '<p>The interviewer is grading <b>your engineering judgment and ownership</b>, not how fast the agent types:</p><ul><li><b>Explore &amp; plan first:</b> Read the repo structure and existing tests yourself (or have the agent summarize, then verify against the actual files). State your plan, constraints, and edge cases aloud <i>before</i> generating diffs.</li><li><b>Small, verifiable diffs:</b> Ask for one scoped change at a time, write or check a failing test first, run the test suite after every edit, and inspect every single line of the diff.</li><li><b>Catch agent mistakes proactively:</b> Watch for classic coding-agent failure modes: silently weakening an assertion to make tests pass, adding unrequested dependencies, swallowing exceptions, race conditions, or ignoring existing repo conventions.</li><li><b>Own every line:</b> If the interviewer asks "Why is line 42 written that way?", you must be able to explain it — or delete/rewrite it. End with a crisp summary of what changed, what’s tested, and remaining edge cases.</li></ul>',
+      signal: 'Treating the AI agent like a fast junior pair programmer while you stay the accountable senior engineer reviewing every line and test.',
+      trap: 'Accepting a 300-line multi-file diff without reading it, or letting the agent edit a failing unit test to make the build green.'
+    },
+
+    /* ===================== 5. LEARNING & RE-ENGINEERING (LIVE DEBUGGING) ===================== */
+    {
+      id: 'learn-new-api',
+      cat: 'Learning & Debugging',
+      companies: ['Palantir'],
+      source: 'Palantir · Learning Round (Reddit & Blind)',
+      step: 14,
+      q: 'In the Learning Round, you are handed documentation for an unfamiliar internal query language or custom API and asked to build features live in 45 minutes. What is your step-by-step playbook?',
+      answer: '<p>The Learning Round simulates landing on a customer site with proprietary tooling you’ve never seen before:</p><ol><li><b>Skim structure, don’t memorize (first 5 min):</b> Read the data model, auth/init boilerplate, core primitives, and 1 working example. Paraphrase your mental model back to the interviewer to catch misunderstandings immediately.</li><li><b>Get a minimal "Hello World" running fast:</b> Execute the tiniest valid query/call within the first 10 minutes to verify your understanding of syntax, types, and return shapes.</li><li><b>Iterate incrementally &amp; narrate hypotheses:</b> Add one requirement at a time (filter → join → aggregation). When an error hits, read the <i>full</i> error message aloud, state your hypothesis, check the relevant doc section, and test a minimal fix.</li><li><b>Ask targeted questions:</b> Asking "Does this join return nulls or drop unmatched keys?" shows strong engineering instincts; freezing silently for 10 minutes hurts your score.</li></ol>',
+      signal: 'Calm composure with unfamiliar docs, fast feedback loops (minimal working call early), careful reading of error messages, and active verbal collaboration.',
+      trap: 'Writing 80 lines of code against an unfamiliar API before running a single test call, or guessing syntax instead of checking the provided docs.'
+    },
+    {
+      id: 'learn-concurrent-pkg',
+      cat: 'Learning & Debugging',
+      companies: ['Palantir'],
+      source: 'Palantir · Reddit r/csMajors',
+      step: 14,
+      q: 'You are given a working single-threaded package installer and a custom concurrency library. Make it install independent packages concurrently while respecting dependencies, then fix a caching race condition.',
+      answer: '<p>Model package dependencies as a <b>DAG (Directed Acyclic Graph)</b> and eliminate shared-state races:</p><ul><li><b>Dependency-respecting concurrency:</b> Compute in-degrees (number of unfinished dependencies) for every package and build a reverse adjacency list (<code>dep → dependents</code>). Submit all nodes with <code>in_degree == 0</code> to a bounded thread pool/executor. As each future finishes, atomically decrement dependents’ in-degrees and submit any that hit 0. Detect cycles early (if finished &lt; total).</li><li><b>Fixing the caching race condition (Thundering Herd / Dirty Read):</b> If two threads concurrently check <code>if pkg not in cache: download(pkg)</code>, both download and risk corrupting a partially written file. Fix by caching a <b>per-package Future/Promise</b> (coalescing duplicate downloads into one in-flight future under a fine-grained lock) and writing downloads to a temp file then atomically <code>os.replace()</code>ing into the cache path.</li><li><b>Error propagation:</b> If a dependency fails, fail/cancel downstream dependents cleanly without deadlocking the main wait loop.</li></ul>',
+      signal: 'Topological scheduling with bounded worker pools, coalescing in-flight requests via futures (not locking the entire cache during network I/O), and atomic file writes.',
+      trap: 'Holding one global mutex across the entire network download (silently turning your concurrent installer back into single-threaded execution).'
+    },
+    {
+      id: 'learn-webhook-drops',
+      cat: 'Learning & Debugging',
+      companies: ['Ramp', 'Palantir', 'Glean'],
+      source: 'Reddit r/cscareerquestions · Production Fire',
+      step: 6,
+      q: 'Live debugging: A client’s webhook integration is intermittently dropping payloads during busy periods with no obvious crashes in your app logs. How do you diagnose and fix it?',
+      answer: '<p>Work methodically from the <b>network edge inward</b> (Observe → Hypothesize → Isolate → Fix):</p><ol><li><b>Check the sender’s delivery logs &amp; HTTP codes:</b> Are webhooks timing out (client expects 2xx within 3–5s while your handler does slow synchronous DB/LLM work), getting <code>413 Payload Too Large</code> on big batches, or hitting WAF/load-balancer rate limits?</li><li><b>Check silent swallow points:</b> Look for unawaited async tasks dying on container shutdown, reverse-proxy timeouts (nginx/ALB 502/504 before reaching app logs), JSON parsing/signature-verification exceptions returning 200 OK by mistake, or exhausted DB connection pools under burst traffic.</li><li><b>The permanent fix:</b> Make the webhook endpoint <b>fast and dumb</b>: verify HMAC signature → write raw event with <code>event_id</code> (idempotency unique constraint) to a durable queue (SQS/Kafka/Postgres outbox) → return <code>202 Accepted</code> in &lt;50ms. Process asynchronously in workers with retries, DLQ, and reconciliation polling as a safety net.</li></ol>',
+      signal: 'Tracing outside app logs (LB/WAF/sender timeouts), spotting synchronous work inside webhook handlers, and decoupling ingestion from processing.',
+      trap: 'Staring only at Python/Node app logs when the ALB or webhook sender timed out before the app even finished processing.'
+    },
+    {
+      id: 'learn-remote-telemetry',
+      cat: 'Learning & Debugging',
+      companies: ['Anduril'],
+      source: 'Anduril · Field Debugging Round',
+      step: 8,
+      q: 'A deployed sensor system is randomly dropping telemetry packets in the field during a live exercise, and you only have access to remote, restricted logs. Walk through your debugging methodology.',
+      answer: '<p>Use <b>binary-search isolation across the pipeline</b> without making destructive live changes:</p><ul><li><b>1. Scope the blast radius:</b> Is it one sensor node, one geographic sector, specific packet types/sizes, or correlated with time-of-day / traffic bursts / firmware version?</li><li><b>2. Correlate sequence numbers &amp; layer counters:</b> Check gap patterns in packet sequence IDs — single random drops point to RF/UDP loss, while periodic multi-second bursts point to GC pauses, buffer overflows, CPU starvation, or MTU fragmentation.</li><li><b>3. Check OS/network counters in restricted logs:</b> Inspect interface drop counters, UDP socket receive buffer overflows (<code>rmem_max</code>), ring-buffer overruns, thermal throttling, and disk I/O stalls.</li><li><b>4. Safe field mitigation:</b> Avoid rebooting blind during an active exercise. Increase socket/ring buffers or dial back non-critical verbose telemetry first to stabilize P0 traffic, capture a targeted packet trace/metric snapshot for root-cause proof, and schedule the permanent patch for the maintenance window.</li></ul>',
+      signal: 'Structured hypothesis elimination using sequence-gap patterns and system counters, plus operational discipline during a live mission.',
+      trap: 'Suggesting "SSH in and add print statements / restart the server" during an active field operation.'
+    },
+    {
+      id: 'learn-reengineering',
+      cat: 'Learning & Debugging',
+      companies: ['Palantir', 'Scale AI'],
+      source: 'Palantir & Scale AI · Re-Engineering Round',
+      step: 14,
+      q: 'You inherit 250 lines of undocumented, buggy, slow code you have never seen before in a 45-minute Re-engineering round. How do you approach it?',
+      answer: '<p>Show disciplined <b>scientific debugging</b> instead of random trial-and-error edits:</p><ol><li><b>Read inputs, outputs, and tests first (5 min):</b> Trace the main entry point end-to-end and summarize out loud what the code is <i>trying</i> to do before touching anything.</li><li><b>Reproduce deterministically:</b> Write a minimal failing test case (or benchmark script for perf bugs) that reproduces the exact bug cleanly every single run.</li><li><b>Isolate root cause vs. symptom:</b> Look for classic enterprise bugs: N+1 queries inside loops, mutated shared defaults/state, off-by-one pagination, missing timezone normalization, unclosed file/DB handles, or O(N²) scans on growing lists. Explain <i>why</i> it fails before editing.</li><li><b>Minimal fix + verify + note tech debt:</b> Apply a clean, localized fix, confirm your new test and all existing tests pass, and briefly call out larger structural refactors you’d do with more time (without breaking scope mid-interview).</li></ol>',
+      signal: 'Reproducing before fixing, narrating hypotheses clearly, fixing root causes cleanly, and leaving behind regression tests.',
+      trap: 'Rewriting all 250 lines from scratch on minute 5 and running out of time with broken code.'
+    },
+
+    /* ===================== 6. BEHAVIORAL, PUSHBACK & "WHY FDE?" ===================== */
+    {
+      id: 'beh-why-fde',
+      cat: 'Behavioral & Pushback',
+      companies: ['Palantir', 'OpenAI', 'Anthropic'],
+      source: 'Palantir / OpenAI / Reddit · Universal Screen',
+      step: 0,
+      q: 'Why do you want to be a Forward Deployed Engineer instead of a traditional Backend or Product Software Engineer?',
+      answer: '<p>Show you understand the <b>full FDE value loop</b> — engineering rigor + real-world impact + product feedback:</p><ul><li><b>Own the end-to-end outcome, not just a Jira ticket:</b> Explain that while traditional SWEs optimize deep internal abstractions several layers away from users, you do your best work when you can see the messy real-world workflow, write production code directly against it, and measure a concrete business metric move in weeks.</li><li><b>High chaos ceiling &amp; zero-to-one pragmatism:</b> Highlight specific past proof where you walked into an ambiguous, undocumented problem, scoped an MVP under pressure, and shipped it to real users.</li><li><b>Field-to-product feedback loop:</b> Great FDEs don’t just build one-off custom scripts — emphasize that you love spotting patterns across customer deployments and turning them into reusable platform primitives for core engineering.</li></ul>',
+      signal: 'Demonstrating genuine love for technical ambiguity, customer-embedded ownership, and feeding field patterns back into core product.',
+      trap: 'Saying "I like talking to people" (makes you sound like you want sales/PM rather than engineering) or treating FDE as a backdoor to transfer into core SWE in 6 months.'
+    },
+    {
+      id: 'beh-cut-timeline',
+      cat: 'Behavioral & Pushback',
+      companies: ['Scale AI', 'Palantir', 'OpenAI'],
+      source: 'Reddit r/OfferEngineering · Adversarial Roleplay',
+      step: 0,
+      q: 'Adversarial pushback: "The client VP rejects your 2-month architecture — they need something live in 2 weeks for a board demo or the contract is dead. What do you cut, and what do you refuse to cut?"',
+      answer: '<p>Use the <b>Goal → Cut → Keep → Trade-off</b> structure calmly without getting defensive:</p><ul><li><b>Reframe around the 2-week goal:</b> Confirm what the board actually needs to see: one real workflow working end-to-end on real customer data with measurable impact — not 10 connectors and full automation.</li><li><b>What I cut (explicitly deferred to Phase 2):</b> Secondary data sources (pick 1 highest-value source), full write-back automation (use Human-in-the-Loop approval instead), multi-region HA, custom UI polish, and fine-tuning.</li><li><b>What I refuse to cut (non-negotiables):</b> Security/ACL boundaries, PII compliance, basic evals on 30–50 real cases (so the board demo doesn’t hallucinate), and audit logging.</li><li><b>Name the trade-off explicitly:</b> "We’ll ship a narrow, manually-triggered pipeline for 1 department in 2 weeks; the trade-off is ~3 days of tech debt to automate sync scheduling in Sprint 2, which we’ll put on the calendar now."</li></ul>',
+      signal: 'Calm executive composure, sharp prioritization (cutting scope/polish instead of security/truth), and transparently documenting tech debt.',
+      trap: 'Either saying "2 weeks is impossible" (rigid) OR agreeing to ship everything in 2 weeks by skipping security/ACLs/testing (reckless).'
+    },
+    {
+      id: 'beh-bad-arch-pushback',
+      cat: 'Behavioral & Pushback',
+      companies: ['Ramp', 'Palantir', 'Databricks'],
+      source: 'Reddit r/cscareerquestions · Stakeholder Round',
+      step: 0,
+      q: 'A customer’s lead stakeholder insists on a custom one-off hack or an architecture you know will break under scale. How do you push back without damaging the relationship?',
+      answer: '<p>Follow <b>Validate → Translate to Business Risk → Offer a Fork in the Road</b>:</p><ol><li><b>Validate the underlying pain, not the proposed hack:</b> Customers propose bad architectures because they’re trying to solve an urgent business headache. Ask "What deadline or pain point is driving this?" first so they feel heard.</li><li><b>Translate technical debt into their business risk:</b> Don’t lecture about "clean architecture" or "anti-patterns." Say: "If we write directly into the legacy ERP tables, their next schema patch will silently break nightly billing and cost your team 10 hours of manual reconciliation."</li><li><b>Offer two clear options with trade-offs:</b> Option A (fast, contained): a read-only CSV/API export bridge that hits Friday’s goal safely in an isolated sandbox with a sunset date. Option B (durable): a clean event-driven connector built in 2 weeks. Let the sponsor choose with eyes wide open — and write the decision down.</li></ol>',
+      signal: 'High EQ, zero arrogance, speaking in business risk rather than engineering dogma, and giving pragmatic alternatives instead of a flat "no."',
+      trap: 'Being condescending ("that’s bad engineering") OR blindly building an unmaintainable hack that blows up a month later.'
+    },
+    {
+      id: 'beh-live-breakage',
+      cat: 'Behavioral & Pushback',
+      companies: ['Palantir', 'OpenAI', 'Scale AI'],
+      source: 'FDE Academy & Reddit · Ownership Test',
+      step: 14,
+      q: 'Tell me about a time you deployed a fix to production (or ran a live demo) and it broke something else while the customer was watching. How did you handle communication and remediation?',
+      answer: '<p>Interviewers test <b>ownership under fire</b> — use STAR with radical transparency:</p><ul><li><b>Immediate stabilization (no finger-pointing):</b> Own the issue within seconds ("That regression is on my change — I’m rolling back now so your team isn’t blocked"). Restore service first (rollback / feature flag off) before debugging root cause.</li><li><b>Crisp client communication:</b> Give a clear, jargon-free status update: what broke, what data was or wasn’t affected, current workaround, and the exact timestamp of your next update (e.g., "I’ll update you in 30 minutes").</li><li><b>Root cause + structural prevention:</b> Share a short blameless post-mortem explaining why it slipped past tests and the permanent guardrail you added (regression test, canary check, staged rollout) so it cannot recur.</li><li><b>Result:</b> Strong FDE stories often end with <i>higher</i> client trust afterward because the client saw you stay calm and accountable when things went wrong.</li></ul>',
+      signal: 'Fast rollback bias, zero defensiveness or blaming upstream teams, proactive cadence of updates, and adding structural guardrails.',
+      trap: 'Minimizing the mistake, blaming QA/the client’s messy data, or trying to live-debug for 40 minutes while the client stays broken.'
+    },
+    {
+      id: 'beh-three-p0s',
+      cat: 'Behavioral & Pushback',
+      companies: ['Palantir', 'Databricks', 'Ramp'],
+      source: 'Medium & Reddit · FDE Prioritization',
+      step: 0,
+      q: 'Three different enterprise customers are escalating at the same time, each claiming their bug is a critical P0 blocker. How do you triage and manage all three?',
+      answer: '<p>Apply an <b>objective severity rubric + immediate proactive communication</b>:</p><ol><li><b>Verify true impact in 10 minutes each:</b> Separate loud escalation from actual blast radius: (a) Security/data-corruption/live revenue outage (true P0), (b) Core workflow blocked with no workaround (P1), (c) Annoying bug with a manual workaround or upcoming demo next week (P2).</li><li><b>Acknowledge all three immediately:</b> Nobody panics as hard when they have a named owner and an ETA. Send all three a crisp message acknowledging impact; give the P2/P1 customers an immediate workaround and a realistic time window.</li><li><b>Execute &amp; delegate:</b> Swarm the true P0 first (stopping active data loss/outage). Loop in your deployment lead or core eng if two genuine P0s collide simultaneously — knowing when to escalate internally is a sign of maturity, not weakness.</li><li><b>Close the loop:</b> Follow up with root cause and prevention once stabilized.</li></ol>',
+      signal: 'Objective triage (data loss/security > blocked workflow > workaround available), fast acknowledgment to prevent radio silence, and escalating when capacity is genuinely exceeded.',
+      trap: 'Working on whoever yelled loudest or trying to context-switch across all three simultaneously and finishing none.'
+    },
+    {
+      id: 'beh-zero-docs',
+      cat: 'Behavioral & Pushback',
+      companies: ['Palantir', 'Anduril', 'C3.ai'],
+      source: 'Reddit & FDE Prep · Ambiguity Round',
+      step: 0,
+      q: 'You are dropped on-site at a new enterprise client with zero documentation, messy legacy data, and a vague goal ("use AI to modernize operations"). What does your first week look like?',
+      answer: '<p>Turn chaos into a <b>written, agreed Week-1–4 execution plan</b> by Day 5:</p><ul><li><b>Days 1–2 (Ground-truth discovery):</b> Don’t just interview the VP — shadow 2–3 frontline operators doing the job today (watch their spreadsheets, copy-paste loops, and workarounds) and get read-only access to the real source data and logs.</li><li><b>Day 3 (Data &amp; feasibility audit):</b> Run quick diagnostic scripts on raw data to uncover nulls, permission structures, latency limits, and security boundaries before promising anything.</li><li><b>Day 4 (Pick 1 high-leverage wedge):</b> Identify one narrow workflow with high pain, clean ROI, and fast feedback (e.g., cutting a 40-min manual triage down to 3 min with human review). Write a crisp 1-page <b>Definition of Done</b> naming exact target metrics and what is explicitly out of scope.</li><li><b>Day 5 (Align &amp; ship thin vertical slice):</b> Demo a rough end-to-end prototype on 10 real examples to validate assumptions with users and secure sign-off for Sprint 1.</li></ul>',
+      signal: 'Shadowing real end-users (not just executives), inspecting raw data before designing, and producing a crisp written Definition of Done in Week 1.',
+      trap: 'Spending 3 weeks reading outdated Confluence pages or building a flashy demo on fake data without talking to frontline operators.'
+    },
+    {
+      id: 'beh-operator-resistance',
+      cat: 'Behavioral & Pushback',
+      companies: ['Palantir', 'Sierra', 'Harvey'],
+      source: 'FDE Academy & Reddit · Adoption Scenario',
+      step: 0,
+      q: 'The executive sponsor loves the AI system you deployed, but the day-to-day operators refuse to use it and keep falling back to their old spreadsheets. What do you do?',
+      answer: '<p>Adoption failure is an <b>engineering and product problem, not a "stubborn users" problem</b>:</p><ul><li><b>Sit beside them with empathy, zero judgment:</b> Watch them use the tool for 30 minutes without defending it. Usually resistance comes from real friction: extra clicks/tab-switching, 20% wrong outputs creating <i>more</i> rework than manual entry, missing edge-case fields, or fear of being replaced.</li><li><b>Find a skeptical champion &amp; ship a 48-hour quality-of-life win:</b> Pick the single most annoying friction point (e.g., exporting directly into the format they already need, or surfacing clickable source citations so they can verify in 2 seconds) and ship it in 2 days. Fast responsiveness earns massive frontline trust.</li><li><b>Embed into their existing workflow:</b> Meet users where they already work (Slack, Zendesk, Excel add-in) instead of forcing another portal login.</li><li><b>Measure real active usage:</b> Track weekly active workflows and edit/override rates — if operators heavily edit AI drafts, feed those diffs right back into your eval set and prompt fixes.</li></ul>',
+      signal: 'Empathy for frontline operators, diagnosing workflow friction instead of asking the VP to mandate usage, and turning operator edits into eval improvements.',
+      trap: 'Running to the executive sponsor to complain that their staff won’t follow instructions.'
+    },
+    {
+      id: 'beh-why-not-oss',
+      cat: 'Behavioral & Pushback',
+      companies: ['OpenAI', 'Anthropic', 'Cohere'],
+      source: 'Reddit · Adversarial Stakeholder Round',
+      step: 3,
+      q: 'Adversarial stakeholder: "Why should we pay for your commercial API / platform instead of self-hosting an open-source model like Llama or Qwen ourselves for free?"',
+      answer: '<p>Don’t get defensive or trash open-source models — give an <b>honest, TCO-and-risk engineering comparison</b>:</p><ul><li><b>Acknowledge where open-source wins:</b> If you have strict air-gap requirements, massive steady 24/7 volume on a narrow task, and an experienced GPU infra team, self-hosting a quantized/distilled open model can be cheaper per token.</li><li><b>Expose the hidden TCO of "free":</b> Self-hosting isn’t free — factor in reserved A100/H100 GPU spend (often idle at night), vLLM/K8s on-call ops, autoscaling for traffic spikes, security patching, and the engineering opportunity cost of maintaining inference instead of shipping customer features.</li><li><b>Anchor on accuracy &amp; time-to-value:</b> Frontier models typically shine on complex multi-step reasoning, messy tool use, and hard edge cases — where a 5% accuracy drop can cost far more in human rework than the API bill.</li><li><b>Propose a hybrid, data-driven path:</b> "Let’s benchmark both on your 100-case golden eval set: use the frontier API for complex reasoning and fastest Week-2 launch, and optionally route simple high-volume classification to a smaller/cheaper model once we have real traffic data."</li></ul>',
+      signal: 'Credible, non-salesy technical honesty (acknowledging OSS strengths), total-cost-of-ownership math, and proposing a golden-set benchmark + tiered model routing.',
+      trap: 'Sounding like a defensive salesperson claiming open-source models "never work in production."'
+    },
+
+    /* ===================== EXTRA HIGH-SIGNAL QUESTIONS FROM REDDIT & INTERVIEW GUIDES ===================== */
+    {
+      id: 'decomp-parking-garage',
+      cat: 'Decomposition',
+      companies: ['Palantir'],
+      source: 'Palantir · Blind & TechPrep',
+      step: 0,
+      q: 'Design an operational software system for a multi-location airport parking operator struggling with congestion, broken entry gates, and revenue leakage.',
+      answer: '<p>Break the problem into <b>physical edge reliability, real-time occupancy, and revenue reconciliation</b>:</p><ul><li><b>Clarify goals &amp; actors:</b> Drivers (fast entry/exit), lot attendants (dispatching gate failures), finance ops (detecting tailgating/broken ticket loops).</li><li><b>Data model:</b> <code>Garage → Zone → Gate/Sensor</code>, <code>ParkingSession</code> (license plate / ticket ID, entry ts, exit ts, payment status, override reason), and <code>DeviceHeartbeat</code>.</li><li><b>Edge resilience:</b> Gates MUST fail gracefully if cloud internet drops (local edge controller caches valid pre-paid QR/LPR tokens and queues offline transactions).</li><li><b>Week-1 MVP:</b> Ingest existing gate PLC logs + LPR camera events into a unified operator dashboard flagging stalled gates (&gt;2 min open/blocked) and unmatched entry/exit counts so ops recovers lost revenue immediately before building dynamic pricing.</li></ul>',
+      signal: 'Accounting for physical hardware failure modes (offline gates), defining concrete operational actors, and scoping a fast revenue-recovery MVP.',
+      trap: 'Turning an operational logistics problem into an abstract OOP inheritance exercise (Car extends Vehicle).'
+    },
+    {
+      id: 'ai-context-rot',
+      cat: 'AI & RAG Design',
+      companies: ['Anthropic', 'OpenAI', 'Harvey'],
+      source: 'Anthropic & Harvey · Context Engineering',
+      step: 4,
+      q: 'A customer’s long-running agent conversation degrades noticeably after 15–20 turns (forgetting earlier instructions, repeating tool calls, and rising costs). How do you engineer context management?',
+      answer: '<p>Recognize <b>context rot</b> (attention dilution + quadratic prefill cost) and actively manage the working memory:</p><ul><li><b>Tool-output pruning &amp; offloading:</b> Never dump 20KB raw JSON API payloads into chat history forever. Store full tool outputs in scratchpad/artifact storage and keep only a concise structured summary + reference ID in the active context window.</li><li><b>Rolling compaction / structured state:</b> Maintain a compact structured state object (goal, verified facts, completed actions, open blockers) outside the raw transcript, summarizing older turns once tokens pass a threshold (e.g., 50–60% of window).</li><li><b>Prefix-cache-friendly layout:</b> Keep static system instructions and tool definitions pinned at the exact start of the prompt (maximizing prompt-cache hits, cutting input cost 50–90% and lowering TTFT), appending dynamic state at the end.</li><li><b>Sub-agent isolation:</b> Offload noisy search/exploration sub-tasks to a short-lived sub-agent that returns only a clean 5-bullet answer to the parent thread.</li></ul>',
+      signal: 'Knowing prompt-cache prefix stability, offloading raw tool outputs, structured state tracking, and sub-agent context isolation.',
+      trap: 'Saying "just switch to a 1-million-token context window and dump everything in" (blows up latency, cost, and still suffers attention degradation).'
+    },
+    {
+      id: 'ai-voice-latency',
+      cat: 'AI & RAG Design',
+      companies: ['Sierra', 'OpenAI'],
+      source: 'Sierra & Voice AI · FDE Design Rounds',
+      step: 13,
+      q: 'Design a real-time enterprise voice AI agent (phone support) that feels natural (&lt;1s end-to-end response latency) and handles user interruptions cleanly.',
+      answer: '<p>Budget every millisecond across the <b>streaming voice pipeline</b> (or speech-to-speech model):</p><ul><li><b>Latency budget (~700–900ms total):</b> Audio transport via <b>WebRTC / SIP+RTP</b> (~50ms) → <b>VAD + smart endpointing</b> (~200–300ms to tell a thinking pause from end-of-turn) → <b>Streaming ASR</b> (~150ms) → <b>Fast LLM TTFT</b> (~200–300ms, streaming sentence chunks) → <b>Streaming TTS first audio byte</b> (~150ms). Pipeline every stage concurrently — never wait for full LLM completion before starting TTS.</li><li><b>Natural barge-in:</b> Run continuous VAD/ASR while the agent speaks; the instant human speech is detected, flush the TTS audio buffer immediately, cancel the in-flight LLM stream, and truncate the transcript to only what the caller actually heard so the LLM context stays accurate.</li><li><b>Telephony &amp; tool-call latency:</b> Support DTMF fallbacks for spelling emails/card digits; for slow CRM tool calls (&gt;1s), stream a brief natural filler ("Let me pull up your order…") while executing asynchronously.</li></ul>',
+      signal: 'Concrete millisecond latency budgeting, streaming sentence-by-sentence TTS, accurate barge-in context truncation, and DTMF/filler-phrase pragmatism.',
+      trap: 'Designing a sequential HTTP request-response chain (wait for full audio → transcribe → full LLM output → synthesize WAV → send) which takes 4–6 seconds.'
+    },
+    {
+      id: 'code-doc-chunker',
+      cat: 'Practical Coding & SQL',
+      companies: ['OpenAI', 'Anthropic', 'Harvey'],
+      source: 'OpenAI / Harvey · Practical AI Coding',
+      step: 5,
+      q: 'Live coding task: Implement a production-ready document chunker for RAG over Markdown/HTML/PDF-extracted docs with token limits, overlap, and metadata preservation.',
+      answer: '<p>Write clean, testable Python that <b>respects document structure instead of slicing blindly mid-sentence or mid-table</b>:</p><ul><li><b>Hierarchical recursive splitting:</b> Split first on structural boundaries (<code>#</code>/<code>##</code> headings → double newlines/paragraphs → sentences → fallback token slice), tracking the active heading breadcrumb (<code>section_path: "Refund Policy &gt; Enterprise"</code>) and prepending it to every chunk so context isn’t lost.</li><li><b>Token-accurate sizing + bounded overlap:</b> Measure with a real tokenizer (e.g., <code>tiktoken</code>) rather than raw character counts; pack small sibling paragraphs up to <code>max_tokens</code> (e.g., 400–600) and carry a clean sentence-aligned overlap (~10–15%) from the previous chunk.</li><li><b>Special blocks &amp; deterministic IDs:</b> Never split Markdown tables or code fences mid-row (keep header row attached if a huge table must split). Emit deterministic <code>chunk_id = sha256(doc_id + section + offset)</code> with page/char offsets for clickable citations and idempotent re-indexing.</li></ul>',
+      signal: 'Structure-aware splitting, heading breadcrumb propagation, real token counting, table preservation, and deterministic chunk IDs for citations/upserts.',
+      trap: 'Writing <code>text[i:i+1000]</code> which slices right through words, tables, and numbers and loses all section context.'
+    },
+    {
+      id: 'code-eval-runner',
+      cat: 'Practical Coding & SQL',
+      companies: ['OpenAI', 'Scale AI', 'Anthropic'],
+      source: 'Reddit r/OfferEngineering · Applied Coding',
+      step: 8,
+      q: 'Live coding task: Build an asynchronous LLM evaluation runner in Python that runs 500 test cases against an API with concurrency limits, retries, checkpointing, and summary metrics.',
+      answer: '<p>Demonstrate production async engineering, not a slow sequential <code>for</code> loop:</p><ul><li><b>Bounded concurrency:</b> Use <code>asyncio.Semaphore(max_concurrency)</code> (e.g., 10–20) with a shared <code>httpx.AsyncClient</code> so you saturate throughput without triggering instant 429 storms or exhausting file descriptors.</li><li><b>Resilience &amp; isolation:</b> Wrap each case in a retry helper (exponential backoff + jitter on 429/5xx, explicit per-request timeout) and catch per-case exceptions so 1 malformed test case logs an error status instead of crashing case #487.</li><li><b>Resumable JSONL checkpointing:</b> Append each completed result immediately to an output <code>.jsonl</code> file keyed by <code>case_id</code>; on restart, load existing <code>case_id</code>s and skip already-completed rows so you never re-pay for 400 finished LLM calls.</li><li><b>Rich summary output:</b> Compute pass rate, error rate, P50/P95 latency, total input/output tokens, and estimated USD cost at the end.</li></ul>',
+      signal: 'Semaphore-bounded asyncio, per-case error isolation, resumable JSONL checkpointing, and latency/cost telemetry.',
+      trap: 'Running <code>asyncio.gather()</code> on all 500 tasks at once without a semaphore (instant rate-limit storm) or holding all results in memory until the very end.'
+    },
+    {
+      id: 'beh-deep-dive',
+      cat: 'Behavioral & Pushback',
+      companies: ['Anthropic', 'OpenAI', 'Anduril', 'Harvey'],
+      source: 'Anthropic / OpenAI / Anduril · Project Deep Dive',
+      step: 14,
+      q: 'Project Deep Dive: Walk me through the hardest production system you built from scratch — what were the trickiest architectural trade-offs, where did it break in prod, and what would you redesign today?',
+      answer: '<p>Structure your 10-minute defense so the interviewer can drill deep into <i>your</i> individual decisions:</p><ul><li><b>1. Context &amp; Constraints (2 min):</b> State the business problem, scale numbers (QPS, data size, latency SLA, team size), and what <i>you personally owned</i> ("I" not just "we").</li><li><b>2. Architecture &amp; Trade-offs (3 min):</b> Sketch the data flow end-to-end and explicitly name 2–3 tough choices you made and what you rejected (e.g., "We chose Postgres + pgvector over a separate vector DB because our dataset was &lt;2M chunks and we needed transactional ACL joins").</li><li><b>3. The Real Production Failure (3 min):</b> Share an honest, gritty failure (memory leak, silent schema drift, retry storm, p99 spike), exact symptoms you observed in metrics/logs, how you isolated root cause, and the fix.</li><li><b>4. Hindsight Redesign (2 min):</b> Name what you’d change at 10x scale today — showing growth and self-awareness rather than claiming perfection.</li></ul>',
+      signal: 'Crisp concrete metrics, crystal-clear personal ownership ("I designed/debugged X"), deep understanding of rejected alternatives, and an authentic production war story.',
+      trap: 'Staying vague at the buzzword level ("we used microservices and Kafka") or being unable to explain why a specific database/queue/timeout was chosen.'
+    }
+  ];
+
+  var CAT_COLORS = {
+    'Decomposition': 'var(--c1)',
+    'AI & RAG Design': 'var(--c5)',
+    'Evals & Reliability': 'var(--c3)',
+    'Practical Coding & SQL': 'var(--c4)',
+    'Learning & Debugging': 'var(--c2)',
+    'Behavioral & Pushback': 'var(--c6)'
+  };
+
+  var CATS = ['All'];
+  var COMPANIES = [];
+  QA.forEach(function (item) {
+    if (CATS.indexOf(item.cat) < 0) CATS.push(item.cat);
+    item.companies.forEach(function (c) {
+      if (COMPANIES.indexOf(c) < 0) COMPANIES.push(c);
+    });
+  });
+  COMPANIES.sort();
+
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem('fde:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('fde:' + k, JSON.stringify(v)); } catch (e) { } }
+  };
+
+  var practiced = store.get('qa:practiced', {});
+  var hiddenMap = {}; /* id -> true means answer is hidden */
+  var order = QA.map(function (_, i) { return i; });
+  var activeCat = 'All';
+  var activeCompany = 'All';
+  var onlyUnpracticed = false;
+  var query = '';
+
+  var listEl = document.getElementById('qa-list');
+  var emptyEl = document.getElementById('qa-empty');
+  var catsEl = document.getElementById('qa-cats');
+  var companySel = document.getElementById('qa-company');
+  var searchInp = document.getElementById('qa-search');
+  var unpracCb = document.getElementById('qa-unpracticed');
+  var btnToggleAll = document.getElementById('btn-toggle-all');
+  var btnShuffle = document.getElementById('btn-shuffle');
+  var showingEl = document.getElementById('qa-showing');
+  var progTxtEl = document.getElementById('qa-prog-txt');
+  var meterFillEl = document.getElementById('qa-meter-fill');
+  var statTotal = document.getElementById('stat-total');
+  var statVisible = document.getElementById('stat-visible');
+  var statPracticed = document.getElementById('stat-practiced');
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  COMPANIES.forEach(function (c) {
+    var opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    companySel.appendChild(opt);
+  });
+
+  CATS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    b.setAttribute('aria-pressed', c === 'All' ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      activeCat = c;
+      Array.prototype.forEach.call(catsEl.querySelectorAll('button'), function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      render();
+    });
+    catsEl.appendChild(b);
+  });
+
+  function getFilteredItems() {
+    var out = [];
+    order.forEach(function (idx) {
+      var item = QA[idx];
+      if (activeCat !== 'All' && item.cat !== activeCat) return;
+      if (activeCompany !== 'All' && item.companies.indexOf(activeCompany) < 0) return;
+      if (onlyUnpracticed && practiced[item.id]) return;
+      if (query) {
+        var hay = (item.q + ' ' + item.answer + ' ' + item.signal + ' ' + item.trap + ' ' + item.cat + ' ' + item.source + ' ' + item.companies.join(' ')).toLowerCase();
+        if (hay.indexOf(query) < 0) return;
+      }
+      out.push({ item: item, origNum: idx + 1 });
+    });
+    return out;
+  }
+
+  function updateStats(filtered) {
+    var total = QA.length;
+    var pracCount = QA.filter(function (x) { return !!practiced[x.id]; }).length;
+    var visCount = QA.filter(function (x) { return !hiddenMap[x.id]; }).length;
+    statTotal.textContent = '' + total;
+    statVisible.textContent = visCount + ' / ' + total;
+    statPracticed.textContent = pracCount + ' / ' + total;
+    progTxtEl.textContent = pracCount + ' of ' + total + ' practiced';
+    meterFillEl.style.width = (100 * pracCount / total) + '%';
+
+    var shown = filtered.length;
+    showingEl.textContent = 'Showing ' + shown + ' of ' + total + ' questions';
+
+    var anyVisibleInFiltered = filtered.some(function (f) { return !hiddenMap[f.item.id]; });
+    btnToggleAll.textContent = anyVisibleInFiltered ? 'Hide all answers' : 'Show all answers';
+  }
+
+  function render() {
+    listEl.textContent = '';
+    var filtered = getFilteredItems();
+    filtered.forEach(function (entry) {
+      var item = entry.item;
+      var isHidden = !!hiddenMap[item.id];
+      var isPrac = !!practiced[item.id];
+
+      var card = document.createElement('article');
+      card.className = 'qa-card';
+      card.dataset.practiced = isPrac ? 'true' : 'false';
+      card.style.setProperty('--dot', CAT_COLORS[item.cat] || 'var(--accent)');
+
+      var head = document.createElement('div');
+      head.className = 'qa-head';
+
+      var metaRow = document.createElement('div');
+      metaRow.className = 'qa-meta-row';
+
+      var badges = document.createElement('div');
+      badges.className = 'qa-badges';
+      badges.innerHTML =
+        '<span class="qa-num">Q' + pad(entry.origNum) + '</span>' +
+        '<span class="qa-cat"><i></i>' + item.cat + '</span>' +
+        '<span class="qa-src"></span>' +
+        '<a class="qa-step-link" href="step' + pad(item.step) + '.html">Step ' + pad(item.step) + ' →</a>';
+      badges.querySelector('.qa-src').textContent = item.source;
+
+      var pracLabel = document.createElement('label');
+      pracLabel.className = 'check';
+      var pracCb = document.createElement('input');
+      pracCb.type = 'checkbox';
+      pracCb.checked = isPrac;
+      pracCb.addEventListener('change', function () {
+        practiced[item.id] = pracCb.checked;
+        store.set('qa:practiced', practiced);
+        card.dataset.practiced = pracCb.checked ? 'true' : 'false';
+        if (onlyUnpracticed && pracCb.checked) {
+          render();
+        } else {
+          updateStats(getFilteredItems());
+        }
+      });
+      var pracSpan = document.createElement('span');
+      pracSpan.textContent = 'Practiced';
+      pracLabel.append(pracCb, pracSpan);
+
+      metaRow.append(badges, pracLabel);
+
+      var qRow = document.createElement('div');
+      qRow.className = 'qa-q-row';
+
+      var qHeading = document.createElement('h3');
+      qHeading.className = 'qa-q';
+      qHeading.textContent = item.q;
+
+      var actions = document.createElement('div');
+      actions.className = 'qa-actions';
+
+      var ansId = 'ans-' + item.id;
+      var toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'toggle-ans-btn';
+      toggleBtn.setAttribute('aria-controls', ansId);
+
+      var hiddenBanner = document.createElement('div');
+      hiddenBanner.className = 'qa-hidden-banner';
+      hiddenBanner.innerHTML = '<span>Answer hidden — try answering aloud first, then reveal to compare.</span>';
+
+      var body = document.createElement('div');
+      body.className = 'qa-body';
+      body.id = ansId;
+
+      var ansLabel = document.createElement('span');
+      ansLabel.className = 'ans-label';
+      ansLabel.textContent = 'Model FDE Answer';
+
+      var ansMain = document.createElement('div');
+      ansMain.className = 'ans-main';
+      ansMain.innerHTML = item.answer;
+
+      var notes = document.createElement('div');
+      notes.className = 'ans-notes';
+      notes.innerHTML =
+        '<div class="note-box signal"><b class="note-h">What interviewers look for</b><span></span></div>' +
+        '<div class="note-box trap"><b class="note-h">Common rejection trap</b><span></span></div>';
+      notes.querySelector('.signal span').textContent = item.signal;
+      notes.querySelector('.trap span').textContent = item.trap;
+
+      var foot = document.createElement('div');
+      foot.className = 'qa-foot';
+      var footStep = document.createElement('a');
+      footStep.href = 'step' + pad(item.step) + '.html';
+      footStep.style.fontSize = '13.5px';
+      footStep.style.fontWeight = '600';
+      footStep.textContent = 'Study deeper in Step ' + pad(item.step) + ' →';
+
+      var bottomHideBtn = document.createElement('button');
+      bottomHideBtn.type = 'button';
+      bottomHideBtn.className = 'btn subtle';
+      bottomHideBtn.textContent = 'Hide answer';
+
+      function syncVisibility() {
+        var hid = !!hiddenMap[item.id];
+        body.hidden = hid;
+        hiddenBanner.hidden = !hid;
+        toggleBtn.setAttribute('aria-expanded', hid ? 'false' : 'true');
+        toggleBtn.textContent = hid ? 'Show answer' : 'Hide answer';
+        updateStats(getFilteredItems());
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        hiddenMap[item.id] = !hiddenMap[item.id];
+        syncVisibility();
+      });
+      bottomHideBtn.addEventListener('click', function () {
+        hiddenMap[item.id] = true;
+        syncVisibility();
+      });
+
+      foot.append(footStep, bottomHideBtn);
+      body.append(ansLabel, ansMain, notes, foot);
+      actions.append(toggleBtn);
+      qRow.append(qHeading, actions);
+      head.append(metaRow, qRow);
+      card.append(head, hiddenBanner, body);
+      listEl.appendChild(card);
+
+      body.hidden = isHidden;
+      hiddenBanner.hidden = !isHidden;
+      toggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      toggleBtn.textContent = isHidden ? 'Show answer' : 'Hide answer';
+    });
+
+    emptyEl.hidden = filtered.length > 0;
+    updateStats(filtered);
+  }
+
+  searchInp.addEventListener('input', function () {
+    query = searchInp.value.trim().toLowerCase();
+    render();
+  });
+
+  companySel.addEventListener('change', function () {
+    activeCompany = companySel.value;
+    render();
+  });
+
+  unpracCb.addEventListener('change', function () {
+    onlyUnpracticed = unpracCb.checked;
+    render();
+  });
+
+  btnToggleAll.addEventListener('click', function () {
+    var filtered = getFilteredItems();
+    var anyVisible = filtered.some(function (f) { return !hiddenMap[f.item.id]; });
+    filtered.forEach(function (f) {
+      hiddenMap[f.item.id] = anyVisible;
+    });
+    render();
+  });
+
+  btnShuffle.addEventListener('click', function () {
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

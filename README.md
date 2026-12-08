@@ -10,6 +10,7 @@ Image credits and licences are shown beside each figure.
 ## Files
 
 - `index.html` is the home page.
+- `interview-qa.html` is the 48-question FDE Interview Q&A Bank sourced from Reddit, Glassdoor, Blind, and real company loops, with per-answer Hide/Show toggles and practice tracking.
 - `glossary.html` is the searchable beginner Jargon Decoder and 1-page FDE Cheat Sheet.
 - `step00.html` to `step14.html` are the 15 steps (each self-contained, with plain-English explanations, everyday analogies, interactive labs, customer Q&As, and quizzes).
 - `.nojekyll` tells GitHub Pages to serve the files as they are.

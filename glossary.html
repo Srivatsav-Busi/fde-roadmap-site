@@ -332,8 +332,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .concept-more .say-note { background: var(--good-soft); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .say-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--good); }
 .hero-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.hero-pill { font: 600 12px/1 var(--font-body); padding: 6px 11px; border-radius: 999px; background: oklch(0.99 0.01 var(--h) / 0.16); color: oklch(0.99 0.01 var(--h)); text-decoration: none; border: 1px solid oklch(0.99 0.01 var(--h) / 0.3); }
+.top-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hero-pill { font: 600 12.5px/1 var(--font-body); padding: 7px 13px; border-radius: 999px; background: oklch(0.99 0.01 var(--h) / 0.14); color: oklch(0.99 0.01 var(--h)); text-decoration: none; border: 1px solid oklch(0.99 0.01 var(--h) / 0.3); }
 .hero-pill:hover { background: oklch(0.99 0.01 var(--h) / 0.28); }
+.hero-pill[aria-current="page"] { background: oklch(0.99 0.01 var(--h)); color: var(--hero-deep); border-color: transparent; }
 .concept-links { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; font-weight: 600; }
 .empty { color: var(--ink-2); padding: 20px 0; }
 
@@ -429,7 +431,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   <div class="wrap">
     <div class="hero-top">
       <a class="eyebrow" href="./">← Forward Deployed Engineer Roadmap</a>
-      <span class="eyebrow">Beginner Reference · 73 Terms</span>
+      <nav class="top-tabs" aria-label="Primary sections">
+        <a class="hero-pill" href="./">Roadmap</a>
+        <a class="hero-pill" href="interview-qa.html">Interview Q&amp;A</a>
+        <a class="hero-pill" href="glossary.html" aria-current="page">Glossary &amp; Cheat Sheet</a>
+      </nav>
     </div>
     <div class="hero-text">
       <h1>Jargon Decoder &amp; FDE Cheat Sheet</h1>

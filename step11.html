@@ -311,6 +311,24 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .concept-more .field-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
 .concept-more .analogy-note { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .analogy-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
+.analogy-drop { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; transition: border-color 0.15s ease; }
+.analogy-drop:hover, .analogy-drop[open] { border-color: var(--accent); }
+.analogy-drop > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 8px 12px; font: 600 13px/1.25 var(--font-body); color: var(--accent-strong); user-select: none; }
+.analogy-drop > summary::-webkit-details-marker { display: none; }
+.analogy-drop > summary::before { content: "+"; display: grid; place-items: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-strong); font: 700 15px/1 var(--font-mono); transition: background 0.15s ease, color 0.15s ease; }
+.analogy-drop[open] > summary::before { content: "–"; background: var(--accent); color: var(--on-accent); }
+.analogy-drop[open] > summary { border-bottom: 1px solid var(--line); }
+.analogy-drop > .analogy-body { padding: 10px 13px 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink); background: var(--surface); }
+.analogy-drop > .analogy-body b { color: var(--accent-strong); }
+.lab-head .analogy-drop { background: var(--surface); margin-top: 6px; max-width: 68ch; }
+.why-lead .analogy-drop { margin-top: 4px; max-width: 60ch; }
+.concept > .analogy-drop { margin: 0 14px 12px; }
+.concept-t-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; }
+.concept-plus { flex: 0 0 auto; font: 500 20px/1 var(--font-mono); color: var(--accent); }
+.concept-plus::after { content: "+"; }
+.concept[data-open="true"] .concept-plus::after { content: "–"; }
+.analogy-all-btn { cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--accent-strong); font: 600 13px/1 var(--font-body); padding: 9px 13px; border-radius: 999px; white-space: nowrap; }
+.analogy-all-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .concept-more .say-note { background: var(--good-soft); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .say-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--good); }
 .hero-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -552,7 +570,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       el('div', { class: 'why-lead' },
         el('span', { class: 'kicker', text: 'Why an FDE needs this' }),
         el('h2', { text: cfg.whyTitle || 'What this step gets you' }),
-        el('p', { html: cfg.why || '' })),
+        el('p', { html: cfg.why || '' }),
+        cfg.whyAnalogy ? el('details', { class: 'analogy-drop' },
+          el('summary', { text: 'Simple analogy for this step' }),
+          el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + cfg.whyAnalogy })) : null),
       asks));
   }
 
@@ -568,7 +589,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       var card = el('article', { class: 'concept', 'data-open': 'false', 'data-done': done[i] ? 'true' : 'false' });
       card.style.setProperty('--dot', cat(Math.max(0, groups.indexOf(c.g))));
       var more = el('div', { class: 'concept-more', hidden: '' });
-      if (c.analogy) more.append(el('div', { class: 'analogy-note', html: '<b>Think of it like…</b>' + c.analogy }));
       if (c.more) more.append(el('p', { html: c.more }));
       if (c.field) more.append(el('div', { class: 'field-note', html: '<b>At the customer</b>' + c.field }));
       if (c.say) more.append(el('div', { class: 'say-note', html: '<b>How to explain it simply</b>' + c.say }));
@@ -588,9 +608,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
         card.dataset.open = open; btn.setAttribute('aria-expanded', open); more.hidden = !open;
       } },
         c.g ? el('span', { class: 'concept-g' }, el('i'), c.g) : null,
-        el('span', { class: 'concept-t', text: c.t }),
+        el('span', { class: 'concept-t-row' },
+          el('span', { class: 'concept-t', text: c.t }),
+          el('span', { class: 'concept-plus', 'aria-hidden': 'true' })),
         el('span', { class: 'concept-d', text: c.d }));
-      card.append(btn, more);
+      var adrop = c.analogy ? el('details', { class: 'analogy-drop' },
+        el('summary', { text: 'Simple analogy' }),
+        el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + c.analogy })) : null;
+      card.append(btn, adrop, more);
       grid.append(card);
       return { c: c, node: card };
     });
@@ -620,12 +645,19 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       seg(sg, function (v) { filter = v; apply(); });
       tools.append(sg);
     }
+    var allOpen = false;
+    var toggleAll = el('button', { type: 'button', class: 'analogy-all-btn', text: '+ Expand analogies', onclick: function () {
+      allOpen = !allOpen;
+      $$('details.analogy-drop', grid).forEach(function (d) { d.open = allOpen; });
+      toggleAll.textContent = allOpen ? '– Hide analogies' : '+ Expand analogies';
+    } });
+    tools.append(toggleAll);
     tools.append(el('div', { class: 'progress' }, el('span', { class: 'meter' }, meterFill), countTxt));
     host.replaceWith(el('section', { class: 'concepts' },
       el('div', { class: 'sec-head' },
         el('span', { class: 'kicker', text: 'Concept map' }),
         el('h2', { text: cfg.conceptsTitle || 'Every concept in this step' }),
-        el('p', { text: cfg.conceptsNote || 'Open a card for the plain explanation and where it shows up at a customer. The reading order follows the roadmap. Tick each one off as you finish its blog.' })),
+        el('p', { text: cfg.conceptsNote || 'Click + Simple analogy on any card for an instant everyday comparison, or click the card title for the full explanation, customer notes, and reading links.' })),
       tools, grid, empty));
     tally();
   }
@@ -716,6 +748,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 1 · The decision</span>
       <h2>Climb only as high as the problem forces you</h2>
       <p>Each rung costs more to build and is slower to change than the one below it. Answer six questions about the customer's problem and see which rung you should stop on, and why.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> Fixing a squeaky door: try oil first (prompting), then tighten a hinge (RAG), and only tear down the whole doorframe (fine-tuning) if the simpler, cheaper fixes truly fail.</div></details>
     </header>
     <div class="lab-body">
       <div class="btn-row">
@@ -777,6 +811,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 2 · LoRA</span>
       <h2>Freeze the big matrix, train two thin ones</h2>
       <p>LoRA leaves a weight matrix W0 of size d × k untouched and learns an update as the product of two small matrices, B (d × r) and A (r × k). Move the sliders, then step through what happens from the first training step to serving.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> Keeping a 1,000-page encyclopedia untouched and slipping a thin transparent overlay sheet on top with just your company's custom corrections — tiny to store and instant to swap.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -819,6 +855,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 3 · Distillation</span>
       <h2>A soft answer teaches more than a right answer</h2>
       <p>A large teacher model routes the ticket "I was charged twice this month". The hard label says only "Billing". The teacher's probabilities also say which wrong answers are nearly right. Raise the temperature to soften them, then train a small student and watch what it picks up.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> A tutor saying 'It's Billing (80%), a little bit Account (15%), definitely not Shipping (1%)' teaches a student far more nuance than just stamping 'Billing' in red ink.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -879,6 +917,7 @@ FDE.page({
   tagline: 'When prompting and RAG are not enough: how to tell if fine-tuning is the right call, which method fits, and what it will and will not change.',
   whyTitle: 'Customers ask for fine-tuning long before they need it',
   why: 'Fine-tuning sounds like the serious option, so it gets requested early, often for problems it cannot fix. Your job is to work out whether the gap is missing knowledge, wrong behaviour, or cost. Knowledge goes to RAG. Behaviour is what training changes. Cost is where a smaller distilled model comes in. This step gives you the mechanics of each method so you can make that call and defend it.',
+  whyAnalogy: 'Deciding between giving a chef a recipe card (prompting), handing them a reference binder (RAG), or sending them to specialty culinary school (fine-tuning) — only pay for school when simpler steps aren\'t enough.',
   asks: [
     { q: 'Can we fine-tune the model on all our documents so it knows our business?', a: 'Fine-tuning teaches <b>behaviour, not facts</b>. A model trained on your documents picks up their tone more reliably than their details, and it is out of date as soon as a document changes. For knowledge we use RAG, which puts the current source text in front of the model at question time. We keep fine-tuning for style, format and task skill.' },
     { q: 'We need every answer in our house style and format. Prompting keeps drifting. What now?', a: 'This is the case fine-tuning is for. We collect a few hundred good examples, hold some back for testing, and train a <b>LoRA adapter</b> on a frozen base model. The adapter is a small file, so we can keep one per team or per customer. We then re-run the old evals to check nothing else got worse.' },
@@ -886,10 +925,10 @@ FDE.page({
   ],
   concepts: [
     { g: 'Basics', t: 'Fine-tuning', analogy: "Teaching a fluent English speaker to write strictly in your law firm's exact brief format — great for style, structure, and narrow habits, wrong for storing live changing facts.", say: "Updating model weights on curated examples when prompting and RAG can't reliably hit your target format, tone, or latency.", d: 'Continue training a pretrained model on a smaller dataset for one task.', more: 'The model starts from its pretrained weights and takes more training steps on your examples. Full fine-tuning updates every weight, so each task gets its own full-size copy of the model. It changes how the model behaves: style, format and skill at a task. It is a poor way to load fresh facts.', field: 'The usual order with a customer is prompt first, then RAG, then fine-tune. If they ask for fine-tuning in the first meeting, ask what they have already measured.', url: 'https://outcomeschool.com/blog/how-does-fine-tuning-work' },
-    { g: 'Basics', t: 'Instruction tuning', d: 'Fine-tuning on instruction and response pairs so a base model follows instructions.', more: 'A raw pretrained model only continues text. Instruction tuning trains it on many (instruction, optional input, response) examples. It is still next-token prediction, usually with the loss counted on the response tokens only. Training on many tasks phrased as instructions also improves results on tasks the model has not seen.', field: 'The chat template used in training must be the one used at inference. A mismatch is a common reason a customer\'s fine-tune looks bad when the weights are fine.', url: 'https://outcomeschool.com/blog/instruction-tuning' },
+    { g: 'Basics', t: 'Instruction tuning', d: 'Fine-tuning on instruction and response pairs so a base model follows instructions.', more: 'A raw pretrained model only continues text. Instruction tuning trains it on many (instruction, optional input, response) examples. It is still next-token prediction, usually with the loss counted on the response tokens only. Training on many tasks phrased as instructions also improves results on tasks the model has not seen.', field: 'The chat template used in training must be the one used at inference. A mismatch is a common reason a customer\'s fine-tune looks bad when the weights are fine.', url: 'https://outcomeschool.com/blog/instruction-tuning' , analogy: 'Teaching a book-smart student who only finishes sentences how to actually answer questions when someone asks \'Summarize this in 3 bullet points.\'', say: 'Instruction tuning trains a base next-token predictor on Q&A pairs so it reliably follows user commands.'},
     { g: 'Efficient methods', t: 'LoRA (Low-Rank Adaptation)', analogy: "Putting lightweight transparent sticky-note overlays on a textbook instead of reprinting all 1,000 pages. Tiny to train, tiny to store, and easy to swap per customer.", say: "Freezing the base model and training tiny adapter layers (<1% of weights) so fine-tuning is fast and cheap.", d: 'Freeze the model and train two small matrices per layer in place of the full weight matrix.', more: 'For a frozen matrix W0 of size d × k, LoRA learns an update B × A, where B is d × r and A is r × k with a small rank r. That is r × (d + k) trainable values. B starts at zero, so training begins exactly from the pretrained model. After training you can add the update into W0, which means no extra inference latency.', field: 'Adapters are a few megabytes, so one base model can serve many customers with a different adapter each. Be clear that LoRA does not make the served model smaller or faster. In the paper, a GPT-3 checkpoint went from 350 GB to 35 MB at r = 4.', url: 'https://outcomeschool.com/blog/lora-low-rank-adaptation-of-llms' },
     { g: 'Efficient methods', t: 'QLoRA', analogy: "Shrinking the frozen textbook to 4-bit pocket size first, then training LoRA sticky notes on top — letting you fine-tune huge models on a single GPU.", say: "Combining 4-bit quantization of the base model with LoRA adapters to drastically cut fine-tuning GPU memory.", d: 'LoRA on top of a base model stored in 4 bits, so a large model fits on one GPU for training.', more: 'The frozen base weights are quantized to 4 bits with a scheme called NF4 that suits normally distributed weights. Gradients pass through the quantized base into LoRA adapters that stay in 16-bit. Double quantization compresses the quantization constants as well, and paged optimizers move data to CPU memory during spikes.', field: 'This is what lets a customer tune a large open model on the hardware they already have: the paper fits a 65B model on a single 48 GB GPU. It buys memory, not speed. Each step is slower than plain LoRA.', url: 'https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora' },
-    { g: 'Efficient methods', t: 'Prefix tuning', d: 'Keep the model frozen and learn a short sequence of vectors that steer it.', more: 'The learned vectors are not words. They are added in front of the keys and values of the attention in every layer, so they shape how each layer reads the real input. This trains about 0.1% of the parameters. Prompt tuning is the lighter variant that learns vectors at the input layer only.', field: 'You will meet it in older stacks and in some hosted tuning products. The prefix takes up context positions and cannot be merged into the weights the way a LoRA update can, which is one reason LoRA is the usual default.', url: 'https://outcomeschool.com/blog/how-does-prefix-tuning-work' },
+    { g: 'Efficient methods', t: 'Prefix tuning', d: 'Keep the model frozen and learn a short sequence of vectors that steer it.', more: 'The learned vectors are not words. They are added in front of the keys and values of the attention in every layer, so they shape how each layer reads the real input. This trains about 0.1% of the parameters. Prompt tuning is the lighter variant that learns vectors at the input layer only.', field: 'You will meet it in older stacks and in some hosted tuning products. The prefix takes up context positions and cannot be merged into the weights the way a LoRA update can, which is one reason LoRA is the usual default.', url: 'https://outcomeschool.com/blog/how-does-prefix-tuning-work' , analogy: 'Whispering a few tuned \'magic steering cues\' right before every question while leaving the entire model\'s brain completely frozen.', say: 'Prefix tuning freezes base weights and learns a tiny set of continuous steering vectors prepended at each layer.'},
     { g: 'Shrink and maintain', t: 'Knowledge distillation', analogy: "Having a grandmaster solve 10,000 tricky problems and using those worked solutions to train a fast apprentice model that runs 10x cheaper in production.", say: "Training a small, fast model to mimic a large frontier model's outputs on your specific narrow task.", d: 'Train a small student model to copy the outputs of a large teacher model.', more: 'The student is trained to match the teacher\'s full probability distribution, softened with a temperature, and usually the true label as well. The soft distribution shows how classes relate, which a single right answer cannot. Distillation gives you a different, smaller model. Quantization, by contrast, stores the same model in fewer bits.', field: 'This is the answer when the large model is accurate but too slow or costly. DistilBERT is the classic result: 40% smaller, 60% faster, and 97% of BERT\'s score on GLUE. With API-only teachers, you fine-tune the student on teacher-written text, so check the teacher\'s terms of use.', url: 'https://outcomeschool.com/blog/how-does-knowledge-distillation-work' },
     { g: 'Shrink and maintain', t: 'Continual learning and catastrophic forgetting', analogy: "Cramming so hard for a French test that you suddenly forget half your Spanish. Over-training on one narrow dataset can erode a model's general skills.", say: "Mixing general data back in and testing broad evals prevents fine-tuning from breaking skills the model already had.", d: 'Training on a new task can overwrite what the model knew about old ones.', more: 'The weights that mattered for task A get moved while learning task B. There are three families of fixes. Replay mixes old data into the new training set. Regularisation, such as EWC, penalises changes to the weights that were important before. Parameter isolation gives each task its own adapter and leaves the base alone.', field: 'In practice: keep the base frozen with one adapter per task, mix in some general data, and re-run the old eval set after every fine-tune. For knowledge updates, RAG avoids the problem altogether.', url: 'https://outcomeschool.com/blog/continual-learning-in-llms' },
     { g: 'Preference tuning', t: 'RLHF', analogy: "Humans rank pairs of answers ('A is more helpful than B'), a judge model learns human taste, and the LLM practices via reinforcement learning to earn higher scores from that judge.", say: "Aligning a model to human preferences using preference rankings and reinforcement learning.", d: 'Use human rankings of outputs to train a model towards the answers people prefer.', more: 'There are three stages. First, supervised fine-tuning on demonstrations. Second, a reward model is trained on human comparisons of two outputs so it can score answers by itself. Third, the model is optimised with PPO to score well on that reward, with a KL penalty that keeps it close to the supervised model so it does not learn to game the reward.', field: 'This is how chat models were made helpful and polite. It is an offline training stage on curated comparisons. It does not mean the model learns live from thumbs-up clicks in production, which customers often assume.', url: 'https://outcomeschool.com/blog/reinforcement-learning-from-human-feedback-rlhf' },

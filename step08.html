@@ -311,6 +311,24 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .concept-more .field-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
 .concept-more .analogy-note { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .analogy-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
+.analogy-drop { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; transition: border-color 0.15s ease; }
+.analogy-drop:hover, .analogy-drop[open] { border-color: var(--accent); }
+.analogy-drop > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 8px 12px; font: 600 13px/1.25 var(--font-body); color: var(--accent-strong); user-select: none; }
+.analogy-drop > summary::-webkit-details-marker { display: none; }
+.analogy-drop > summary::before { content: "+"; display: grid; place-items: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-strong); font: 700 15px/1 var(--font-mono); transition: background 0.15s ease, color 0.15s ease; }
+.analogy-drop[open] > summary::before { content: "–"; background: var(--accent); color: var(--on-accent); }
+.analogy-drop[open] > summary { border-bottom: 1px solid var(--line); }
+.analogy-drop > .analogy-body { padding: 10px 13px 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink); background: var(--surface); }
+.analogy-drop > .analogy-body b { color: var(--accent-strong); }
+.lab-head .analogy-drop { background: var(--surface); margin-top: 6px; max-width: 68ch; }
+.why-lead .analogy-drop { margin-top: 4px; max-width: 60ch; }
+.concept > .analogy-drop { margin: 0 14px 12px; }
+.concept-t-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; }
+.concept-plus { flex: 0 0 auto; font: 500 20px/1 var(--font-mono); color: var(--accent); }
+.concept-plus::after { content: "+"; }
+.concept[data-open="true"] .concept-plus::after { content: "–"; }
+.analogy-all-btn { cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--accent-strong); font: 600 13px/1 var(--font-body); padding: 9px 13px; border-radius: 999px; white-space: nowrap; }
+.analogy-all-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .concept-more .say-note { background: var(--good-soft); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .say-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--good); }
 .hero-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -552,7 +570,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       el('div', { class: 'why-lead' },
         el('span', { class: 'kicker', text: 'Why an FDE needs this' }),
         el('h2', { text: cfg.whyTitle || 'What this step gets you' }),
-        el('p', { html: cfg.why || '' })),
+        el('p', { html: cfg.why || '' }),
+        cfg.whyAnalogy ? el('details', { class: 'analogy-drop' },
+          el('summary', { text: 'Simple analogy for this step' }),
+          el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + cfg.whyAnalogy })) : null),
       asks));
   }
 
@@ -568,7 +589,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       var card = el('article', { class: 'concept', 'data-open': 'false', 'data-done': done[i] ? 'true' : 'false' });
       card.style.setProperty('--dot', cat(Math.max(0, groups.indexOf(c.g))));
       var more = el('div', { class: 'concept-more', hidden: '' });
-      if (c.analogy) more.append(el('div', { class: 'analogy-note', html: '<b>Think of it like…</b>' + c.analogy }));
       if (c.more) more.append(el('p', { html: c.more }));
       if (c.field) more.append(el('div', { class: 'field-note', html: '<b>At the customer</b>' + c.field }));
       if (c.say) more.append(el('div', { class: 'say-note', html: '<b>How to explain it simply</b>' + c.say }));
@@ -588,9 +608,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
         card.dataset.open = open; btn.setAttribute('aria-expanded', open); more.hidden = !open;
       } },
         c.g ? el('span', { class: 'concept-g' }, el('i'), c.g) : null,
-        el('span', { class: 'concept-t', text: c.t }),
+        el('span', { class: 'concept-t-row' },
+          el('span', { class: 'concept-t', text: c.t }),
+          el('span', { class: 'concept-plus', 'aria-hidden': 'true' })),
         el('span', { class: 'concept-d', text: c.d }));
-      card.append(btn, more);
+      var adrop = c.analogy ? el('details', { class: 'analogy-drop' },
+        el('summary', { text: 'Simple analogy' }),
+        el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + c.analogy })) : null;
+      card.append(btn, adrop, more);
       grid.append(card);
       return { c: c, node: card };
     });
@@ -620,12 +645,19 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       seg(sg, function (v) { filter = v; apply(); });
       tools.append(sg);
     }
+    var allOpen = false;
+    var toggleAll = el('button', { type: 'button', class: 'analogy-all-btn', text: '+ Expand analogies', onclick: function () {
+      allOpen = !allOpen;
+      $$('details.analogy-drop', grid).forEach(function (d) { d.open = allOpen; });
+      toggleAll.textContent = allOpen ? '– Hide analogies' : '+ Expand analogies';
+    } });
+    tools.append(toggleAll);
     tools.append(el('div', { class: 'progress' }, el('span', { class: 'meter' }, meterFill), countTxt));
     host.replaceWith(el('section', { class: 'concepts' },
       el('div', { class: 'sec-head' },
         el('span', { class: 'kicker', text: 'Concept map' }),
         el('h2', { text: cfg.conceptsTitle || 'Every concept in this step' }),
-        el('p', { text: cfg.conceptsNote || 'Open a card for the plain explanation and where it shows up at a customer. The reading order follows the roadmap. Tick each one off as you finish its blog.' })),
+        el('p', { text: cfg.conceptsNote || 'Click + Simple analogy on any card for an instant everyday comparison, or click the card title for the full explanation, customer notes, and reading links.' })),
       tools, grid, empty));
     tally();
   }
@@ -716,6 +748,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 1 · Eval harness</span>
       <h2>A better average can still hide a broken answer</h2>
       <p>Ten test cases written with the customer of a broadband support assistant. Prompt A is live today. Prompt B is the candidate. Every pass and fail below is computed in your browser by three simple graders: exact match, contains the required facts, and a small rubric.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> A restaurant averaging 4.8 stars overall while giving 1 in 10 customers food poisoning — a shiny average hides catastrophic failures unless you inspect individual cases.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -778,6 +812,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 2 · RAG evaluation</span>
       <h2>Three numbers tell you whether to fix the retriever or the generator</h2>
       <p>One question, five retrieved chunks and one generated answer. You are the grader: label chunks, reorder them, change how many reach the model, and watch context precision, context recall and faithfulness move.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> Grading an open-book essay in two steps: did the student pull the right pages from the library (precision & recall), and did they actually stick to what those pages said (faithfulness)?</div></details>
     </header>
     <div class="lab-body">
       <div class="callout"><h4>Question</h4><p>What is the refund window for an annual plan, how is the refund paid, and how long does it take?</p></div>
@@ -818,6 +854,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 3 · Observability</span>
       <h2>A trace shows where the time and tokens went</h2>
       <p>One user request to a support agent is one trace. Each retrieval, LLM call and tool call inside it is a span with a start, a duration and attributes. Play the request, then click a span to read it.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> An itemized hospital receipt with timestamps — instead of wondering why a visit took 3 hours and cost $500, you see the exact 2 minutes vs. 2 hours spent in every room.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -891,6 +929,7 @@ FDE.page({
   tagline: 'How to measure whether the system is good, prove it to the customer with their own test cases, and see what it is doing once it is live.',
   whyTitle: 'Evals are how the customer signs off',
   why: 'A demo shows that the system can work once. A customer goes live when they can see that it works on <b>their</b> cases, at an agreed pass rate, and that someone will notice when it stops. Evals are that proof, and they are also your safety net: every prompt, model or retrieval change is rerun against the same cases, so a regression is caught by you and not by the customer. Observability closes the loop in production.',
+  whyAnalogy: 'Grading an exam with a real answer key instead of guessing by \'vibes\' — every time you tweak a prompt or swap a model, you run the same test sheet so you know for sure it got better.',
   asks: [
     { q: 'How do we know it is good enough to go live?', a: 'We agree a <b>golden set of your own cases</b> and a pass bar before the pilot, including the few cases that must never fail. Then we report the pass rate, the failures and the transcripts against that bar. A public benchmark score says nothing about your tickets, your documents or your policies.' },
     { q: 'You changed the prompt last week. Did anything get worse?', a: 'Every change is rerun against the same cases as a <b>regression eval</b>, and we compare case by case, not only the average. A change can raise the overall pass rate and still break a case that used to pass. Those are listed and fixed before release.' },
@@ -900,7 +939,7 @@ FDE.page({
     { g: 'Evals', t: 'LLM evaluation', analogy: "Unit tests for AI — except because English answers vary, you grade them against a curated set of real customer questions ('golden set') before every launch or prompt change.", say: "Evals are automated report cards on real customer cases that prove whether a change actually made the system better.", d: 'A repeatable test of your system on a fixed set of tasks, each with a clear rule for success.', more: 'A task is one test with inputs and success criteria. A trial is one attempt at it, and you run several because output varies. A grader scores one aspect: code-based graders are cheap and repeatable but brittle to valid variation, model-based graders handle open-ended output but need calibration, and human graders are the gold standard but slow. Capability evals start with a low pass rate and give you a hill to climb. Regression evals should stay near 100% and catch backsliding.', field: 'Start with 20 to 50 tasks taken from real failures and agree the pass bar with the customer. Overlap metrics such as BLEU, ROUGE or exact match compare text with a reference, so they do not prove an answer is correct or useful.', url: 'https://outcomeschool.com/blog/llm-evaluation' },
     { g: 'Evals', t: 'LLM as a judge', analogy: "Hiring a senior teaching assistant (a strong model with a strict rubric) to grade 1,000 student essays overnight, then spot-checking 50 yourself to make sure the TA grades like you do.", say: "Using a strong LLM with a clear rubric to score outputs at scale, calibrated against human labels.", d: 'Using a model with a rubric to grade the outputs of another model.', more: 'It scales grading of open-ended answers that code cannot check. A judge has known biases: it can favour an answer because of its position, favour longer answers, and favour its own outputs. Reduce them by swapping the answer order and averaging, using pass or fail or a small scale, asking for the reasoning before the score, and allowing an "unknown" verdict.', field: 'A judge is a model, so it needs its own eval. Have the customer\'s experts label a sample, measure how often the judge agrees with them, and show that agreement number next to every judge score.', url: 'https://outcomeschool.com/blog/llm-as-a-judge' },
     { g: 'System evals', t: 'RAG evaluation', analogy: "Splitting blame between the librarian and the writer: did we fetch the right pages (context recall/precision), and did the writer stick to those pages without making things up (faithfulness)?", say: "Measuring retrieval quality and answer faithfulness separately so you know whether to fix search or the prompt.", d: 'Score the retriever and the generator separately, so you know which one to fix.', more: 'Context precision is rank-aware: it rewards relevant chunks at the top of the list. Context recall is the share of the reference answer\'s claims that can be found in the retrieved context, so it needs a reference answer. Faithfulness is the share of the answer\'s claims that the retrieved context supports. It measures grounding, not truth. Answer relevancy checks whether the answer addresses the question, without checking facts.', field: 'Low recall or precision points at chunking, embeddings, top-k or the reranker. Good context with low faithfulness points at the prompt or the model. Lab 2 lets you break each one in turn.', url: 'https://outcomeschool.com/blog/rag-evaluation' },
-    { g: 'System evals', t: 'AI agent evaluation', d: 'Grade what the agent achieved at the end, across many trials, and read the transcripts.', more: 'Check the outcome, meaning the final state of the environment: was the booking really made, not did the agent say it was. Agents find valid paths you did not plan for, so a fixed step sequence is a poor grader, though tool-call metrics still help diagnose failures. pass@k means at least one of k trials succeeded and rises with k. pass^k means all k succeeded and falls with k. A 75% per-trial rate gives about 42% for pass^3.', field: 'Quote pass^k for a customer-facing agent. Run each trial in a clean environment, and remember you are scoring the model and its harness together. A 0% pass rate usually means the task is broken, not the agent.', url: 'https://outcomeschool.com/blog/ai-agent-evaluation' },
+    { g: 'System evals', t: 'AI agent evaluation', d: 'Grade what the agent achieved at the end, across many trials, and read the transcripts.', more: 'Check the outcome, meaning the final state of the environment: was the booking really made, not did the agent say it was. Agents find valid paths you did not plan for, so a fixed step sequence is a poor grader, though tool-call metrics still help diagnose failures. pass@k means at least one of k trials succeeded and rises with k. pass^k means all k succeeded and falls with k. A 75% per-trial rate gives about 42% for pass^3.', field: 'Quote pass^k for a customer-facing agent. Run each trial in a clean environment, and remember you are scoring the model and its harness together. A 0% pass rate usually means the task is broken, not the agent.', url: 'https://outcomeschool.com/blog/ai-agent-evaluation' , analogy: 'Grading a delivery driver by checking whether the package actually arrived intact across 20 different routes — not just whether they sounded polite on the radio.', say: 'Evaluate agents by outcome across multiple trials and inspect full failure traces, because the same prompt can take different tool paths.'},
     { g: 'Production', t: 'AI agent observability', analogy: "An airplane's black-box flight recorder: every prompt, retrieved chunk, tool call, latency millisecond, and token cost logged as one timeline ('trace') so you can replay any bad run.", say: "Tracing every step of an agent run in production so you can debug failures, slow hops, and cost spikes.", d: 'Traces and spans that record what the agent did on each request, how long it took and what it cost.', more: 'A span is one unit of work with a name, start and end time, attributes and a status. A trace is the tree of spans that share a trace id, joined by parent ids. For an agent, one user request is one trace, and each LLM call, tool call and retrieval is a span. The OpenTelemetry GenAI conventions name these operations and record model and token counts by default. Prompt and answer text is opt-in.', field: 'Decide early with the customer\'s security team whether prompt content may be captured. Sample production traces, attach eval scores to them, and turn each failure into a new eval task.', url: 'https://outcomeschool.com/blog/ai-agent-observability' },
     { g: 'Production', t: 'Data drift vs concept drift', analogy: "Data drift is new kinds of shoppers walking into your store; concept drift is the same shoppers suddenly having different rules or tastes (like a changed return policy).", say: "Data drift means inputs changed; concept drift means what counts as the right answer changed.", d: 'Either the inputs change, or the right answer for the same input changes.', more: 'Data drift is a change in the input distribution P(X): users start asking about a new product. It does not always hurt quality. Concept drift is a change in P(Y|X): the refund policy moves from 30 to 14 days, so the same question now deserves a different answer. Concept drift can happen with no visible change in inputs, so input monitoring alone cannot catch it.', field: 'Monitor input topics for data drift. For concept drift you need labels, user feedback or scheduled reruns of the golden set, and you must update the golden set when the customer\'s policy changes. Pin model versions too, because a provider update behind an alias changes behaviour without any change on your side.', url: 'https://outcomeschool.com/blog/data-drift-vs-concept-drift' }
   ],

@@ -311,6 +311,24 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .concept-more .field-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
 .concept-more .analogy-note { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .analogy-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
+.analogy-drop { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; transition: border-color 0.15s ease; }
+.analogy-drop:hover, .analogy-drop[open] { border-color: var(--accent); }
+.analogy-drop > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 8px 12px; font: 600 13px/1.25 var(--font-body); color: var(--accent-strong); user-select: none; }
+.analogy-drop > summary::-webkit-details-marker { display: none; }
+.analogy-drop > summary::before { content: "+"; display: grid; place-items: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-strong); font: 700 15px/1 var(--font-mono); transition: background 0.15s ease, color 0.15s ease; }
+.analogy-drop[open] > summary::before { content: "–"; background: var(--accent); color: var(--on-accent); }
+.analogy-drop[open] > summary { border-bottom: 1px solid var(--line); }
+.analogy-drop > .analogy-body { padding: 10px 13px 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink); background: var(--surface); }
+.analogy-drop > .analogy-body b { color: var(--accent-strong); }
+.lab-head .analogy-drop { background: var(--surface); margin-top: 6px; max-width: 68ch; }
+.why-lead .analogy-drop { margin-top: 4px; max-width: 60ch; }
+.concept > .analogy-drop { margin: 0 14px 12px; }
+.concept-t-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; }
+.concept-plus { flex: 0 0 auto; font: 500 20px/1 var(--font-mono); color: var(--accent); }
+.concept-plus::after { content: "+"; }
+.concept[data-open="true"] .concept-plus::after { content: "–"; }
+.analogy-all-btn { cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--accent-strong); font: 600 13px/1 var(--font-body); padding: 9px 13px; border-radius: 999px; white-space: nowrap; }
+.analogy-all-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .concept-more .say-note { background: var(--good-soft); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .say-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--good); }
 .hero-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -552,7 +570,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       el('div', { class: 'why-lead' },
         el('span', { class: 'kicker', text: 'Why an FDE needs this' }),
         el('h2', { text: cfg.whyTitle || 'What this step gets you' }),
-        el('p', { html: cfg.why || '' })),
+        el('p', { html: cfg.why || '' }),
+        cfg.whyAnalogy ? el('details', { class: 'analogy-drop' },
+          el('summary', { text: 'Simple analogy for this step' }),
+          el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + cfg.whyAnalogy })) : null),
       asks));
   }
 
@@ -568,7 +589,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       var card = el('article', { class: 'concept', 'data-open': 'false', 'data-done': done[i] ? 'true' : 'false' });
       card.style.setProperty('--dot', cat(Math.max(0, groups.indexOf(c.g))));
       var more = el('div', { class: 'concept-more', hidden: '' });
-      if (c.analogy) more.append(el('div', { class: 'analogy-note', html: '<b>Think of it like…</b>' + c.analogy }));
       if (c.more) more.append(el('p', { html: c.more }));
       if (c.field) more.append(el('div', { class: 'field-note', html: '<b>At the customer</b>' + c.field }));
       if (c.say) more.append(el('div', { class: 'say-note', html: '<b>How to explain it simply</b>' + c.say }));
@@ -588,9 +608,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
         card.dataset.open = open; btn.setAttribute('aria-expanded', open); more.hidden = !open;
       } },
         c.g ? el('span', { class: 'concept-g' }, el('i'), c.g) : null,
-        el('span', { class: 'concept-t', text: c.t }),
+        el('span', { class: 'concept-t-row' },
+          el('span', { class: 'concept-t', text: c.t }),
+          el('span', { class: 'concept-plus', 'aria-hidden': 'true' })),
         el('span', { class: 'concept-d', text: c.d }));
-      card.append(btn, more);
+      var adrop = c.analogy ? el('details', { class: 'analogy-drop' },
+        el('summary', { text: 'Simple analogy' }),
+        el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + c.analogy })) : null;
+      card.append(btn, adrop, more);
       grid.append(card);
       return { c: c, node: card };
     });
@@ -620,12 +645,19 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       seg(sg, function (v) { filter = v; apply(); });
       tools.append(sg);
     }
+    var allOpen = false;
+    var toggleAll = el('button', { type: 'button', class: 'analogy-all-btn', text: '+ Expand analogies', onclick: function () {
+      allOpen = !allOpen;
+      $$('details.analogy-drop', grid).forEach(function (d) { d.open = allOpen; });
+      toggleAll.textContent = allOpen ? '– Hide analogies' : '+ Expand analogies';
+    } });
+    tools.append(toggleAll);
     tools.append(el('div', { class: 'progress' }, el('span', { class: 'meter' }, meterFill), countTxt));
     host.replaceWith(el('section', { class: 'concepts' },
       el('div', { class: 'sec-head' },
         el('span', { class: 'kicker', text: 'Concept map' }),
         el('h2', { text: cfg.conceptsTitle || 'Every concept in this step' }),
-        el('p', { text: cfg.conceptsNote || 'Open a card for the plain explanation and where it shows up at a customer. The reading order follows the roadmap. Tick each one off as you finish its blog.' })),
+        el('p', { text: cfg.conceptsNote || 'Click + Simple analogy on any card for an instant everyday comparison, or click the card title for the full explanation, customer notes, and reading links.' })),
       tools, grid, empty));
     tally();
   }
@@ -716,6 +748,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 1 · Tokenization</span>
       <h2>The model never sees your words</h2>
       <p>An LLM reads and writes tokens, which are pieces of words. Limits, latency and the bill are all counted in tokens. Type anything and watch it get cut up.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> Reading with Lego bricks instead of whole words — common words are one big brick, while weird codes or names snap together out of several tiny bricks, and you pay per brick.</div></details>
     </header>
     <div class="lab-body">
       <div class="field">
@@ -745,6 +779,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 2 · Generation</span>
       <h2>One token at a time, by rolling a weighted dice</h2>
       <p>The model scores every possible next token, turns the scores into probabilities, picks one, appends it, and repeats. Temperature, top-k and top-p only change how that pick is made.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> Playing autocomplete with a loaded die: at low temperature you almost always pick the safest word; turn temperature up and rarer, more creative words start rolling.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -778,6 +814,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 3 · Context window</span>
       <h2>Everything must fit in one window, and the middle gets less attention</h2>
       <p>The system prompt, the customer's documents, the chat history and the answer all share one token budget. Fill it and see what falls out.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> Spreading notes across a fixed-size desk: once the desk is full, older papers slide off the edge, and things buried in the middle of the pile are easiest to overlook.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -847,6 +885,7 @@ FDE.page({
   tagline: 'How a model turns text into tokens, tokens into a next-word guess, and why that explains hallucination, forgetting and slow answers.',
   whyTitle: 'You will be asked to explain the failures',
   why: 'When a demo goes wrong in front of a customer, the questions are always about behaviour: why did it make that up, why did it miss the clause on page 40, why does it take eight seconds. All three have a mechanical answer. This step gives you that mechanism in plain words, so you can explain the failure and choose the fix.',
+  whyAnalogy: 'Watching a master typist finish sentences one syllable at a time — they don\'t store a dictionary of answers, they predict the most likely next piece based on everything sitting on their desk right now.',
   asks: [
     { q: 'Why did it confidently give us a wrong answer?', a: 'The model does not look facts up. It predicts the <b>most plausible next token</b> given the text so far. When the right fact is not in its context or was rare in training, a fluent wrong answer is still the most plausible continuation. The fix is to put the facts in the context (RAG), ask it to cite them, and measure it with evals.' },
     { q: 'Why did it forget something in a long document?', a: 'Everything must fit in the <b>context window</b>, and attention is not spread evenly across it. Content in the middle of a long prompt is recalled less reliably than content at the start or the end. Send fewer, more relevant chunks and keep the instructions at the edges.' },
@@ -863,7 +902,7 @@ FDE.page({
     { g: 'Text to numbers', t: 'Cosine similarity', analogy: "Checking whether two compass needles point in the same direction, ignoring how long the needles are.", say: "It measures how close two pieces of text are in meaning on a scale from -1 to 1, regardless of document length.", d: 'A score from -1 to 1 for how closely two vectors point in the same direction.', more: 'It is the dot product of the two vectors divided by the product of their lengths. It ignores how long the vectors are and compares only their direction.', field: 'The number behind "these two passages are about the same thing" in every vector search.', url: 'https://outcomeschool.com/blog/cosine-similarity' },
     { g: 'Architecture', t: 'Transformer architecture', analogy: "A meeting room where every word in a sentence can look across the table at every other word at the same time, instead of passing a note down a slow line.", say: "Transformers process all input words in parallel and focus on whichever words matter most to each other.", d: 'The network design behind every modern LLM: stacked layers of attention and feed-forward blocks.', more: 'Each layer lets every token gather information from other tokens (attention), then transforms it (feed-forward). Position information is added because attention alone has no sense of order.', field: 'You rarely need the maths, but you need the picture to explain context limits and cost.', url: 'https://outcomeschool.com/blog/decoding-transformer-architecture' },
     { g: 'Architecture', t: 'Self-attention', analogy: "Reading the sentence 'The trophy didn't fit in the suitcase because it was too big' and instantly drawing a mental arrow from 'it' back to 'trophy'.", say: "Self-attention lets each token weigh which earlier tokens are most relevant to understanding it.", d: 'How each token decides which other tokens matter for understanding it.', more: 'For every token the model computes a weight for every other token, then mixes their information by those weights. In "the bank raised its rate", attention links "its" to "bank".', field: 'The work grows with the square of the prompt length in the basic design, which is one reason long prompts are slow and costly.', url: 'https://outcomeschool.com/blog/self-attention-in-transformers' },
-    { g: 'Architecture', t: 'Evolution of LLM architecture', d: 'From encoder-decoder models to the decoder-only design used by chat models today.', more: 'The original transformer had an encoder and a decoder for translation. Encoder-only models (BERT style) became good at understanding and embeddings. Decoder-only models (GPT style) became the standard for generation.', field: 'Helps you place the models a customer already runs: an embedding model and a chat model are different branches of the same family.', url: 'https://outcomeschool.com/blog/evolution-of-llm-architecture' },
+    { g: 'Architecture', t: 'Evolution of LLM architecture', d: 'From encoder-decoder models to the decoder-only design used by chat models today.', more: 'The original transformer had an encoder and a decoder for translation. Encoder-only models (BERT style) became good at understanding and embeddings. Decoder-only models (GPT style) became the standard for generation.', field: 'Helps you place the models a customer already runs: an embedding model and a chat model are different branches of the same family.', url: 'https://outcomeschool.com/blog/evolution-of-llm-architecture' , analogy: 'Early translators read an entire paragraph first and then rewrote it from scratch (encoder-decoder); modern chat LLMs are like a single fluent writer who reads your note and keeps writing forward in one continuous flow (decoder-only).', say: 'Modern chat LLMs dropped the separate encoder — one decoder reads your prompt and keeps predicting the next token.'},
     { g: 'Generation', t: 'Greedy decoding vs beam search', analogy: "Greedy picks the single best-looking turn at every intersection; beam search keeps the top 3–5 best routes alive in parallel before choosing the best overall trip.", say: "Greedy always picks the #1 next token; beam search tracks a few candidate paths at once.", d: 'Always take the top token, or keep several candidate sentences alive and pick the best whole one.', more: 'Greedy is fast and deterministic but can paint itself into a corner. Beam search explores a few paths in parallel. Chat models mostly use sampling instead of either.', field: 'Beam search still matters in translation and speech recognition systems you may integrate with.', url: 'https://outcomeschool.com/blog/greedy-decoding-vs-beam-search' },
     { g: 'Generation', t: 'Temperature', analogy: "A creativity dial. At 0, the model is a strict accountant picking the safest word every time; turn it up, and it starts taking wilder, more creative swings.", say: "Lower temperature makes answers predictable and repeatable; higher temperature makes them more varied and risky.", d: 'A dial that makes the next-token choice more predictable or more varied.', more: 'The scores are divided by the temperature before they become probabilities. Below 1 sharpens the distribution towards the top token. Above 1 flattens it so unlikely tokens are picked more often.', field: 'Low for extraction, classification and tool calls. Higher for creative drafts. Lab 2 above lets you feel it.', url: 'https://outcomeschool.com/blog/how-does-temperature-control-llm-output' },
     { g: 'Generation', t: 'Top-k and top-p sampling', analogy: "Cutting the long tail of weird choices off the restaurant menu before rolling the dice — top-k keeps the top N dishes; top-p keeps just enough top dishes to cover, say, 90% of probability.", say: "They prevent the model from randomly picking nonsense words while still allowing natural variety.", d: 'Two ways to cut off the unlikely tail before picking a token.', more: 'Top-k keeps only the k most likely tokens. Top-p (nucleus) keeps the smallest set whose probabilities add up to p. The rest are removed and the remainder is renormalised.', field: 'A common fix when outputs are occasionally bizarre: lower top-p rather than only lowering temperature.', url: 'https://outcomeschool.com/blog/how-do-top-k-and-top-p-sampling-work' },

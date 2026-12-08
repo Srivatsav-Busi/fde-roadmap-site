@@ -703,20 +703,51 @@ FDE.HUES = [25, 165, 300, 215, 350, 140, 265, 190, 325, 240, 10, 155, 285, 205, 
 .steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .step-card {
   --hero: oklch(0.5 0.2 var(--sh)); --tint: oklch(0.86 0.1 var(--sh));
-  display: flex; flex-direction: column; gap: 10px; min-width: 0;
-  padding: 18px; border-radius: var(--r); text-decoration: none;
+  display: flex; flex-direction: column; min-width: 0;
+  border-radius: var(--r);
   background: var(--hero); color: oklch(0.99 0.01 var(--sh));
   position: relative; overflow: hidden;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.step-card::after { content: ""; position: absolute; right: -50px; top: -60px; width: 170px; height: 170px; border-radius: 50%; background: oklch(0.4 0.17 var(--sh)); opacity: 0.55; }
+.step-card::after { content: ""; position: absolute; right: -50px; top: -60px; width: 170px; height: 170px; border-radius: 50%; background: oklch(0.4 0.17 var(--sh)); opacity: 0.55; pointer-events: none; }
 .step-card > * { position: relative; z-index: 1; }
 .step-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px oklch(0.3 0.1 var(--sh) / 0.3); }
+.step-card-link {
+  display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-width: 0;
+  padding: 18px 18px 14px; text-decoration: none; color: inherit;
+}
 .step-card .num { font: 800 54px/0.85 var(--font-display); letter-spacing: -0.04em; color: var(--tint); font-variant-numeric: tabular-nums; }
 .step-card h3 { font-size: 21px; }
 .step-card p { font-size: 14px; line-height: 1.45; color: oklch(0.95 0.03 var(--sh)); }
 .step-card .labs { font: 600 11.5px/1.5 var(--font-mono); color: var(--tint); margin-top: auto; }
 .step-card .prog { align-self: flex-start; font: 600 11.5px/1 var(--font-body); padding: 5px 9px; border-radius: 999px; background: oklch(0.99 0.01 var(--sh)); color: oklch(0.4 0.17 var(--sh)); }
+.step-analogy {
+  margin: 0 14px 14px; border-radius: var(--r-sm);
+  background: oklch(0.15 0.04 var(--sh) / 0.24);
+  border: 1px solid oklch(0.99 0.01 var(--sh) / 0.25);
+  overflow: hidden;
+}
+.step-analogy > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 8px 11px; font: 600 12.5px/1.2 var(--font-body); color: oklch(0.99 0.01 var(--sh));
+  user-select: none;
+}
+.step-analogy > summary::-webkit-details-marker { display: none; }
+.step-analogy > summary::before {
+  content: "+"; display: grid; place-items: center; width: 19px; height: 19px; flex: 0 0 19px;
+  border-radius: 5px; background: oklch(0.99 0.01 var(--sh) / 0.22); color: oklch(0.99 0.01 var(--sh));
+  font: 700 14px/1 var(--font-mono);
+}
+.step-analogy[open] > summary::before { content: "–"; background: oklch(0.99 0.01 var(--sh)); color: oklch(0.35 0.14 var(--sh)); }
+.step-analogy[open] > summary { border-bottom: 1px solid oklch(0.99 0.01 var(--sh) / 0.2); }
+.step-analogy-body {
+  padding: 9px 11px 11px; font-size: 13.5px; line-height: 1.48;
+  color: oklch(0.97 0.02 var(--sh)); background: oklch(0.14 0.04 var(--sh) / 0.18);
+}
+.home-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.home-tools p { font-size: 14.5px; color: var(--ink-2); }
+.analogy-all-btn { cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--accent-strong); font: 600 13px/1 var(--font-body); padding: 9px 13px; border-radius: 999px; white-space: nowrap; }
+.analogy-all-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .glossary-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px 22px; border-radius: var(--r); border: 2px solid var(--ink); background: var(--accent-soft); text-decoration: none; color: var(--ink); transition: transform 0.18s ease, box-shadow 0.18s ease; }
 .glossary-banner:hover { transform: translateY(-2px); box-shadow: 0 8px 20px oklch(0.3 0.06 var(--h) / 0.16); }
 .glossary-banner h2 { font-size: clamp(19px, 2.4vw, 24px); margin-top: 4px; }
@@ -754,6 +785,10 @@ FDE.HUES = [25, 165, 300, 215, 350, 140, 265, 190, 325, 240, 10, 155, 285, 205, 
     </div>
     <span class="glossary-cta">Open Glossary →</span>
   </a>
+  <div class="home-tools">
+    <p>Every step, interactive lab, and concept card includes a <b>+ Simple analogy</b> button for instant plain-English understanding.</p>
+    <button type="button" class="analogy-all-btn" id="home-expand-analogies">+ Expand all step analogies</button>
+  </div>
   <div id="phases" style="display:flex;flex-direction:column;gap:36px"></div>
   <p class="credit">A study companion to the <a href="https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap" target="_blank" rel="noopener">Forward Deployed Engineer Roadmap</a> by Amit Shekhar, Outcome School. The step order and the reading list are from that roadmap. The explanations, labs and quizzes here are original, and the numbers inside labs are adjustable examples, not benchmarks. Image credits and licences are shown beside each figure.</p>
 </div>
@@ -762,37 +797,50 @@ FDE.HUES = [25, 165, 300, 215, 350, 140, 265, 190, 325, 240, 10, 155, 285, 205, 
 (function () {
   var el = FDE.el;
   var INFO = [
-    ['The six words you will hear in the first customer meeting, plus discovery call, ROI and adoption basics.', 'Six words · Customer discovery · Quantization'],
-    ['Enough machine learning to talk to a customer\'s data team and judge whether a model is good.', 'Threshold and confusion matrix · Gradient descent · Overfitting'],
-    ['How a model turns text into tokens and tokens into a next-word guess.', 'Tokenizer · Next-token sampler · Context window'],
-    ['There is no single best model. It depends on task, budget, latency and where data may go.', 'Model picker · Routing simulator · Mixture of experts'],
-    ['The fastest and cheapest win at a customer: clear instructions, structured JSON outputs, and the right context.', 'Prompt builder · Reasoning · Compaction & caching'],
-    ['Make a model answer from customer data safely: retrieval, hybrid search, permissions (ACLs) and freshness.', 'RAG pipeline · Chunking · Hybrid search · Enterprise ACLs'],
-    ['How an LLM goes from answering questions to safely doing work inside messy customer APIs and legacy databases.', 'Agent loop · MCP vs A2A · Idempotency & retries'],
-    ['What makes an agent reliable, and how coding agents let you ship a prototype in days.', 'Harness anatomy · Graph workflow · Coding agent loop'],
-    ['Measure whether the system is good, prove it with the customer\'s test cases, and watch it live.', 'Eval harness · RAG metrics · Trace viewer'],
-    ['Safety guardrails, prompt injection defense, plus enterprise privacy: PII, ZDR, SOC 2/HIPAA, and VPC isolation.', 'Prompt-injection sandbox · Compliance & VPC · Watermark'],
-    ['Where the seconds and money go: KV cache, chunked prefill, multi-GPU scaling, and back-of-the-envelope math.', 'Latency & cost calculator · KV cache · Batching · GPU fit'],
-    ['When prompting and RAG are not enough: is fine-tuning the right call, and which method fits.', 'Decision ladder · LoRA calculator · Distillation'],
-    ['Draw the whole AI system on a whiteboard (8-step framework), plus Docker, Terraform, VPCs and hardware.', 'Architecture on 3 clouds · DevOps basics · Hardware'],
-    ['One production system that uses everything so far, inside a conversation that answers in about a second.', 'Latency budget · Turn-taking · Barge-in · Phone call ladder'],
-    ['Every real FDE interview round: coding with agents, Decomposition, Re-engineering, Learning, and behavioral stories.', 'Coding with agents · Decomposition · Customer scenarios']
+    ['The six words you will hear in the first customer meeting, plus discovery call, ROI and adoption basics.', 'Six words · Customer discovery · Quantization', 'Walking into a doctor\'s office: learn the 6 key words on the chart and ask what actually hurts before prescribing anything.'],
+    ['Enough machine learning to talk to a customer\'s data team and judge whether a model is good.', 'Threshold and confusion matrix · Gradient descent · Overfitting', 'Understanding a car\'s dashboard lights so you can talk clearly with the mechanics without building an engine from scratch.'],
+    ['How a model turns text into tokens and tokens into a next-word guess.', 'Tokenizer · Next-token sampler · Context window', 'A master typist predicting one Lego-brick word piece at a time using only the notes sitting on their desk right now.'],
+    ['There is no single best model. It depends on task, budget, latency and where data may go.', 'Model picker · Routing simulator · Mixture of experts', 'Choosing between a scooter, sedan, and cargo truck based on load, budget, and road rules — not top speed alone.'],
+    ['The fastest and cheapest win at a customer: clear instructions, structured JSON outputs, and the right context.', 'Prompt builder · Reasoning · Compaction & caching', 'Handing a smart new hire a clear checklist, a fill-in-the-blank form, and two examples instead of saying "just handle it."'],
+    ['Make a model answer from customer data safely: retrieval, hybrid search, permissions (ACLs) and freshness.', 'RAG pipeline · Chunking · Hybrid search · Enterprise ACLs', 'An open-book exam where a badge-checked librarian hands the AI the exact 5 right paragraphs before it writes an answer.'],
+    ['How an LLM goes from answering questions to safely doing work inside messy customer APIs and legacy databases.', 'Agent loop · MCP vs A2A · Idempotency & retries', 'Upgrading an advisor from "only talks" to "can safely press buttons" while your code holds the keys and enforces receipts.'],
+    ['What makes an agent reliable, and how coding agents let you ship a prototype in days.', 'Harness anatomy · Graph workflow · Coding agent loop', 'Putting a cockpit, seatbelts, checkpoints, and tests around a jet engine so it flies straight every time.'],
+    ['Measure whether the system is good, prove it with the customer\'s test cases, and watch it live.', 'Eval harness · RAG metrics · Trace viewer', 'Grading every change against a real answer key and flight recorder instead of guessing by "vibes."'],
+    ['Safety guardrails, prompt injection defense, plus enterprise privacy: PII, ZDR, SOC 2/HIPAA, and VPC isolation.', 'Prompt-injection sandbox · Compliance & VPC · Watermark', 'Putting airport security, locked private tunnels, and shred-on-sight policies around a bank vault.'],
+    ['Where the seconds and money go: KV cache, chunked prefill, multi-GPU scaling, and back-of-the-envelope math.', 'Latency & cost calculator · KV cache · Batching · GPU fit', 'Tuning a busy restaurant kitchen at dinner rush to serve 4× more diners smoothly on the exact same stoves.'],
+    ['When prompting and RAG are not enough: is fine-tuning the right call, and which method fits.', 'Decision ladder · LoRA calculator · Distillation', 'Only paying to send a chef to specialty culinary school (fine-tuning) after recipe cards (prompts) and binders (RAG) aren\'t enough.'],
+    ['Draw the whole AI system on a whiteboard (8-step framework), plus Docker, Terraform, VPCs and hardware.', 'Architecture on 3 clouds · DevOps basics · Hardware', 'Drawing the full plumbing, wiring, and backup-generator blueprint of a house before pouring concrete.'],
+    ['One production system that uses everything so far, inside a conversation that answers in about a second.', 'Latency budget · Turn-taking · Barge-in · Phone call ladder', 'A live phone call where ears (ASR), brain (LLM), and mouth (TTS) overlap in under 1 second and stop instantly if interrupted.'],
+    ['Every real FDE interview round: coding with agents, Decomposition, Re-engineering, Learning, and behavioral stories.', 'Coding with agents · Decomposition · Customer scenarios', 'Rehearsing a live emergency drill: ask sharp questions, debug unfamiliar code calmly, and explain trade-offs to any audience.']
   ];
   var host = FDE.$('#phases');
   FDE.PHASES.forEach(function (p, pi) {
     var grid = el('div', { class: 'steps-grid' });
     FDE.CH.filter(function (c) { return c.p === pi; }).forEach(function (c) {
       var done = FDE.store.get('done:' + c.n, {}), k = Object.keys(done).filter(function (i) { return done[i]; }).length;
-      grid.append(el('a', { class: 'step-card', href: 'step' + (c.n < 10 ? '0' : '') + c.n + '.html', style: '--sh:' + FDE.HUES[c.n] },
-        el('span', { class: 'num', 'aria-hidden': 'true', text: (c.n < 10 ? '0' : '') + c.n }),
-        el('h3', { text: c.t }),
-        el('p', { text: INFO[c.n][0] }),
-        el('span', { class: 'labs', text: INFO[c.n][1] }),
-        k ? el('span', { class: 'prog', text: k + ' reading' + (k > 1 ? 's' : '') + ' ticked' }) : null));
+      grid.append(el('article', { class: 'step-card', style: '--sh:' + FDE.HUES[c.n] },
+        el('a', { class: 'step-card-link', href: 'step' + (c.n < 10 ? '0' : '') + c.n + '.html' },
+          el('span', { class: 'num', 'aria-hidden': 'true', text: (c.n < 10 ? '0' : '') + c.n }),
+          el('h3', { text: c.t }),
+          el('p', { text: INFO[c.n][0] }),
+          el('span', { class: 'labs', text: INFO[c.n][1] }),
+          k ? el('span', { class: 'prog', text: k + ' reading' + (k > 1 ? 's' : '') + ' ticked' }) : null),
+        el('details', { class: 'step-analogy' },
+          el('summary', { text: 'Simple analogy' }),
+          el('div', { class: 'step-analogy-body', html: '<b>Think of it like:</b> ' + INFO[c.n][2] }))));
     });
     host.append(el('section', { class: 'phase-block' },
       el('h2', {}, el('span', { text: 'Phase ' + (pi + 1) }), p), grid));
   });
+  var homeAll = false;
+  var homeBtn = FDE.$('#home-expand-analogies');
+  if (homeBtn) {
+    homeBtn.addEventListener('click', function () {
+      homeAll = !homeAll;
+      FDE.$$('details.step-analogy', host).forEach(function (d) { d.open = homeAll; });
+      homeBtn.textContent = homeAll ? '– Hide all step analogies' : '+ Expand all step analogies';
+    });
+  }
 })();
 </script>
 

@@ -311,6 +311,24 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .concept-more .field-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
 .concept-more .analogy-note { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .analogy-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
+.analogy-drop { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; transition: border-color 0.15s ease; }
+.analogy-drop:hover, .analogy-drop[open] { border-color: var(--accent); }
+.analogy-drop > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 8px 12px; font: 600 13px/1.25 var(--font-body); color: var(--accent-strong); user-select: none; }
+.analogy-drop > summary::-webkit-details-marker { display: none; }
+.analogy-drop > summary::before { content: "+"; display: grid; place-items: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-strong); font: 700 15px/1 var(--font-mono); transition: background 0.15s ease, color 0.15s ease; }
+.analogy-drop[open] > summary::before { content: "–"; background: var(--accent); color: var(--on-accent); }
+.analogy-drop[open] > summary { border-bottom: 1px solid var(--line); }
+.analogy-drop > .analogy-body { padding: 10px 13px 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink); background: var(--surface); }
+.analogy-drop > .analogy-body b { color: var(--accent-strong); }
+.lab-head .analogy-drop { background: var(--surface); margin-top: 6px; max-width: 68ch; }
+.why-lead .analogy-drop { margin-top: 4px; max-width: 60ch; }
+.concept > .analogy-drop { margin: 0 14px 12px; }
+.concept-t-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; }
+.concept-plus { flex: 0 0 auto; font: 500 20px/1 var(--font-mono); color: var(--accent); }
+.concept-plus::after { content: "+"; }
+.concept[data-open="true"] .concept-plus::after { content: "–"; }
+.analogy-all-btn { cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--accent-strong); font: 600 13px/1 var(--font-body); padding: 9px 13px; border-radius: 999px; white-space: nowrap; }
+.analogy-all-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .concept-more .say-note { background: var(--good-soft); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .say-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--good); }
 .hero-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -552,7 +570,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       el('div', { class: 'why-lead' },
         el('span', { class: 'kicker', text: 'Why an FDE needs this' }),
         el('h2', { text: cfg.whyTitle || 'What this step gets you' }),
-        el('p', { html: cfg.why || '' })),
+        el('p', { html: cfg.why || '' }),
+        cfg.whyAnalogy ? el('details', { class: 'analogy-drop' },
+          el('summary', { text: 'Simple analogy for this step' }),
+          el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + cfg.whyAnalogy })) : null),
       asks));
   }
 
@@ -568,7 +589,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       var card = el('article', { class: 'concept', 'data-open': 'false', 'data-done': done[i] ? 'true' : 'false' });
       card.style.setProperty('--dot', cat(Math.max(0, groups.indexOf(c.g))));
       var more = el('div', { class: 'concept-more', hidden: '' });
-      if (c.analogy) more.append(el('div', { class: 'analogy-note', html: '<b>Think of it like…</b>' + c.analogy }));
       if (c.more) more.append(el('p', { html: c.more }));
       if (c.field) more.append(el('div', { class: 'field-note', html: '<b>At the customer</b>' + c.field }));
       if (c.say) more.append(el('div', { class: 'say-note', html: '<b>How to explain it simply</b>' + c.say }));
@@ -588,9 +608,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
         card.dataset.open = open; btn.setAttribute('aria-expanded', open); more.hidden = !open;
       } },
         c.g ? el('span', { class: 'concept-g' }, el('i'), c.g) : null,
-        el('span', { class: 'concept-t', text: c.t }),
+        el('span', { class: 'concept-t-row' },
+          el('span', { class: 'concept-t', text: c.t }),
+          el('span', { class: 'concept-plus', 'aria-hidden': 'true' })),
         el('span', { class: 'concept-d', text: c.d }));
-      card.append(btn, more);
+      var adrop = c.analogy ? el('details', { class: 'analogy-drop' },
+        el('summary', { text: 'Simple analogy' }),
+        el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + c.analogy })) : null;
+      card.append(btn, adrop, more);
       grid.append(card);
       return { c: c, node: card };
     });
@@ -620,12 +645,19 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       seg(sg, function (v) { filter = v; apply(); });
       tools.append(sg);
     }
+    var allOpen = false;
+    var toggleAll = el('button', { type: 'button', class: 'analogy-all-btn', text: '+ Expand analogies', onclick: function () {
+      allOpen = !allOpen;
+      $$('details.analogy-drop', grid).forEach(function (d) { d.open = allOpen; });
+      toggleAll.textContent = allOpen ? '– Hide analogies' : '+ Expand analogies';
+    } });
+    tools.append(toggleAll);
     tools.append(el('div', { class: 'progress' }, el('span', { class: 'meter' }, meterFill), countTxt));
     host.replaceWith(el('section', { class: 'concepts' },
       el('div', { class: 'sec-head' },
         el('span', { class: 'kicker', text: 'Concept map' }),
         el('h2', { text: cfg.conceptsTitle || 'Every concept in this step' }),
-        el('p', { text: cfg.conceptsNote || 'Open a card for the plain explanation and where it shows up at a customer. The reading order follows the roadmap. Tick each one off as you finish its blog.' })),
+        el('p', { text: cfg.conceptsNote || 'Click + Simple analogy on any card for an instant everyday comparison, or click the card title for the full explanation, customer notes, and reading links.' })),
       tools, grid, empty));
     tally();
   }
@@ -713,7 +745,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   <!-- ORIENTATION: who an FDE is + the lifecycle -->
   <section id="map">
     <div class="sec-head"><span class="kicker">Start here</span><h2>Who an FDE is, and how the 15 steps follow one engagement</h2>
-      <p>An AI engineer mostly builds the product. A Forward Deployed Engineer makes that product work for one specific customer, inside their real systems, data and workflows, and then brings what was learned back to the product team. The job has three sides.</p></div>
+      <p>An AI engineer mostly builds the product. A Forward Deployed Engineer makes that product work for one specific customer, inside their real systems, data and workflows, and then brings what was learned back to the product team. The job has three sides.</p>
+      <details class="analogy-drop" style="margin-top:6px;max-width:65ch"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> A core product engineer builds a versatile power drill in the factory; a Forward Deployed Engineer goes right onto the construction site, adapts it to the customer's real walls and wiring, gets the building standing, and brings the lessons back to the factory.</div></details></div>
     <div class="tiles" style="margin-bottom:22px">
       <div class="tile"><span class="k">Side 1</span><b style="font:700 19px/1.2 var(--font-display)">An engineer</b><span style="font-size:14.5px">Writes production code, builds RAG pipelines and agents, integrates APIs, and ships.</span></div>
       <div class="tile"><span class="k">Side 2</span><b style="font:700 19px/1.2 var(--font-display)">A problem finder</b><span style="font-size:14.5px">Sits with the customer, finds the actual business problem, and turns a vague ask into a clear definition of done.</span></div>
@@ -731,6 +764,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 1 · The big picture</span>
       <h2>Six words, one system</h2>
       <p>The six words are parts of the same system, so you rarely choose one against another. Pick a word to see where it sits and which customer question it answers, or play the tour.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> A restaurant kitchen: the LLM is the chef, RAG is the recipe binder, MCP is the kitchen appliances, the agent is the head chef running a multi-step order, fine-tuning is culinary school, and quantization is a compact travel kitchen.</div></details>
     </header>
     <div class="lab-body">
       <div class="btn-row">
@@ -756,6 +791,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 2 · First answers</span>
       <h2>Hear the request, name the right first word</h2>
       <p>Eight things customers say in a first meeting. For each one, choose the word you would reach for first. Only your first guess counts for the score.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> A triage nurse listening to symptoms for 10 seconds and pointing each patient to the right clinic room first instead of ordering every test in the hospital.</div></details>
     </header>
     <div class="lab-body">
       <div class="split">
@@ -792,6 +829,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 3 · Quantization</span>
       <h2>Same number of weights, fewer bits each</h2>
       <p>Memory for the weights is about parameters × bits ÷ 8. Change the model size and the bits per weight, and see whether it fits on the GPU the customer already owns.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> Packing the exact same 70 shirts into a carry-on suitcase by rolling them tighter (4-bit instead of 16-bit) — same clothes, a quarter of the luggage space.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -860,6 +899,7 @@ FDE.page({
   tagline: 'The six words you will hear in the first customer meeting, placed on one picture so you can follow the conversation and ask the right next question.',
   whyTitle: 'The first meeting is spoken in these six words',
   why: 'A Forward Deployed Engineer works directly with one customer to take an AI product from a demo to a working system in production. The first meeting is the Discover phase: you are there to understand the problem and agree what success looks like. The customer will already be using these six words, sometimes loosely. You do not need depth yet. You need to know what each word is, where it sits in a system, and which question it answers.',
+  whyAnalogy: 'Walking into a doctor\'s office for the first time: before anyone prescribes medicine, you need to know the six basic words on the chart and ask the right questions to find out what actually hurts.',
   asks: [
     { q: 'Should we use RAG or fine-tuning?', a: 'They fix different problems, so it is rarely one or the other. <b>RAG gives the model knowledge</b>: it fetches the customer\'s documents at question time, and no weights change. <b>Fine-tuning changes behaviour</b>: tone, format, a narrow task. For facts that change, start with RAG. Add fine-tuning later if prompts alone cannot get the behaviour right. Many systems use both.' },
     { q: 'Can an agent do this for us?', a: 'An agent is the same LLM <b>in a loop with tools</b>: it chooses a tool, the app runs it, the result goes back in, and it repeats. If the steps are known in advance, a fixed workflow in code is cheaper and easier to test. Use an agent when the path cannot be scripted. Each turn of the loop sends the growing history again, so cost and latency rise with every step.' },

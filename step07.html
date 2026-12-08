@@ -311,6 +311,24 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .concept-more .field-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
 .concept-more .analogy-note { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .analogy-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-strong); }
+.analogy-drop { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; transition: border-color 0.15s ease; }
+.analogy-drop:hover, .analogy-drop[open] { border-color: var(--accent); }
+.analogy-drop > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 8px 12px; font: 600 13px/1.25 var(--font-body); color: var(--accent-strong); user-select: none; }
+.analogy-drop > summary::-webkit-details-marker { display: none; }
+.analogy-drop > summary::before { content: "+"; display: grid; place-items: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-strong); font: 700 15px/1 var(--font-mono); transition: background 0.15s ease, color 0.15s ease; }
+.analogy-drop[open] > summary::before { content: "–"; background: var(--accent); color: var(--on-accent); }
+.analogy-drop[open] > summary { border-bottom: 1px solid var(--line); }
+.analogy-drop > .analogy-body { padding: 10px 13px 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink); background: var(--surface); }
+.analogy-drop > .analogy-body b { color: var(--accent-strong); }
+.lab-head .analogy-drop { background: var(--surface); margin-top: 6px; max-width: 68ch; }
+.why-lead .analogy-drop { margin-top: 4px; max-width: 60ch; }
+.concept > .analogy-drop { margin: 0 14px 12px; }
+.concept-t-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; }
+.concept-plus { flex: 0 0 auto; font: 500 20px/1 var(--font-mono); color: var(--accent); }
+.concept-plus::after { content: "+"; }
+.concept[data-open="true"] .concept-plus::after { content: "–"; }
+.analogy-all-btn { cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--accent-strong); font: 600 13px/1 var(--font-body); padding: 9px 13px; border-radius: 999px; white-space: nowrap; }
+.analogy-all-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .concept-more .say-note { background: var(--good-soft); border-radius: var(--r-sm); padding: 10px 12px; color: var(--ink); }
 .concept-more .say-note b { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--good); }
 .hero-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -552,7 +570,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       el('div', { class: 'why-lead' },
         el('span', { class: 'kicker', text: 'Why an FDE needs this' }),
         el('h2', { text: cfg.whyTitle || 'What this step gets you' }),
-        el('p', { html: cfg.why || '' })),
+        el('p', { html: cfg.why || '' }),
+        cfg.whyAnalogy ? el('details', { class: 'analogy-drop' },
+          el('summary', { text: 'Simple analogy for this step' }),
+          el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + cfg.whyAnalogy })) : null),
       asks));
   }
 
@@ -568,7 +589,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       var card = el('article', { class: 'concept', 'data-open': 'false', 'data-done': done[i] ? 'true' : 'false' });
       card.style.setProperty('--dot', cat(Math.max(0, groups.indexOf(c.g))));
       var more = el('div', { class: 'concept-more', hidden: '' });
-      if (c.analogy) more.append(el('div', { class: 'analogy-note', html: '<b>Think of it like…</b>' + c.analogy }));
       if (c.more) more.append(el('p', { html: c.more }));
       if (c.field) more.append(el('div', { class: 'field-note', html: '<b>At the customer</b>' + c.field }));
       if (c.say) more.append(el('div', { class: 'say-note', html: '<b>How to explain it simply</b>' + c.say }));
@@ -588,9 +608,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
         card.dataset.open = open; btn.setAttribute('aria-expanded', open); more.hidden = !open;
       } },
         c.g ? el('span', { class: 'concept-g' }, el('i'), c.g) : null,
-        el('span', { class: 'concept-t', text: c.t }),
+        el('span', { class: 'concept-t-row' },
+          el('span', { class: 'concept-t', text: c.t }),
+          el('span', { class: 'concept-plus', 'aria-hidden': 'true' })),
         el('span', { class: 'concept-d', text: c.d }));
-      card.append(btn, more);
+      var adrop = c.analogy ? el('details', { class: 'analogy-drop' },
+        el('summary', { text: 'Simple analogy' }),
+        el('div', { class: 'analogy-body', html: '<b>Think of it like:</b> ' + c.analogy })) : null;
+      card.append(btn, adrop, more);
       grid.append(card);
       return { c: c, node: card };
     });
@@ -620,12 +645,19 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       seg(sg, function (v) { filter = v; apply(); });
       tools.append(sg);
     }
+    var allOpen = false;
+    var toggleAll = el('button', { type: 'button', class: 'analogy-all-btn', text: '+ Expand analogies', onclick: function () {
+      allOpen = !allOpen;
+      $$('details.analogy-drop', grid).forEach(function (d) { d.open = allOpen; });
+      toggleAll.textContent = allOpen ? '– Hide analogies' : '+ Expand analogies';
+    } });
+    tools.append(toggleAll);
     tools.append(el('div', { class: 'progress' }, el('span', { class: 'meter' }, meterFill), countTxt));
     host.replaceWith(el('section', { class: 'concepts' },
       el('div', { class: 'sec-head' },
         el('span', { class: 'kicker', text: 'Concept map' }),
         el('h2', { text: cfg.conceptsTitle || 'Every concept in this step' }),
-        el('p', { text: cfg.conceptsNote || 'Open a card for the plain explanation and where it shows up at a customer. The reading order follows the roadmap. Tick each one off as you finish its blog.' })),
+        el('p', { text: cfg.conceptsNote || 'Click + Simple analogy on any card for an instant everyday comparison, or click the card title for the full explanation, customer notes, and reading links.' })),
       tools, grid, empty));
     tally();
   }
@@ -716,6 +748,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 1 · Harness</span>
       <h2>An agent is the model plus everything you build around it</h2>
       <p>The model only predicts text. The harness is the layer that feeds it context, lets it act, and checks its work. Click a part to see what it does, take it away, and watch the same task fall apart.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> A jet engine sitting on a concrete floor can't fly anyone anywhere — the wings, steering controls, fuel gauges, and guardrails (the harness) are what turn it into a safe airplane.</div></details>
     </header>
     <div class="lab-body">
       <div class="btn-row">
@@ -756,6 +790,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 2 · Graph workflow</span>
       <h2>A graph fixes the path, saves state after every node, and can wait for a person</h2>
       <p>A support workflow drawn as nodes, edges and one shared state object, the way LangGraph structures it. Run a ticket through it and watch the state, the checkpoints and the pause at the approval node.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> An assembly line with saved checkpoints at every station: if a manager needs to approve a refund at Station 3, the belt pauses cleanly and picks right back up hours later without restarting.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -817,6 +853,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
       <span class="lab-tag">Lab 3 · Coding agent loop</span>
       <h2>Tests are what make the loop converge</h2>
       <p>A coding agent gathers context, acts, and verifies, again and again. Each turn adds to a limited context window. Run the loop with and without tests, and shrink the window to force a compaction.</p>
+    
+      <details class="analogy-drop"><summary>Simple analogy</summary><div class="analogy-body"><b>Think of it like:</b> Practicing free throws with your eyes open versus blindfolded — automated tests tell the coding agent whether its last shot actually went in so it fixes mistakes instead of guessing.</div></details>
     </header>
     <div class="lab-body">
       <div class="controls">
@@ -886,6 +924,7 @@ FDE.page({
   tagline: 'What turns a model into an agent you can rely on, how the frameworks at customer sites structure that work, and how coding agents let you ship a prototype in days.',
   whyTitle: 'You are expected to ship in days, and it has to hold up',
   why: 'An FDE is often asked for a working prototype on real customer data within a week. Coding agents make that possible, but only if you set them up well: clear instructions, the right tools, and tests they can run. The same thinking applies to the agents you build for the customer. Reliability comes mostly from what surrounds the model, and from choosing how much of the path the model decides and how much you write down in advance.',
+  whyAnalogy: 'Putting a cockpit, seatbelts, and flight recorder around a jet engine: the AI model provides raw thrust, while the harness, workflow graph, and tests keep it flying straight.',
   asks: [
     { q: 'Can you show us something working on our data by Friday?', a: 'Yes, if we agree today on <b>what done looks like</b>: five to ten real cases with the expected output, read access to a sample of the data, and a sandbox to run in. With tests to run, a coding agent writes most of the glue code quickly. Scope, data access and the acceptance cases are the decisions we make together, and I own those personally.' },
     { q: 'We already built this on LangGraph. Are you going to rewrite it?', a: 'No. <b>We work inside the framework you already run.</b> Your graph gives us shared state, checkpoints and a clear place for approvals. We will add or fix nodes and tighten the tools and prompts inside them. We would only propose changing the framework if it blocks a requirement, and we would show you the evidence first.' },
@@ -895,10 +934,10 @@ FDE.page({
     { g: 'Engineering practices', t: 'Harness engineering', analogy: "Building the cockpit, seatbelts, gauges, and guardrails around a jet engine. The LLM is the engine; the harness (prompts, tools, retries, permissions, tests) is what makes it fly safely.", say: "Great agents aren't magic prompts — they come from the engineering harness around the model.", d: 'Designing everything around the model: instructions, tools, the loop, context handling, permissions and checks.', more: 'An agent is the model plus its harness. The harness decides what the model sees, what it is able to do, and how its work is verified. Teams that have shipped large codebases written by agents describe the same habits: a short instructions file used as a map, the repository as the single source of truth, and linters and tests whose error messages tell the agent how to fix the problem. The term is young and several people are credited with it, so treat it as a useful name and not a formal discipline.', field: 'When an agent underperforms at a customer, inspect the harness before asking for a bigger model. Look for a missing tool, noisy tool output, vague instructions or no test to run. Lab 1 is this checklist.', url: 'https://outcomeschool.com/blog/harness-engineering-in-ai' },
     { g: 'Engineering practices', t: 'Loop engineering', analogy: "Giving a runner a stopwatch, water stations, and a finish-line whistle — max turns, token budgets, loop detection, and clean exit rules so the agent never spins forever.", say: "Designing the stopping rules, error recovery, and budgets that keep an agent loop converging.", d: 'This roadmap\'s name for designing the loop in which the model picks the next step on every turn.', more: 'A good loop has a goal with a finish line a machine can check, a step budget, a short tool list, trimmed observations, and feedback when a step fails. You decide the exits up front: success, budget spent, or hand over to a person. This is the roadmap author\'s framing and not an industry-standard term. Elsewhere you will hear the same work called agent design.', field: 'Use a loop when the path cannot be known in advance, such as debugging or open research. Set the step and cost caps before the first demo, because a loop without an exit condition is an open-ended bill.', url: 'https://outcomeschool.com/blog/what-is-loop-engineering' },
     { g: 'Engineering practices', t: 'Graph engineering', analogy: "Drawing a subway map with fixed tracks and transfer stations instead of letting a taxi drive wherever it wants — every step is predictable, checkpointed, and auditable.", say: "Modeling workflows as explicit state graphs so critical business steps follow deterministic, resumable paths.", d: 'This roadmap\'s name for writing the workflow in advance as nodes, edges and shared state.', more: 'The developer draws the paths. The model works inside a node and may choose between a few marked exits. You get predictable behaviour, an obvious place for approvals and retries, and a trace that matches the diagram. Like loop engineering, the name is the roadmap\'s own. Loop and graph are two ends of one control spectrum, and most production systems mix them. OpenTelemetry draws the same line between a workflow, where the application defines the control flow, and an agent, where the LLM drives it.', field: 'Regulated or high-volume processes such as refunds, claims and onboarding usually want a graph, with a loop only inside the node that needs judgment. Lab 2 is a graph of this kind.', url: 'https://outcomeschool.com/blog/what-is-graph-engineering' },
-    { g: 'Frameworks', t: 'How LangChain works', d: 'A framework for building agents from a model, tools and a system prompt, with middleware as the extension point.', more: 'Since version 1, released in October 2025, the centre of LangChain is <span class="mono">create_agent</span> and no longer hand-assembled chains. Middleware hooks into the agent loop for things like PII redaction, summarising long history, retries and human approval. LangChain agents run on LangGraph underneath, so they inherit persistence and human-in-the-loop support. Its own docs now describe it as a harness for agents.', field: 'Many customers still run older chain-style LangChain code. Check the version before you promise to extend it, because the older prebuilt agent helper in LangGraph is deprecated in favour of <span class="mono">create_agent</span>.', url: 'https://outcomeschool.com/blog/how-does-langchain-work' },
+    { g: 'Frameworks', t: 'How LangChain works', d: 'A framework for building agents from a model, tools and a system prompt, with middleware as the extension point.', more: 'Since version 1, released in October 2025, the centre of LangChain is <span class="mono">create_agent</span> and no longer hand-assembled chains. Middleware hooks into the agent loop for things like PII redaction, summarising long history, retries and human approval. LangChain agents run on LangGraph underneath, so they inherit persistence and human-in-the-loop support. Its own docs now describe it as a harness for agents.', field: 'Many customers still run older chain-style LangChain code. Check the version before you promise to extend it, because the older prebuilt agent helper in LangGraph is deprecated in favour of <span class="mono">create_agent</span>.', url: 'https://outcomeschool.com/blog/how-does-langchain-work' , analogy: 'A modular kitchen toolkit: snap in any oven (model), utensils (tools), and safety inspectors (middleware) using standard connectors so you don\'t weld everything from scratch.', say: 'LangChain wires models, tools, prompts, and middleware hooks together with swappable interfaces.'},
     { g: 'Frameworks', t: 'How LangGraph works', analogy: "A flowchart that auto-saves its game progress after every box — so if it pauses for a human approval or a server restarts, it resumes from the exact saved node.", say: "A stateful graph runtime for agents with built-in checkpointing, loops, and human-in-the-loop pauses.", d: 'A library for agent workflows as a state machine: shared state, nodes that update it, and edges that pick what runs next.', more: 'Nodes are functions that read the state and return updates. A reducer per key decides how an update merges, and with no reducer the new value overwrites the old. Edges are fixed or conditional, and cycles are allowed, so retries and loops are natural. A checkpointer saves the state at every step under a thread id, which gives you memory within a conversation, replay and crash recovery. Calling <span class="mono">interrupt()</span> inside a node pauses the run for a person, and the node runs again from its first line when resumed.', field: 'In a design review, ask three things: which checkpointer is used in production (the in-memory one loses everything on restart), where the human approvals sit, and whether any side effect runs before an interrupt.', url: 'https://outcomeschool.com/blog/how-does-langgraph-work' },
-    { g: 'Coding agents', t: 'How Claude Code works', d: 'A coding agent: a model in a loop with tools for files, search, the shell and the web, wrapped in a harness that manages context.', more: 'The loop blends three phases: gather context, take action, verify the result. It finds code at run time by searching and reading files. Context is the scarce resource, shared by history, file contents, command output and the instructions file. When it fills, the history is summarised automatically, so rules that must persist belong in <span class="mono">CLAUDE.md</span>. Sub-agents work in their own context window and return only a summary. Permission modes control what runs without asking.', field: 'On day one put the customer\'s build and test commands and the off-limits areas in the instructions file. File checkpoints undo local edits only. They cannot undo a database write or a deploy, so keep production credentials out of reach.', url: 'https://outcomeschool.com/blog/how-does-claude-code-work' },
-    { g: 'Coding agents', t: 'How Cursor works', d: 'An AI code editor that keeps a semantic index of the repository so it can retrieve the relevant code for a request.', more: 'Cursor\'s engineering blog describes the index: files are split into syntactic chunks and embedded, and a Merkle tree of file hashes is compared between the client and the server so that only changed files sync again. Embeddings are cached by chunk content. This is retrieval over a precomputed index, where Claude Code searches at run time with tools. Both are answers to the same problem: the repository does not fit in the context window.', field: 'A server-side index means code leaves the laptop in some form. Ask the customer\'s security team what their policy allows before you open their repository in any coding tool, and check the tool\'s current privacy settings yourself.', url: 'https://outcomeschool.com/blog/how-does-cursor-work' }
+    { g: 'Coding agents', t: 'How Claude Code works', d: 'A coding agent: a model in a loop with tools for files, search, the shell and the web, wrapped in a harness that manages context.', more: 'The loop blends three phases: gather context, take action, verify the result. It finds code at run time by searching and reading files. Context is the scarce resource, shared by history, file contents, command output and the instructions file. When it fills, the history is summarised automatically, so rules that must persist belong in <span class="mono">CLAUDE.md</span>. Sub-agents work in their own context window and return only a summary. Permission modes control what runs without asking.', field: 'On day one put the customer\'s build and test commands and the off-limits areas in the instructions file. File checkpoints undo local edits only. They cannot undo a database write or a deploy, so keep production credentials out of reach.', url: 'https://outcomeschool.com/blog/how-does-claude-code-work' , analogy: 'A senior developer sitting at your terminal who reads files, searches the repo, runs tests, sees errors, and keeps iterating in a loop until the tests pass.', say: 'Claude Code pairs a frontier model with file, search, and shell tools inside a context-managing harness.'},
+    { g: 'Coding agents', t: 'How Cursor works', d: 'An AI code editor that keeps a semantic index of the repository so it can retrieve the relevant code for a request.', more: 'Cursor\'s engineering blog describes the index: files are split into syntactic chunks and embedded, and a Merkle tree of file hashes is compared between the client and the server so that only changed files sync again. Embeddings are cached by chunk content. This is retrieval over a precomputed index, where Claude Code searches at run time with tools. Both are answers to the same problem: the repository does not fit in the context window.', field: 'A server-side index means code leaves the laptop in some form. Ask the customer\'s security team what their policy allows before you open their repository in any coding tool, and check the tool\'s current privacy settings yourself.', url: 'https://outcomeschool.com/blog/how-does-cursor-work' , analogy: 'A code editor with a super-fast librarian built in — before you ask for a change, it silently pulls the exact related files from across your codebase onto the AI\'s desk.', say: 'Cursor indexes your repository semantically so edits stay grounded in the right files and symbols across large repos.'}
   ],
   quiz: [
     { q: 'Your coding agent keeps reporting "done" on a customer integration, and each time the feature is still broken. What do you change first?', options: ['Switch to a larger model', 'Give it a test command and real cases with expected outputs, and require a passing run', 'Add "be very careful" to the system prompt', 'Let it run for more steps'], answer: 1, why: 'Without something to run, the loop stops when the code looks right. A check the agent did not write itself gives it a real finish line.' },
